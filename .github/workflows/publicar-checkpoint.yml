@@ -1,0 +1,24 @@
+name: Publicar checkpoint LFM3 verificado
+on:
+  push:
+    branches: [checkpoints-lfm3]
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verificar y adjuntar al borrador del experimento
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          name=LFM3-1.7B-SFT-TRL-piloto-01.zip
+          tag=lfm3-sft-piloto-01
+          cat piloto-01.zip.part-00 piloto-01.zip.part-01 piloto-01.zip.part-02 > "$name"
+          sha256sum --check SHA256SUMS
+          unzip -tq "$name"
+          gh release view "$tag" --json isDraft,targetCommitish | jq -e '.isDraft and .targetCommitish == "97fe998958390d23f9f58fd620e17e1d3a811e50"'
+          gh release upload "$tag" "$name" SHA256SUMS
+          gh release edit "$tag" --draft=false --prerelease
