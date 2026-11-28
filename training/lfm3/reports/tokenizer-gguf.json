@@ -1,0 +1,1 @@
+{"general.architecture": true, "tokenizer.ggml.model": true, "tokenizer.ggml.pre": true, "tokenizer.ggml.bos_token_id": true, "tokenizer.ggml.eos_token_id": true, "tokenizer.ggml.tokens": true, "tokenizer.ggml.token_type": true, "tokenizer.ggml.merges": true, "tokenizer.chat_template": true}

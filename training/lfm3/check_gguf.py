@@ -12,6 +12,8 @@ from gguf import GGUFReader, LlamaFileType
 def check(model, official):
     if digest(official) != "3793e1e6e2266919d6e015287221b41100175a98eddaba92e111aed3b05c93c4":
         raise ValueError("La referencia debe ser el Q4_K_M oficial del catálogo")
+    if digest(official) != "3793e1e6e2266919d6e015287221b41100175a98eddaba92e111aed3b05c93c4":
+        raise ValueError("Se requiere el Q4_K_M oficial del catálogo como referencia")
     reader, ref = GGUFReader(model), GGUFReader(official)
     # Reads only the mapping tables and headers. mmap keeps weights on disk.
     for key in ("general.architecture", "general.file_type", "tokenizer.ggml.model", "tokenizer.ggml.pre",

@@ -49,13 +49,11 @@ python training/lfm3/merge.py training/runs/trl-pilot/adapter training/runs/base
 
 La fusión comprueba la identidad del adaptador y requiere más aciertos globales sin retroceso neto en ninguna categoría. La revisión cualitativa debe examinar también los casos individuales, contenido numérico aunque falle el formato, claridad y posibles invenciones. Los informes de Transformers usan decodificación voraz. El banco JNI emplea los parámetros de la app, semilla fija, 2 hilos y contexto 2048.
 
-Para un candidato que supere la comparación, usa un entorno separado con las dependencias de conversión de llama.cpp, JDK, CMake y compilador C++. El script comprueba el tipo Q4_K_M, tablas del tokenizer y plantilla, prueba ambos GGUF con el JNI del proyecto y guarda la huella de la descarga.
+Para un candidato que supere la comparación, usa el entorno de entrenamiento con el tokenizer de Transformers 5.20.2, JDK, CMake y compilador C++. El script comprueba el tipo Q4_K_M, tablas del tokenizer y plantilla, prueba ambos GGUF con el JNI del proyecto y guarda la huella de la descarga.
 
 ```bash
 scripts/fetch-llama.sh
-python3 -m venv .venv-gguf
-source .venv-gguf/bin/activate
-python -m pip install -r vendor/llama.cpp/requirements/requirements-convert_hf_to_gguf.txt
+python -m pip install -r training/lfm3/requirements-conversion.txt
 training/lfm3/android.sh training/runs/merged /ruta/LFM3-1.7B-Q4_K_M.gguf training/runs/build-gguf training/runs/android-candidato
 ```
 
