@@ -1,0 +1,21 @@
+{
+  "base": {
+    "base": "LiquidAI/LFM3-1.7B",
+    "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+    "data_sha256": "990ccfb07740865b7c84cc0a3879a9c3445c06f713275048c35bd7debf14d58a",
+    "target": "model.layers.23.feed_forward.w2",
+    "rank": 4,
+    "seed": 42,
+    "device": "cpu"
+  },
+  "checkpoint_1_sha256": "0b7a19a7ee435acb15da367a951bf3ea7149a2df80cdd08f26b9f57ad1f10fcd",
+  "validation_before_restart": 2.125734488169352,
+  "validation_after_restart": 2.125734488169352,
+  "step_2": {
+    "step": 2,
+    "sample": 15,
+    "loss": 2.325915575027466,
+    "grad_norm": 0.46257349848747253
+  },
+  "checkpoint_2_sha256": "b790a7db14fe34b1fabcf76844c33171267dcf9d8933e35d5cc4e232e2a1cdba"
+}

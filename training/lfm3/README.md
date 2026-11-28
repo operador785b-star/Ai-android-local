@@ -60,3 +60,7 @@ training/lfm3/android.sh training/runs/merged /ruta/LFM3-1.7B-Q4_K_M.gguf traini
 ```
 
 En el Redmi, importa el GGUF aceptado desde **Modelos locales → Importar GGUF** y dale un nombre propio. El original y el candidato se almacenan por huellas distintas. Repite las mismas preguntas en modo avión, primero en frío y después en tres turnos consecutivos por modelo, con el mismo límite de salida. Compara primer token, tokens/s, pico RSS y cancelaciones en **Ajustes → Diagnóstico local**. La asignación de la primera versión estable de los pesos depende de la evaluación cuantizada y de esta prueba en el teléfono.
+
+## Checkpoint disponible
+
+El piloto SFT con TRL terminó doce actualizaciones en CPU. El ZIP experimental incluye el adaptador PEFT, estado del optimizador, scheduler, estado aleatorio, métricas y licencia. Se verificó su descarga pública íntegra. El archivo es para reproducir el entrenamiento. [Descargar el checkpoint de investigación](https://github.com/operador785b-star/Ai-android-local/releases/download/lfm3-sft-piloto-01/LFM3-1.7B-SFT-TRL-piloto-01.zip) · [Métricas reales](reports/trl-training.json).
