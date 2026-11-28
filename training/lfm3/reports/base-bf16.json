@@ -19,8 +19,26 @@
       "seconds": 1.320386429999985,
       "output_tokens": 2,
       "process_peak_rss_kib": 4069160
+    },
+    {
+      "id": "matematicas-2",
+      "category": "matematicas",
+      "passed": false,
+      "answer": "El tanque tiene 120 litros.\n\nExplicación: Si pierde un cuarto del contenido, le faltan 1/4 × 120 =",
+      "seconds": 32.161031790999914,
+      "output_tokens": 32,
+      "process_peak_rss_kib": 4174252
+    },
+    {
+      "id": "matematicas-3",
+      "category": "matematicas",
+      "passed": false,
+      "answer": "Para encontrar el precio por cuaderno, divido el total entre la cantidad de cuadernos:\n\n7,50 € ÷ 3 = 2,50",
+      "seconds": 17.021616015999825,
+      "output_tokens": 32,
+      "process_peak_rss_kib": 4174252
     }
   ],
-  "total": 1,
+  "total": 3,
   "passed": 0
 }

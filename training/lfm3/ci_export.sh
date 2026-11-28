@@ -4,6 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 work=$(mktemp -d "$RUNNER_TEMP/lfm3-export.XXXXXX")
 candidate=training/lfm3/candidates/trl-01.json
+echo "$(jq -er .suite_sha256 "$candidate")  training/lfm3/holdout.jsonl" | sha256sum -c
 zip_name=LFM3-1.7B-SFT-TRL-piloto-01.zip
 gh release download lfm3-sft-piloto-01 -p "$zip_name" -D "$work"
 echo "$(jq -er .checkpoint_zip_sha256 "$candidate")  $work/$zip_name" | sha256sum -c

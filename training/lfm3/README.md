@@ -33,7 +33,7 @@ La prueba supervisada pequeña y su continuación se reproducen con:
 python training/lfm3/smoke.py --output training/runs/cpu-small --steps 1
 python training/lfm3/smoke.py --output training/runs/cpu-small --steps 2 --resume training/runs/cpu-small/step-001
 python training/lfm3/smoke.py --output training/runs/cpu-small --steps 23 --checkpoint-every 8 --resume training/runs/cpu-small/step-002
-python training/lfm3/select.py training/runs/cpu-small
+python training/lfm3/select_checkpoint.py training/runs/cpu-small
 ```
 
 QLoRA requeriría ensayar NF4, bitsandbytes y la equivalencia de la fusión para esta arquitectura. DPO requiere pares de preferencias en español revisados. GRPO requiere una recompensa verificable y suficiente cómputo para muestrear grupos. La primera fase usa SFT y LoRA.
