@@ -20,6 +20,7 @@ def main():
     cli.add_argument("report", type=Path)
     cli.add_argument("--base-local", type=Path)
     cli.add_argument("--adapter", type=Path)
+    cli.add_argument("--cases", type=Path, default=HERE / "holdout.jsonl")
     cli.add_argument("--device", choices=["cuda", "cpu"], default="cpu")
     args = cli.parse_args()
     torch.set_num_threads(2)
@@ -34,7 +35,7 @@ def main():
         model = PeftModel.from_pretrained(model, args.adapter)
         adapter_hash = digest(args.adapter / "adapter_model.safetensors")
     model.eval()
-    casefile = HERE / "holdout.jsonl"
+    casefile = args.cases
     cases = rows(casefile)
     identity = {"revision": REV, "adapter_sha256": adapter_hash, "suite_sha256": digest(casefile),
                 "backend": "transformers", "sampling": "greedy", "device": args.device,
