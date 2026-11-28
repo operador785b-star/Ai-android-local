@@ -1,7 +1,8 @@
 import sys
 import unittest
 from fractions import Fraction
-from corpus import HERE, ROOT, rows, splits
+from corpus import HERE, ROOT, rows, splits, digest
+from compare import compare
 
 sys.path.insert(0, str(ROOT / "evaluation"))
 from functions_es import function_passes
@@ -30,6 +31,23 @@ class SpanishBench(unittest.TestCase):
         case = next(c for c in cases if c["check"] == "json")
         self.assertTrue(verify(case, '{"colores": ["rojo","gris"]}'))
         self.assertFalse(verify(case, 'Aquí está: {"colores":["rojo","gris"]}'))
+
+    def test_rejects_incomplete_or_regressed_candidate(self):
+        rows_ = [{"id": c["id"], "category": c["category"], "passed": False} for c in rows(HERE / "holdout.jsonl")]
+        meta = {"suite_sha256": digest(HERE / "holdout.jsonl"), "profile": "lfm3", "seed": 1234,
+                "context": 2048, "threads": 2, "json_object": False, "system_sha256": "same"}
+        base = dict(meta, results=[dict(r) for r in rows_])
+        other = dict(meta, results=[dict(r) for r in rows_])
+        self.assertFalse(compare(base, other)["advances_to_manual_review"])
+        other["results"][0]["passed"] = True
+        other["results"][1]["passed"] = True
+        self.assertTrue(compare(base, other)["advances_to_manual_review"])
+        base["results"][-1]["passed"] = True
+        self.assertFalse(compare(base, other)["advances_to_manual_review"])
+        with self.assertRaises(ValueError):
+            compare(base, dict(other, results=other["results"][:-1]))
+        with self.assertRaises(ValueError):
+            compare(base, dict(other, seed=99))
 
     def test_programs(self):
         gold = ["def es_impar(n):\n    return n % 2 != 0",
