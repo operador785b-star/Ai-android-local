@@ -2,6 +2,8 @@
 
 Es una app para usar modelos de IA localmente. La versión 0.4.5 ofrece chat en español con una interfaz de cristal violeta y azul y está diseñada para el Redmi Note 14 Pro 4G con 8 GB de RAM. Usa Kotlin, Jetpack Compose, SQLite y llama.cpp sobre CPU ARM64.
 
+La fase 0.5.0 ajusta LFM3 sobre los pesos originales. [Entrenamiento y evaluación](training/lfm3/README.md).
+
 ## Instalar desde el celular
 
 1. Descarga la vista previa de la 0.4.5 en ZIP y extráela con **Archivos**. [ZIP de vista previa 0.4.5](https://raw.githubusercontent.com/operador785b-star/Ai-android-local/descargas-apk/IA-Local-Android-0.4.5-vista-previa.zip)
