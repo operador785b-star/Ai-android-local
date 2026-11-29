@@ -43,7 +43,9 @@ jobs:
           unzip -q "$RUNNER_TEMP/kotlin.zip" -d "$RUNNER_TEMP/kotlin"
           echo "$RUNNER_TEMP/kotlin/kotlinc/bin" >> "$GITHUB_PATH"
       - name: Verificar datos reservados, respuestas objetivo y ejecución de código
-        run: python training/lfm3/fase2/test_fase2.py -v
+        run: |
+          python training/lfm3/fase3/test_medicion.py -v
+          python training/lfm3/fase3/test_datos.py -v
       - name: Entrenar o evaluar
         env:
           HF_HOME: ${{ runner.temp }}/hf-lfm3

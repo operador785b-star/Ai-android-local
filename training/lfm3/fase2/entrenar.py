@@ -43,13 +43,20 @@ def main():
     cli.add_argument("output", type=Path)
     cli.add_argument("--base-local", type=Path)
     args = cli.parse_args()
+    train, valid = corpus()
+    lr, group_size = CONFIGS[args.variant]
+    train_adapter(args, train, valid, lr, group_size,
+                  lambda layer, name: layer >= 18 if args.variant == "A" else ".w2." in name,
+                  (DIR / "datos.jsonl", HERE / "examples.jsonl"))
+
+
+def train_adapter(args, train, valid, lr, group_size, select, data_files):
     ref = args.reference
     if digest(ref / "adapter_model.safetensors") != REF or digest(ref / "adapter_config.json") != REF_CONFIG:
         raise ValueError("Se necesita el paso 6 original del experimento")
     args.output.mkdir(parents=True, exist_ok=False)
     torch.set_num_threads(2)
     torch.manual_seed(42)
-    train, valid = corpus()
     random.Random(42).shuffle(train)
     base, tok = load(snapshot(args.base_local), torch.bfloat16, "cpu")
     model = PeftModel.from_pretrained(base, ref, is_trainable=True)
@@ -59,7 +66,7 @@ def main():
             match = re.search(r"\.layers\.(\d+)\.", name)
             if not match or ".lora_" not in name:
                 raise ValueError(name)
-            keep = int(match[1]) >= 18 if args.variant == "A" else ".w2." in name
+            keep = select(int(match[1]), name)
             parameter.requires_grad_(keep)
             if keep:
                 selected.append(name)
@@ -70,7 +77,6 @@ def main():
     valid = [encode(row, tok, 256) for row in valid]
     samples = [encode(row, tok, 256) for row in train]
     initial = validation(model, valid, "cpu")
-    lr, group_size = CONFIGS[args.variant]
     optimizer = torch.optim.AdamW(params, lr=lr)
     log = []
     model.train()
@@ -98,7 +104,7 @@ def main():
               "adapter_sha256": sha, "device": "cpu", "threads": 2, "base_dtype": "bfloat16",
               "torch": str(torch.__version__), "seed": 42, "lr": lr, "accumulation": group_size,
               "trainable_parameters": sum(p.numel() for p in params), "updated_tensors": selected,
-              "data_sha256": {p.name: digest(p) for p in (DIR / "datos.jsonl", HERE / "examples.jsonl")},
+              "data_sha256": {p.name: digest(p) for p in data_files},
               "prompt_order_sha256": [hashlib.sha256(r["prompt"].encode()).hexdigest() for r in train],
               "validation_before": initial, "validation_after": final, "steps": log}
     (args.output / "training.json").write_text(json.dumps(report, indent=2) + "\n")
