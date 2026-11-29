@@ -1,5 +1,7 @@
 # Nanbeige 4.2 · piloto LoRA
 
+La auditoría posterior compara ambos pesos con preguntas más explícitas y un presupuesto de 384 tokens. [Diagnóstico y corpus propuesto](auditoria/DIAGNOSTICO.md).
+
 GitHub Actions cargó los dos safetensors originales BF16, comprobó las huellas y ejecutó NanbeigeForCausalLM con Transformers 4.45.1. El conversor fijado por la app reconoció 201 tensores y dos pasadas en modo de inspección. La prueba sintética independiente guardó, restauró y fusionó un adaptador con PEFT 0.13.2. La fusión se comparó dentro de la tolerancia BF16. QLoRA y la carga de un derivado en el Redmi siguen pendientes. [Ejecución](https://github.com/operador785b-star/Ai-android-local/actions/runs/46306099937) · [Registro de conversión](resultados/conversion.log) · [Prueba de integración](resultados/integracion-sintetica.json).
 
 El piloto supervisó respuestas de 23 ejemplos y completó seis actualizaciones sobre q_proj y down_proj de la capa física 21. Los gradientes antes del recorte estuvieron entre 0,211 y 0,937. La pérdida media de los seis ejemplos de validación pasó de 2,9351 a 2,9214. La evaluación recargó el checkpoint guardado antes de generar. Se archivaron el optimizador, el adaptador, la licencia y las huellas en un ZIP de investigación. [Registro de entrenamiento](resultados/training.json) · [Checkpoint PEFT](resultados/adaptador-piloto.zip).

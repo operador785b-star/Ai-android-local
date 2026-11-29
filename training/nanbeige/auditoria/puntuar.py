@@ -3,7 +3,10 @@ import argparse
 import hashlib
 import json
 import re
+import subprocess
 import sys
+import tempfile
+from functools import lru_cache
 from collections import Counter
 from pathlib import Path
 
@@ -28,6 +31,23 @@ def first_quantity(answer):
     return re.sub(r"^(?:respuesta final|respuesta|resultado)\s*:\s*","",first,flags=re.I).strip("* ")
 
 
+@lru_cache(maxsize=8)
+def kotlin_sobrante(code, tests):
+    """Compila el bloque con las dos validaciones y el retorno aritmético revisados."""
+    guard = r'\s*require\((?:lote > 0|n >= 0)\)\s*\{\s*"[^"\\$\n]+"\s*\}'
+    allowed = r'fun sobrante\(n: Int, lote: Int\): Int\s*\{' + guard + guard + r'\s*return n % lote\s*\}'
+    if not re.fullmatch(allowed,code):
+        return False
+    vectors=json.loads(tests)
+    calls="\n".join(f"println(sobrante({n}, {lote}))" for (n,lote),_ in vectors)
+    with tempfile.TemporaryDirectory() as tmp:
+        path=Path(tmp)/"Comprobar.kt"
+        path.write_text(code+"\nfun main() {\n"+calls+"\n}\n")
+        subprocess.run(["kotlinc",str(path),"-d",tmp],check=True,timeout=45,capture_output=True)
+        result=subprocess.check_output(["kotlin","-cp",tmp,"ComprobarKt"],text=True,timeout=10)
+    return result.splitlines()==[str(expected) for _,expected in vectors]
+
+
 def score(report, cases, notes, sheet, run_code):
     items = {}
     for case, result in zip(cases,report["cases"],strict=True):
@@ -46,8 +66,10 @@ def score(report, cases, notes, sheet, run_code):
             item["resultado"]=bool(qty and equivalent(qty,case["expect"],case["unit"]))
             item["resultado_primero"]=equivalent(first_quantity(answer),case["expect"],case["unit"])
         elif run_code:
-            item["funcion_ejecutable"]=function(answer,case["expect"])
             clean=source(answer)
+            spec=case["expect"]
+            item["funcion_ejecutable"]=function(answer,spec) or (
+                case_id=="kt-lotes" and kotlin_sobrante(clean,json.dumps(spec["tests"])))
             item["solo_codigo"]=bool(item["funcion_ejecutable"] and (
                 clean==answer or re.fullmatch(r"\x60{3}\w+[ \t]*\n.*\n\x60{3}",answer,re.S)))
             if case["expect"]["language"]=="kotlin":

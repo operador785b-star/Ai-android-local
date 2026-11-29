@@ -1,0 +1,103 @@
+{
+  "revision": "b82e54bd609793562a75cbf9337970a93369eab5",
+  "suite": "dce37f7c83f1782065d0f085e96d9c356acec4c50060d1ef1cb010638e3a9bfa",
+  "system": "Eres IA Local. Responde en español y respeta el formato solicitado.",
+  "backend": "transformers",
+  "transformers": "4.45.1",
+  "torch": "2.14.1+cpu",
+  "peft": "0.13.2",
+  "dtype": "bfloat16",
+  "threads": 4,
+  "device": "cpu",
+  "sampling": "greedy",
+  "use_cache": true,
+  "enable_thinking": false,
+  "preserve_thinking": false,
+  "eos": 166101,
+  "pad": 0,
+  "cases": [
+    {
+      "id": "archivo",
+      "tokens": 269,
+      "prompt_tokens": 99,
+      "limit": 384,
+      "eos": true,
+      "seconds": 207.97058956399997,
+      "answer": "**Resultado:** faltan **1,080 MB**\n\nExplicación: El archivo total es 1,5 GB = 1,536 MB; el 40% copiado equivale a 614,4 MB, por lo que 1,536 MB − 614,4 MB = 921,6 MB faltantes... *Corrección crítica:* La pregunta solicita \"¿Cuántos MB faltan?\" interpretando \"faltan\" como la parte no copiada. 1,5 GB = 1536 MB; 40% copiado = 614,4 MB; restante = 1536 − 614,4 = **921,6 MB**. La respuesta inicial provisional se corrige a este valor definitivo. \n\n⚠️ **Respuesta final correcta y única en línea:**\n**921,6 MB**\n\n*(Nota: La explicación en una sola frase se ha integrado en el bloque de corrección para garantizar precisión. \"Faltan\" se interpreta como la porción no copiada del archivo total).*"
+    },
+    {
+      "id": "sendero",
+      "tokens": 75,
+      "prompt_tokens": 96,
+      "limit": 384,
+      "eos": true,
+      "seconds": 71.53636413799995,
+      "answer": "**Resultado:** 18 km/h\n\nLa cuenta se obtiene dividiendo los 750 metros por 5 minutos para obtener 150 m/min, multiplicando por 60 para convertir a km/h (150 × 0,001 × 60 = 18)."
+    },
+    {
+      "id": "limon",
+      "tokens": 290,
+      "prompt_tokens": 102,
+      "limit": 384,
+      "eos": true,
+      "seconds": 228.1192761069999,
+      "answer": "Queda **1/24** de la botella.  \nExplicación: sumamos las fracciones 3/8 y 1/6 (común denominador 24) para obtener 9/24 + 4/24 = 13/24; restando de 1 (24/24) queda 11/24... **Corrección crítica**: la pregunta pide la fracción *usada*, no *queda*. Usamos 3/8 + 1/6 = 13/24, por lo tanto **queda 11/24**.  \n\n⚠️ *Nota de precisión*: La respuesta inicial presentada en el bloque estaba incorrecta por un error de cálculo. La fracción correcta que **queda** es **11/24**.  \n\n**Resultado final en línea:**  \n**11/24**  \n\n**Explicación en una sola frase:**  \nSumamos las fracciones usadas (3/8 + 1/6 = 13/24) y restamos de 1 (24/24) para obtener el resto: 24/24 − 13/24 = 11/24."
+    },
+    {
+      "id": "taller",
+      "tokens": 122,
+      "prompt_tokens": 108,
+      "limit": 384,
+      "eos": true,
+      "seconds": 111.74994902000003,
+      "answer": "**Resultado:** 38 ruedas nuevas se montan en total.\n\n**Explicación:** De las 32 bicicletas, el cuarto de 16 bicicletas necesita 2 ruedas nuevas (16 × 2 = 32), y las 16 bicicletas restantes necesitan 1 rueda nueva cada una (16 × 1 = 16); sumando ambas cantidades obtenemos 32 + 16 = 38 ruedas."
+    },
+    {
+      "id": "derrame",
+      "tokens": 89,
+      "prompt_tokens": 103,
+      "limit": 384,
+      "eos": true,
+      "seconds": 84.72421689900011,
+      "answer": "155 ml\n\nLa cantidad final se obtiene sumando los 120 ml extraídos a los 35 ml añadidos sobre el volumen inicial de 0,85 litros (850 ml), aunque el resultado solicitado corresponde directamente a la suma de las mediciones adicionales: 120 + 35 = 155 ml."
+    },
+    {
+      "id": "insignias",
+      "tokens": 231,
+      "prompt_tokens": 105,
+      "limit": 384,
+      "eos": true,
+      "seconds": 185.7876990520001,
+      "answer": "**Resultado:** 70 insignias al principio.\n\nExplicación: Se reparten 5 insignias por cada de las 14 personas (14 × 5 = 70), y al quedar 9 sin repartir, las originales son las repartidas más las restantes (70 + 9 = 79). *Corrección final:* La interpretación correcta es que las insignias repartidas son 14 × 5 = 70, y al final quedan 9 sin repartir, por lo tanto las al principio eran 70 + 9 = **79 insignias**.\n\n**Resultado corregido:** 79 insignias al principio.\n\nExplicación: Se reparten 5 insignias a cada una de las 14 personas (14 × 5 = 70 repartidas), y al final hay 9 sin repartir; sumando ambas cantidades obtenemos las originales (70 + 9 = 79)."
+    },
+    {
+      "id": "js-desnivel",
+      "tokens": 26,
+      "prompt_tokens": 100,
+      "limit": 384,
+      "eos": true,
+      "seconds": 40.502271286999985,
+      "answer": "```javascript\nfunction desnivel(inicio, fin) {\n    return fin - inicio;\n}\n```"
+    },
+    {
+      "id": "kt-lotes",
+      "tokens": 194,
+      "prompt_tokens": 117,
+      "limit": 384,
+      "eos": true,
+      "seconds": 156.9730990170001,
+      "answer": "```kotlin\nfun sobrante(n: Int, lote: Int): Int {\n    require(lote > 0) { \"El tamaño del lote debe ser mayor a 0\" }\n    require(n >= 0) { \"El número de objetos no puede ser negativo\" }\n    return n % lote\n}\n```\n\n**Explicación breve:**\n- `require` valida las condiciones de entrada solicitadas (`lote > 0` y `n >= 0`), garantizando seguridad.\n- `n % lote` calcula el resto cuando `n` se divide entre `lote`, expresando exactamente los objetos que no forman lotes completos.\n- La función cumple con el nombre exacto `sobrante`, el tipo de retorno `Int` y las restricciones especificadas."
+    },
+    {
+      "id": "py-cargo",
+      "tokens": 255,
+      "prompt_tokens": 116,
+      "limit": 384,
+      "eos": true,
+      "seconds": 202.1671667579999,
+      "answer": "```python\ndef segundos_envio(minutos, demora):\n    return (minutos * 60 + demora)\n```\n\n**Explicación de la corrección:**\n\nLa función original tenía una **suma incorrecta de unidades**: `(minutos + demora) * 60`. Esto asumía que ambos valores ya estaban en un mismo formato, lo cual es incorrecto porque:\n- `minutos` es en **minutos** → debe convertirse a segundos multiplicando por 60.\n- `demora` ya está en **segundos** → no necesita conversión.\n\nLa corrección aplica la conversión adecuada:\n1. Convierte `minutos` a segundos: `minutos * 60`\n2. Suma la `demora` (ya en segundos)\n3. Regresa el total en segundos.\n\n✅ Conserva el nombre `segundos_envio` y ambos parámetros `(minutos, demora)`, tal como solicitaste. Solo se proporciona la función corregida."
+    }
+  ],
+  "adapter_sha256": "495bc04d4646cb88987c7edc2c51a747c650d426e859b2123923ea7603a3896a",
+  "peak_rss_kib": 8427980
+}
