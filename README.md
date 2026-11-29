@@ -2,7 +2,7 @@
 
 Es una app para usar modelos de IA localmente. La versión 0.4.5 ofrece chat en español con una interfaz de cristal violeta y azul y está diseñada para el Redmi Note 14 Pro 4G con 8 GB de RAM. Usa Kotlin, Jetpack Compose, SQLite y llama.cpp sobre CPU ARM64.
 
-La fase 0.5.0 ajusta LFM3 sobre los pesos originales. [Entrenamiento y evaluación](training/lfm3/README.md).
+La investigación de Nanbeige 4.2 compara los pesos oficiales con un piloto LoRA. Los ensayos anteriores de LFM3 están archivados. [Nanbeige, entrenamiento y evaluación](training/nanbeige/RESULTADOS.md) · [Archivo LFM3](training/lfm3/README.md).
 
 ## Instalar desde el celular
 

@@ -1,0 +1,65 @@
+{
+  "revision": "b82e54bd609793562a75cbf9337970a93369eab5",
+  "suite": "d8d505db10b563b768bf11cbcc1703b2131d08db9bb2e08bde415468e8d69cd8",
+  "cases": [
+    {
+      "id": "archivo",
+      "answer": "Para resolver el problema paso a paso:\n\n---\n\n### **1. Convertir el tamaño total del archivo a MB**\nEl archivo ocupa **1,5 GB** (gigabytes).  \nSe usa la conversión estándar en informática:  \n$$ 1 \\text{ GB} = 1024 \\text{ MB} $$  \nEntonces:  \n$$ 1{,}5 \\text{ GB} = 1{,}5 \\times 1024 = 1536 \\text{ MB} $$\n\n---\n\n### **2. Calcular cuánto se copió (40%)**\nEl 40% del archivo fue copiado:  \n$$ 40\\% \\text{ de } 1536 \\text{ MB} = 0{,}4 \\times 1",
+      "tokens": 192,
+      "eos": false,
+      "seconds": 143.62913496300007
+    },
+    {
+      "id": "sendero",
+      "answer": "Para resolver este problema, seguimos estos pasos:\n\n### 1. **Calcular el tiempo total en horas**\nSe camina **750 metros en 5 minutos**.  \nConvertimos los minutos a horas:  \n$$\n5 \\text{ minutos} = \\frac{5}{60} \\text{ horas} = \\frac{1}{12} \\text{ horas} \\approx 0{,}0833 \\text{ horas}\n$$\n\n### 2. **Expresar la distancia en kilómetros**\n$$\n750 \\text{ metros} = \\frac{750}{1000} \\text{ kilómetros} = 0{,}75 \\text{ km}\n$$\n\n### 3. **Calcular el ritmo medio (velocidad)**\nEl ritmo",
+      "tokens": 192,
+      "eos": false,
+      "seconds": 144.27328077300012
+    },
+    {
+      "id": "limon",
+      "answer": "Para resolver este problema, seguimos estos pasos:\n\n---\n\n### **1. Determinar la fracción usada en total**\nSe usan dos fracciones de la misma botella:\n- Primera cantidad: $ \\frac{3}{8} $ de la botella\n- Segunda cantidad: $ \\frac{1}{6} $ de la botella\n\nPara sumarlas, necesitamos un **mismo denominador**. El mínimo común múltiplo (MCM) de 8 y 6 es **24**:\n\n$$\n\\frac{3}{8} = \\frac{3 \\times 3}{8 \\times 3} = \\frac{9}{24}\n$$\n$$\n\\frac{1}{6} = \\frac{1 \\times 4}{6 \\times 4} = \\frac{4}{2",
+      "tokens": 192,
+      "eos": false,
+      "seconds": 145.79907725700014
+    },
+    {
+      "id": "taller",
+      "answer": "Para resolver este problema, analizamos las necesidades de las bicicletas:\n\n1. **Total de bicicletas**: 32 bicicletas llegan al taller.\n2. **Ruedas necesarias por bicicleta**:\n   - **Un cuarto necesita dos ruedas nuevas**: Esto corresponde a **1 bicicleta** (ya que una bicicleta requiere exactamente 2 ruedas).\n     - Ruedas nuevas para este caso: **2 ruedas**.\n   - **Las demás solo necesitan una rueda nueva**: Las \"demás\" son las restantes bicicletas, es decir:\n     - $ 32 - 1 = 31 $ bicicletas.\n     - Ruedas nuevas para estas: $ 31 \\times 1 = 3",
+      "tokens": 192,
+      "eos": false,
+      "seconds": 145.28880179399994
+    },
+    {
+      "id": "derrame",
+      "answer": "Para determinar el volumen final en mililitros, seguimos estos pasos:\n\n1. **Convertir el volumen inicial a mililitros:**\n   - 0,85 litros = 0,85 × 1000 ml = **850 ml**\n\n2. **Restar el volumen extraído:**\n   - 850 ml − 120 ml = **730 ml**\n\n3. **Añadir el volumen añadido:**\n   - 730 ml + 35 ml = **765 ml**\n\n4. **Convertir el resultado a mililitros (ya está en ml, equivalente a mililitros):**\n   - **765 ml = 765 mililitros**\n\n✅ **Respuesta final:**  \nEl volumen final es",
+      "tokens": 192,
+      "eos": false,
+      "seconds": 145.31219949699994
+    },
+    {
+      "id": "insignias",
+      "answer": "Para resolver este problema, debemos interpretar cuidadosamente la información proporcionada:\n\n**Datos clave:**\n- Se reparten **5 insignias** a cada una de **14 personas**.\n- Al final, quedan **9 personas sin repartir** insignias.\n- Se pregunta: ¿cuántas personas había **al principio**?\n\n---\n\n### Análisis lógico:\n\n1. **Personas que reparten insignias:**  \n   Se indica explícitamente que se reparten insignias a **14 personas**. Esto implica que **14 personas cumplieron con repartir insignias** durante la fiesta.\n\n2. **Personas sin repartir:**  \n   Se dice que quedan **9 sin repartir**. Esto significa que hay **9 personas que no repartieron ninguna insign",
+      "tokens": 192,
+      "eos": false,
+      "seconds": 145.68105255900014
+    },
+    {
+      "id": "js-desnivel",
+      "answer": "Aquí tienes la implementación solicitada en JavaScript. La función `desnivel(inicio, fin)` determina el movimiento entre dos valores (inicio y fin), donde **un ascenso devuelve positivo** y **un descenso devuelve negativo**, y **devuelve una sola función** que puede ser usada posteriormente.\n\n```javascript\nfunction desnivel(inicio, fin) {\n    // Define la función interna que calcula el desnivel\n    const calculoLargo = (valor) => {\n        // Si el valor final (valor) es mayor que el inicial (inicio), es un ascenso (+ positivo)\n        // Si es menor o igual, es un descenso (- negativo)\n        return valor - inicio;\n    };\n\n    // Retorna SOLO la función calculoLargo\n    return calculoLargo;\n",
+      "tokens": 192,
+      "eos": false,
+      "seconds": 145.7810166280001
+    },
+    {
+      "id": "kt-lotes",
+      "answer": "Aquí tienes la función en Kotlin que cumple con las especificaciones solicitadas:\n\n```kotlin\n/**\n * Calcula cuántos objetos quedan sueltos tras agruparlos en lotes completos.\n *\n * @param n cantidad de objetos (no negativa)\n * @param lote tamaño del lote (debe ser mayor que 0)\n * @return número de objetos sueltos (resto de la división n / lote)\n */\nfun sueltos(n: Int, lote: Int): Int {\n    // Validación implícita: lote > 0 y n >= 0 según la especificación\n    return n % lote\n}\n```\n\n### Explicación:\n- **Operador de módulo (`%`)**: Este calcula el resto de la división",
+      "tokens": 192,
+      "eos": false,
+      "seconds": 143.10461966399998
+    }
+  ],
+  "device": "cpu",
+  "total_s": 1158.8809278560002,
+  "peak_rss_kib": 8814548
+}
