@@ -44,13 +44,13 @@ def encoded(tok, row, device):
     return torch.tensor([ids],device=device), torch.tensor([[-100]*len(prefix_ids)+ids[len(prefix_ids):]],device=device)
 
 
-def evaluate(network, tok, device, output):
+def evaluate(network, tok, device, output, suite=RESERVED):
     from transformers import GenerationConfig
     start = time.monotonic()
     data = []
     network.eval()
     with torch.inference_mode():
-        for case in rows(RESERVED):
+        for case in rows(suite):
             inputs = tok(prompt(tok, chat(case["prompt"])), add_special_tokens=False, return_tensors="pt").to(device)
             begin = time.monotonic()
             result = network.generate(**inputs, generation_config=GenerationConfig(
@@ -60,7 +60,7 @@ def evaluate(network, tok, device, output):
             record = dict(id=case["id"], answer=tok.decode(taken,skip_special_tokens=True), tokens=len(taken),
                           eos=bool(taken and taken[-1]==tok.eos_token_id), seconds=time.monotonic()-begin)
             data.append(record)
-            save(output, dict(revision=REV, suite=digest(RESERVED), cases=data, device=device, total_s=time.monotonic()-start,
+            save(output, dict(revision=REV, suite=digest(suite), cases=data, device=device, total_s=time.monotonic()-start,
                               peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss))
             print(case["id"], record["tokens"], flush=True)
 
@@ -125,16 +125,29 @@ def sft(network, tok, device, out):
 
 def main():
     cli=argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("phase",choices=["baseline","pilot"])
+    cli.add_argument("phase",choices=["baseline","pilot","control"])
     cli.add_argument("out",type=Path)
     cli.add_argument("--device",choices=["cpu","cuda"],default="cpu")
+    cli.add_argument("--adapter",type=Path)
     args=cli.parse_args()
+    if (args.phase=="control") != (args.adapter is not None):
+        cli.error("--adapter se requiere exclusivamente para control")
     torch.set_num_threads(2)
     torch.manual_seed(42)
     args.out.mkdir(parents=True,exist_ok=True)
     path=snapshot(True)
     _,tok=loader(path)
     network=model(path,args.device)
+    if args.phase=="control":
+        from peft import PeftModel
+        suite=HERE/"control.jsonl"
+        record=json.loads((args.adapter/"training.json").read_text())
+        if (record["revision"],record["adapter_sha256"]) != (REV,digest(args.adapter/"adapter_model.safetensors")):
+            raise ValueError("Checkpoint de control distinto")
+        evaluate(network,tok,args.device,args.out/"baseline.json",suite)
+        tuned=PeftModel.from_pretrained(network,args.adapter)
+        evaluate(tuned,tok,args.device,args.out/"pilot.json",suite)
+        return
     if args.phase=="pilot":
         from peft import PeftModel
         network=sft(network,tok,args.device,args.out)

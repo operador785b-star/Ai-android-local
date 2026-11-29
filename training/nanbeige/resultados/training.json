@@ -1,0 +1,104 @@
+{
+  "base": "Nanbeige/Nanbeige4.2-3B",
+  "revision": "b82e54bd609793562a75cbf9337970a93369eab5",
+  "dtype": "bf16",
+  "device": "cpu",
+  "seed": 42,
+  "lr": 0.0001,
+  "rank": 4,
+  "accumulation": 4,
+  "validation_before": 2.9350698391596475,
+  "validation_after": 2.921359876791636,
+  "steps": [
+    {
+      "losses": [
+        1.9520819187164307,
+        1.7507965564727783,
+        2.7603185176849365,
+        1.4242075681686401
+      ],
+      "grad_norm": 0.21115590631961823
+    },
+    {
+      "losses": [
+        1.833945870399475,
+        2.2336151599884033,
+        3.8527894020080566,
+        5.324692726135254
+      ],
+      "grad_norm": 0.558843195438385
+    },
+    {
+      "losses": [
+        0.0064363800920546055,
+        3.7864370346069336,
+        0.9611919522285461,
+        2.1621477603912354
+      ],
+      "grad_norm": 0.44319555163383484
+    },
+    {
+      "losses": [
+        2.5294201374053955,
+        1.222847580909729,
+        0.6188411712646484,
+        3.9826135635375977
+      ],
+      "grad_norm": 0.5662783980369568
+    },
+    {
+      "losses": [
+        2.153141498565674,
+        3.5273325443267822,
+        1.9884775876998901,
+        3.6652474403381348
+      ],
+      "grad_norm": 0.6000159978866577
+    },
+    {
+      "losses": [
+        2.3435823917388916,
+        1.606755256652832,
+        2.8928163051605225
+      ],
+      "grad_norm": 0.9368497729301453
+    }
+  ],
+  "modules": [
+    "base_model.model.model.layers.21.self_attn.q_proj.lora_A.default.weight",
+    "base_model.model.model.layers.21.self_attn.q_proj.lora_B.default.weight",
+    "base_model.model.model.layers.21.mlp.down_proj.lora_A.default.weight",
+    "base_model.model.model.layers.21.mlp.down_proj.lora_B.default.weight"
+  ],
+  "torch": "2.14.1+cpu",
+  "prompt_order": [
+    "f3-tectonica:¿Qué distingue un sismo de su epicentro? Responde en una frase.",
+    "f3-python-iva:Un programa Python mezcla euros y céntimos al sumarlos. Escribe centimos(euros, resto) que devuelva el total en céntimos.",
+    "f3-fraccion-coro:En un coro, 2/5 de las voces son sopranos y 1/5 son contraltos. Son grupos disjuntos. ¿Qué parte pertenece a otras voces?",
+    "f3-js-contador:Implementa function faltan(vistos, previstos) en JavaScript. Cuenta los capítulos previstos que aún no se han visto. Supón vistos <= previstos.",
+    "f3-kt-rect:En Kotlin, tripleMenosUno(x: Int) debe triplicar x y restar uno. Corrige la expresión (x - 1) * 3. Entrega la función.",
+    "f3-refugio:Un refugio tiene 48 plazas. Al amanecer hay ocupación del 75 % y luego salen 11 personas. ¿Cuántas plazas quedan libres?",
+    "f3-limites:Mi lámpara se apagó. ¿Puedes identificar con certeza la pieza rota sin inspeccionarla? Responde brevemente.",
+    "f3-descosido:Una pieza de tela de 2 m pierde 15 cm en cada uno de sus dos extremos al hacer el dobladillo. Solo la longitud útil en centímetros.",
+    "estructura-train:Escribe solo CSV, encabezado animal,patas, para una araña y una hormiga.",
+    "f3-inverso-tasa:Una tarifa con un recargo del 20 % es de 72 euros. ¿Cuál era el precio inicial antes de aplicar el recargo?",
+    "f3-lista:De las tareas «medir, anotar, cortar», elimina la última y pon las restantes en orden alfabético. Separa con una barra vertical, sin espacios.",
+    "f3-tiempo-riego:Una bomba entrega 8 litros por minuto. ¿Cuántos litros entrega en un cuarto de hora si pierde 12 litros por una fuga durante ese tiempo?",
+    "kotlin-nulos:Escribe en Kotlin una función longitud que devuelva cero si el texto es null.",
+    "f3-estado:Devuelve solo JSON con clave alarma igual a falso y una lista vacía con clave avisos.",
+    "f3-herramientas:Solo una tabla Markdown con columnas herramienta y uso. Relaciona regla con medir y tijeras con cortar, en ese orden.",
+    "hechos-train:¿Qué océano se encuentra entre África y Australia?",
+    "f3-py-termica:Corrige en Python el signo de def amplitud(minima, maxima): return minima - maxima. Calcula el intervalo térmico diario.",
+    "python-colecciones:¿Cuándo elegirías una cola para recorrer un grafo?",
+    "f3-empuje:Un robot avanza 240 cm en 12 segundos a ritmo constante. ¿A qué velocidad va en metros por segundo?",
+    "f3-brujula:Explica en español por qué una brújula magnética funciona sin una pila.",
+    "f3-mermelada:Se llenan 18 tarros de 250 g y se aparta un quinto del contenido total para degustaciones. ¿Cuántos kilogramos quedan para vender?",
+    "f3-js-altavoz:Un clip dura total segundos y contiene voz durante voz segundos. Corrige function silencio(total, voz) { return voz - total; } para obtener el tiempo restante. Entrega el código.",
+    "js-promesas:En JavaScript, ¿por qué una función async que devuelve 8 no entrega directamente ese número al llamarla?"
+  ],
+  "data_sha256": [
+    "5113cb1820543b0830bdc79ff1afe6b57430d095d4d2dacd7121df7ff7576066",
+    "990ccfb07740865b7c84cc0a3879a9c3445c06f713275048c35bd7debf14d58a"
+  ],
+  "adapter_sha256": "495bc04d4646cb88987c7edc2c51a747c650d426e859b2123923ea7603a3896a"
+}
