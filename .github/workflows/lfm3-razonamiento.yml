@@ -1,0 +1,59 @@
+name: Investigación de LFM3 · razonamiento y programación
+on:
+  workflow_dispatch:
+  push:
+    branches: [inferencia-local]
+    paths: [training/lfm3/fase3/turno.json]
+permissions:
+  contents: read
+jobs:
+  seleccionar:
+    runs-on: ubuntu-24.04
+    outputs:
+      modelos: ${{ steps.lista.outputs.modelos }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: lista
+        run: echo "modelos=$(jq -ce . training/lfm3/fase3/turno.json)" >> "$GITHUB_OUTPUT"
+  comparar:
+    needs: seleccionar
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: ${{ fromJSON(needs.seleccionar.outputs.modelos) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Instalar herramientas de entrenamiento y conversión para CPU
+        run: |
+          set -euo pipefail
+          python -m pip install 'torch==2.14.1+cpu' --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -r training/lfm3/requirements-conversion.txt peft==0.21.2 accelerate==1.15.0 huggingface-hub==2.3.0 safetensors==0.8.0
+          python -m pip check
+          curl -fsSL --retry 3 https://github.com/JetBrains/kotlin/releases/download/v2.0.20/kotlin-compiler-2.0.20.zip -o "$RUNNER_TEMP/kotlin.zip"
+          echo "5f5d2a8ad6a718a002acd0775b67a9e27035872fdbd4b0791e3cb3ea00095931  $RUNNER_TEMP/kotlin.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/kotlin.zip" -d "$RUNNER_TEMP/kotlin"
+          echo "$RUNNER_TEMP/kotlin/kotlinc/bin" >> "$GITHUB_PATH"
+      - name: Verificar datos reservados, respuestas objetivo y ejecución de código
+        run: python training/lfm3/fase2/test_fase2.py -v
+      - name: Entrenar o evaluar
+        env:
+          HF_HOME: ${{ runner.temp }}/hf-lfm3
+          HF_HUB_DISABLE_XET: '1'
+          HF_HUB_DISABLE_TELEMETRY: '1'
+          VARIANT: ${{ matrix.variant }}
+        run: bash training/lfm3/fase3/ejecutar.sh "$VARIANT" "$RUNNER_TEMP/results"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fase3-${{ matrix.variant }}
+          path: ${{ runner.temp }}/results
+          retention-days: 30
+          if-no-files-found: error
