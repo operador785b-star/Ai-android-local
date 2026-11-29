@@ -11,11 +11,11 @@ from pathlib import Path
 NUMBER = r"[+-]?(?:\d+\s*/\s*\d+|\d+(?:[.,]\d+)?)"
 # Dimensión física y factor respecto a la unidad base de cada grupo.
 GROUPS = {
-    "longitud": {"m":1, "metro":1, "metros":1, "cm":"1/100", "km":1000},
-    "volumen": {"l":1, "litros":1, "ml":"1/1000", "mililitros":"1/1000"},
+    "longitud": {"m":1, "metro":1, "metros":1, "cm":"1/100", "centímetros":"1/100", "km":1000, "kilómetros":1000},
+    "volumen": {"l":1, "L":1, "litros":1, "ml":"1/1000", "mL":"1/1000", "mililitros":"1/1000"},
     "velocidad": {"km/h":1, "km/min":60, "m/s":"18/5", "m/min":"3/50"},
     "masa": {"kg":1, "g":"1/1000", "gramos":"1/1000"},
-    "datos": {"MB":1, "GB":1000, "KB":"1/1000"},
+    "datos": {"MB":1, "GB":1000, "kB":"1/1000", "KB":"1/1000", "Mb":"1/8", "MiB":"16384/15625"},
     "moneda": {"€":1, "euros":1, "euro":1},
     "fraccion": {"1":1, "%":"1/100"},
 }
@@ -24,7 +24,8 @@ UNITS = {u:(dim,Fraction(f)) for dim, tab in GROUPS.items() for u,f in tab.items
 
 def equivalent(value, expected, unit):
     if unit == "hora":
-        return bool(re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d", value.strip()) and value.strip() == expected)
+        match = re.fullmatch(r"(\d|[01]\d|2[0-3]):([0-5]\d)", value.strip())
+        return bool(match and f"{int(match[1]):02}:{match[2]}" == expected)
     match = re.fullmatch(rf"\s*({NUMBER})\s*([^\d.]*?)\s*\.?\s*", value)
     if not match:
         return False
@@ -84,7 +85,7 @@ def safe_expr(expr, names):
     except (ValueError, SyntaxError):
         return False
     allowed = (ast.Expression,ast.BinOp,ast.UnaryOp,ast.Compare,ast.Add,ast.Sub,ast.Mult,ast.Mod,
-               ast.USub,ast.UAdd,ast.Eq,ast.NotEq,ast.Lt,ast.LtE,ast.Gt,ast.GtE,ast.Name,ast.Load,ast.Constant)
+               ast.Div,ast.FloorDiv,ast.USub,ast.UAdd,ast.Eq,ast.NotEq,ast.Lt,ast.LtE,ast.Gt,ast.GtE,ast.Name,ast.Load,ast.Constant)
     return all(isinstance(n, allowed) and (not isinstance(n,ast.Name) or n.id in names)
                and (not isinstance(n,ast.Constant) or type(n.value) is int and abs(n.value)<=10000)
                for n in ast.walk(tree))
@@ -141,7 +142,7 @@ def _run(code, specification):
             return False
         names = [p[1] for p in parsed]
         expr = expr.strip()
-        if (len(set(names))!=len(names) or not re.fullmatch(r"[a-zA-Z_0-9 ()+*%!=<> \t-]+",expr) or
+        if (len(set(names))!=len(names) or not re.fullmatch(r"[a-zA-Z_0-9 ()+*/%!=<> \t-]+",expr) or
             not safe_expr(expr.replace("!==","!=").replace("===","=="),names)):
             return False
         calls = [name+"("+",".join(map(str,xs))+")" for xs,_ in tests]

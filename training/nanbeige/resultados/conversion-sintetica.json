@@ -1,0 +1,8 @@
+{
+  "synthetic": true,
+  "gguf_architecture": "nanbeige",
+  "loops": 2,
+  "tensors": 21,
+  "type": "bf16",
+  "llama_revision": "171527522610996f5f0acf12334e185156ca8f44"
+}
