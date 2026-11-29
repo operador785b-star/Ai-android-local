@@ -1,7 +1,7 @@
 import sys
 import unittest
 from fractions import Fraction
-from corpus import HERE, ROOT, rows, splits, digest
+from corpus import HERE, ROOT, rows, splits, digest, key
 from compare import compare
 
 sys.path.insert(0, str(ROOT / "evaluation"))
@@ -22,6 +22,18 @@ class SpanishBench(unittest.TestCase):
         train = {r["family"]: r["answer"] for r in sets["train"]}
         self.assertIn(str(350-125), train["saldo"])
         self.assertEqual(len({r["id"] for r in cases}), len(cases))
+
+    def test_transfer_has_distinct_questions_and_verified_values(self):
+        known = {key(r["prompt"]) for file in ("examples.jsonl", "holdout.jsonl")
+                 for r in rows(HERE / file)}
+        cases = rows(HERE / "transferencia-es.jsonl")
+        prompts = {key(c["prompt"]) for c in cases}
+        self.assertEqual(len(prompts), len(cases))
+        self.assertFalse(known & prompts)
+        self.assertEqual([int(c["expect"]) for c in cases if c["check"] == "exact"], [43 - 8, 72 // 2])
+        for case, expected in zip(cases[-2:], ('{"sillas":6,"mesas":null}', '{"sillas":6,"mesas":0}'), strict=True):
+            self.assertTrue(verify(case, expected))
+        self.assertFalse(verify(cases[-2], '{"sillas":6,"mesas":0}'))
 
     def test_format_rejects_extra_prose(self):
         cases = rows(HERE / "holdout.jsonl")

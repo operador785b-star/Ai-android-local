@@ -1,6 +1,6 @@
 # Entrenar LFM3 para IA Local Android
 
-La fase 0.5.0 usa los pesos entrenables BF16 de LiquidAI/LFM3-1.7B. La app admite varios GGUF en paralelo y calcula la huella al importarlos. Las versiones de entrenamiento y las entregas instalables se identifican por separado. [Abrir el cuaderno en Colab desde el móvil](https://colab.research.google.com/github/operador785b-star/Ai-android-local/blob/inferencia-local/training/lfm3/colab.ipynb) · [Datos y rúbricas](DATOS.md).
+La fase 0.5.0 usa los pesos entrenables BF16 de LiquidAI/LFM3-1.7B. La app admite varios GGUF en paralelo y calcula la huella al importarlos. Las versiones de entrenamiento y las entregas instalables se identifican por separado. [Abrir el cuaderno en Colab desde el móvil](https://colab.research.google.com/github/operador785b-star/Ai-android-local/blob/inferencia-local/training/lfm3/colab.ipynb) · [Datos y rúbricas](DATOS.md) · [Resultados y decisión para el Redmi](RESULTADOS.md).
 
 ## Modelo y receta
 
