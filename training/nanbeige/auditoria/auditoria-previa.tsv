@@ -1,0 +1,19 @@
+caso	tipo	evidencia
+archivo	truncamiento y unidades	75 y 192 sin resultado. A 192 ambos usan 1024 MB por GB pese a que se pidieron unidades decimales. El factor es un error observado aunque el cálculo haya quedado inconcluso.
+sendero	truncamiento	Ambos convierten 750 m en 0,75 km y cinco minutos en 1/12 h. Ninguno escribe 9 km/h antes del corte. La aritmética visible es correcta.
+limon	truncamiento	Ambos plantean sumar las porciones y avanzan a denominador 24. Falta el complemento 11/24. La salida parcial del piloto no permite concluir pérdida aritmética.
+taller	truncamiento y razonamiento	El original llama décima parte a un cuarto en el banco corto. En el control ambos tratan el cuarto como una bicicleta, en lugar de ocho. El planteamiento incorrecto precede al corte.
+derrame	truncamiento	Con 75 tokens ambos se quedan en la conversión. Con 192 ambos muestran 765 ml en el cálculo, aunque el resumen final se corta.
+insignias	truncamiento y referente ambiguo	Ambos interpretan personas en lugar de insignias. El sustantivo se omitió después de «quedan 9». La versión nueva lo explicita.
+js-desnivel	truncamiento y contrato ambiguo	Ambos empiezan un cuerpo incompleto y devuelven una función interna. El enunciado decía «devuelve una sola función», que mezcla el artefacto solicitado con el tipo de retorno.
+py-lindes	contenido y contrato correctos	Ambos entregan b - a + 1. Pasa a=b, extremos con signo y un intervalo desde cero.
+kt-lotes	truncamiento y firma	Con 90 se corta el código. Con 192 el original define sobrantes y el piloto sueltos. El módulo es correcto. La API no coincide con sobrante y la solución tampoco usa cuerpo de expresión.
+cobre	ortografía y formato	«Ampímetro» permite identificar el amperímetro. La prueba de conocimiento lo acepta. La grafía y el énfasis Markdown incumplen una respuesta literal de una palabra.
+ecuador	error factual y truncamiento	Ambos afirman Greenwich y luego mencionan que el ecuador corresponde a latitud cero. Un texto contradictorio no recibe crédito por contener la palabra correcta.
+siglas	seguimiento de instrucciones	Ambos conservan las palabras correctas, con orden contrario, minúsculas y espacio adicional.
+remiendo	truncamiento y longitud	Ambos llegan al límite. El original entrega una frase utilizable aunque se pidieron dos. El piloto abre una segunda frase y queda a medias. La diferencia describe la respuesta entregada, no capacidad general de escribir español.
+censo	formato	Los dos objetos preservan cero como número y el desconocido como null. Las cercas Markdown impiden pasar el texto directamente a un analizador JSON.
+cajas	razonamiento	Ambos dan B pese a que con B las dos proposiciones serían verdaderas. Con A exactamente una es verdadera.
+permutacion	razonamiento	Ambos dan Inés, que el enunciado coloca en un extremo. Max está en el centro.
+cita	serialización	Ambos usan barras invertidas dentro del campo. CSV estricto requiere duplicar las comillas y preservar el valor literal.
+turnos	formato	Los datos y el orden son correctos. Las cabeceras se pidieron en minúsculas y ambos las capitalizan.

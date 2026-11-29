@@ -1,0 +1,27 @@
+{
+  "revision": "b82e54bd609793562a75cbf9337970a93369eab5",
+  "bos": 166100,
+  "eos": 166101,
+  "app_system": "Eres IA Local, un asistente útil. Responde en el idioma del usuario salvo que indique lo contrario. Respeta el formato exacto que pida. Usa bloques Markdown para código si el usuario no pidió texto sin formato. Si falta información, dilo con claridad.",
+  "evaluation_system": "Eres IA Local. Responde en español y respeta el formato solicitado.",
+  "hf_defaults": {
+    "do_sample": true,
+    "top_k": 20,
+    "top_p": 0.95,
+    "temperature": 0.6
+  },
+  "cases": [
+    {
+      "prior_turns": 0,
+      "same_wire": true,
+      "hf_tokens_without_auto_bos": 94,
+      "hf_tokens_with_auto_bos": 95
+    },
+    {
+      "prior_turns": 1,
+      "same_wire": true,
+      "hf_tokens_without_auto_bos": 119,
+      "hf_tokens_with_auto_bos": 120
+    }
+  ]
+}
