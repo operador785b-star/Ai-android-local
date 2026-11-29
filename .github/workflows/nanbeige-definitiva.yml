@@ -1,0 +1,43 @@
+name: Nanbeige 4.2 · banco independiente
+on:
+  workflow_dispatch:
+  push:
+    branches: [inferencia-local]
+    paths: [training/nanbeige/definitiva/lanzamiento.json]
+permissions:
+  contents: read
+jobs:
+  cpu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: [0,1,2,3,4,5,6,7]
+    env:
+      PARTE: ${{ matrix.parte }}
+      HF_HUB_DISABLE_XET: '1'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar el entorno CPU
+        run: |
+          echo "HF_HOME=$RUNNER_TEMP/hub" >> "$GITHUB_ENV"
+          pip install 'torch==2.14.1+cpu' --index-url https://download.pytorch.org/whl/cpu
+          pip install -r training/nanbeige/requirements.txt
+          pip check
+      - name: Comparar original y adaptador sin actualizar pesos
+        run: |
+          dir="$RUNNER_TEMP/nanbeige"
+          mkdir -p "$dir"
+          unzip -q training/nanbeige/resultados/adaptador-piloto.zip -d "$dir"
+          python training/nanbeige/auditoria/inferir.py "$dir/adapter" "$RUNNER_TEMP/informe" --suite training/nanbeige/definitiva/casos.jsonl --parte "$PARTE" --partes 8
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nanbeige-definitiva-${{ matrix.parte }}
+          path: ${{ runner.temp }}/informe
+          retention-days: 30
