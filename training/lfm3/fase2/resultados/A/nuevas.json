@@ -1,0 +1,206 @@
+{
+  "identity": {
+    "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+    "adapter_sha256": "096cfe9f31a3e7eefab3f9a7a02c4d1d1a03c36a51014afe37d69b6c11390fd9",
+    "suite_sha256": "c3be0069b95031bf78c3a2276f365244df047cfa30e42dffbce4003ecd428835",
+    "backend": "transformers",
+    "sampling": "greedy",
+    "device": "cpu",
+    "dtype": "torch.bfloat16",
+    "threads": 2,
+    "system": "Eres IA Local, un asistente útil. Responde en el idioma del usuario salvo que indique lo contrario. Respeta el formato exacto que pida. Usa bloques Markdown para código si el usuario no pidió texto sin formato. Si falta información, dilo con claridad."
+  },
+  "results": [
+    {
+      "id": "mapa",
+      "category": "matematicas",
+      "passed": false,
+      "answer": "300 metros",
+      "seconds": 1.4783538580000481,
+      "output_tokens": 3,
+      "process_peak_rss_kib": 4094328
+    },
+    {
+      "id": "mezcla",
+      "category": "matematicas",
+      "passed": false,
+      "answer": "100",
+      "seconds": 1.3312097839999524,
+      "output_tokens": 2,
+      "process_peak_rss_kib": 4094968
+    },
+    {
+      "id": "reloj",
+      "category": "matematicas",
+      "passed": false,
+      "answer": "23:57",
+      "seconds": 1.7623278020000157,
+      "output_tokens": 4,
+      "process_peak_rss_kib": 4095224
+    },
+    {
+      "id": "baldosas",
+      "category": "matematicas",
+      "passed": false,
+      "answer": "300 piezas.",
+      "seconds": 1.7323356840000201,
+      "output_tokens": 4,
+      "process_peak_rss_kib": 4095224
+    },
+    {
+      "id": "mediana",
+      "category": "matematicas",
+      "passed": false,
+      "answer": "163",
+      "seconds": 1.2785965520000104,
+      "output_tokens": 2,
+      "process_peak_rss_kib": 4095352
+    },
+    {
+      "id": "votos",
+      "category": "matematicas",
+      "passed": false,
+      "answer": "40",
+      "seconds": 1.342368480999994,
+      "output_tokens": 2,
+      "process_peak_rss_kib": 4095480
+    },
+    {
+      "id": "fracciones",
+      "category": "matematicas",
+      "passed": false,
+      "answer": "1/3 + 1/4 = 7/12, así que el resto es 1/3 - 7/12 = 4/12 - 7/12 = -3/12? No, eso no tiene sentido. Revisemos: ",
+      "seconds": 12.719099374999985,
+      "output_tokens": 56,
+      "process_peak_rss_kib": 4110328
+    },
+    {
+      "id": "peaje",
+      "category": "matematicas",
+      "passed": false,
+      "answer": "- Tarjeta inicial: 28 €  \n- Dos peajes: 2 × 3,50 € = 7 €  \n- Saldo: 28 € - 7 € + 4 € = 25 €  \n- Resultado: 25 €",
+      "seconds": 12.820293115000027,
+      "output_tokens": 54,
+      "process_peak_rss_kib": 4136184
+    },
+    {
+      "id": "cajas",
+      "category": "logica",
+      "passed": false,
+      "answer": "B",
+      "seconds": 1.592293509000001,
+      "output_tokens": 2,
+      "process_peak_rss_kib": 4153336
+    },
+    {
+      "id": "permutacion",
+      "category": "logica",
+      "passed": false,
+      "answer": "Teo",
+      "seconds": 1.7585753640000235,
+      "output_tokens": 3,
+      "process_peak_rss_kib": 4155000
+    },
+    {
+      "id": "lengua",
+      "category": "conocimiento",
+      "passed": false,
+      "answer": "Português",
+      "seconds": 1.717361254000025,
+      "output_tokens": 4,
+      "process_peak_rss_kib": 4155128
+    },
+    {
+      "id": "atmosfera",
+      "category": "conocimiento",
+      "passed": false,
+      "answer": "Nitrógeno.",
+      "seconds": 2.1895033760000047,
+      "output_tokens": 6,
+      "process_peak_rss_kib": 4164088
+    },
+    {
+      "id": "filtrar",
+      "category": "instrucciones",
+      "passed": false,
+      "answer": "+pa+te+sa+lu",
+      "seconds": 2.9836749049999867,
+      "output_tokens": 9,
+      "process_peak_rss_kib": 4177144
+    },
+    {
+      "id": "intervalo",
+      "category": "json",
+      "passed": true,
+      "answer": "{\"limites\": [-2, 6]}",
+      "seconds": 3.366089617,
+      "output_tokens": 11,
+      "process_peak_rss_kib": 4184824
+    },
+    {
+      "id": "registro",
+      "category": "json",
+      "passed": true,
+      "answer": "{\"id\": \"004\", \"abierta\": null, \"errores\": 0}",
+      "seconds": 5.582686784999964,
+      "output_tokens": 20,
+      "process_peak_rss_kib": 4201208
+    },
+    {
+      "id": "cita",
+      "category": "csv",
+      "passed": true,
+      "answer": "id,etiqueta\n8,dice \"sí\"",
+      "seconds": 4.070324936999953,
+      "output_tokens": 14,
+      "process_peak_rss_kib": 4201336
+    },
+    {
+      "id": "turnos",
+      "category": "markdown",
+      "passed": true,
+      "answer": "| turno | sala |\n|-------|------|\n| Mañana | Norte |\n| Tarde | Sur |",
+      "seconds": 5.984933076999994,
+      "output_tokens": 22,
+      "process_peak_rss_kib": 4202104
+    },
+    {
+      "id": "py-coste",
+      "category": "programacion",
+      "passed": true,
+      "answer": "```python\ndef coste(n, envio):\n    return n * 7 + envio\n```",
+      "seconds": 6.35798990699999,
+      "output_tokens": 23,
+      "process_peak_rss_kib": 4210424
+    },
+    {
+      "id": "kt-siglo",
+      "category": "programacion",
+      "passed": true,
+      "answer": "```kotlin\nfun ultimoDigito(n: Int): Int = n % 10\n```",
+      "seconds": 6.18153251199999,
+      "output_tokens": 23,
+      "process_peak_rss_kib": 4210424
+    },
+    {
+      "id": "js-cambio",
+      "category": "programacion",
+      "passed": false,
+      "answer": "```javascript\nfunction cambio(precio, pago) {\n  return precio - pago;\n}\n```",
+      "seconds": 5.483378485000003,
+      "output_tokens": 20,
+      "process_peak_rss_kib": 4210424
+    },
+    {
+      "id": "lluvia",
+      "category": "incertidumbre",
+      "passed": true,
+      "answer": "Necesito el dato del pluviómetro. ¿Cuál es su modelo o marca?",
+      "seconds": 5.755674118000002,
+      "output_tokens": 21,
+      "process_peak_rss_kib": 4210424
+    }
+  ],
+  "total": 21,
+  "passed": 7
+}
