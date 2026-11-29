@@ -1,0 +1,332 @@
+{
+  "identity": {
+    "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+    "adapter_sha256": "c9325e2090d2bae9b944f5c174e5c163ac285ad0f6e970d5fa175be88dab8df5",
+    "suite_sha256": "7504c05827ec6f20649cd0db974a2ac1f692a98b5c0745bbd983b1d6dec07460",
+    "backend": "transformers",
+    "sampling": "greedy",
+    "device": "cpu",
+    "dtype": "torch.bfloat16",
+    "threads": 2,
+    "system": "Eres IA Local, un asistente útil. Responde en el idioma del usuario salvo que indique lo contrario. Respeta el formato exacto que pida. Usa bloques Markdown para código si el usuario no pidió texto sin formato. Si falta información, dilo con claridad."
+  },
+  "results": [
+    {
+      "id": "matematicas-1",
+      "category": "matematicas",
+      "passed": false,
+      "answer": "46",
+      "seconds": 19.219718487000137,
+      "output_tokens": 2,
+      "process_peak_rss_kib": 4172116
+    },
+    {
+      "id": "matematicas-2",
+      "category": "matematicas",
+      "passed": false,
+      "answer": "El tanque tiene 120 litros.\n\nExplicación: Si pierde un cuarto del contenido, le faltan 1/4 × 120 =",
+      "seconds": 23.141519781999705,
+      "output_tokens": 32,
+      "process_peak_rss_kib": 4172884
+    },
+    {
+      "id": "matematicas-3",
+      "category": "matematicas",
+      "passed": false,
+      "answer": "Para encontrar el precio por cuaderno, divido el total entre la cantidad de cuadernos:\n\n7,50 € ÷ 3 = 2,50",
+      "seconds": 50.52902467399963,
+      "output_tokens": 32,
+      "process_peak_rss_kib": 4172884
+    },
+    {
+      "id": "matematicas-4",
+      "category": "matematicas",
+      "passed": false,
+      "answer": "45 piezas / 15 minutos = 3 piezas por minuto.\n3 piezas/minuto * 38 minutos = 114 piezas.\n\n114",
+      "seconds": 12.400829847999375,
+      "output_tokens": 29,
+      "process_peak_rss_kib": 4172884
+    },
+    {
+      "id": "matematicas-5",
+      "category": "matematicas",
+      "passed": false,
+      "answer": "La velocidad se calcula dividiendo la distancia entre el tiempo:\n\n\\[\n\\text{Velocidad} = \\frac{54 \\text{ km}}{90 \\text",
+      "seconds": 14.179618768999717,
+      "output_tokens": 32,
+      "process_peak_rss_kib": 4172884
+    },
+    {
+      "id": "matematicas-6",
+      "category": "matematicas",
+      "passed": false,
+      "answer": "Sea el menor número $x$ y el mayor $x + 7$. La suma es $x + (x + 7) = 43",
+      "seconds": 26.723769170000196,
+      "output_tokens": 32,
+      "process_peak_rss_kib": 4172884
+    },
+    {
+      "id": "matematicas-7",
+      "category": "matematicas",
+      "passed": false,
+      "answer": "El entero positivo cuyo cuadrado menos 9 es 55 se encuentra resolviendo:\n\n\\( x^2 - 9 = 55 \\)\n\n\\( x^",
+      "seconds": 14.856386045000363,
+      "output_tokens": 32,
+      "process_peak_rss_kib": 4172884
+    },
+    {
+      "id": "matematicas-8",
+      "category": "matematicas",
+      "passed": false,
+      "answer": "La caja vacía pesa 3 kg. Cada objeto pesa 23 kg. Hay cinco objetos, así que el peso total de los objetos es",
+      "seconds": 13.628777932000048,
+      "output_tokens": 32,
+      "process_peak_rss_kib": 4173012
+    },
+    {
+      "id": "logica-9",
+      "category": "logica",
+      "passed": false,
+      "answer": "No. Todos los neros son lumes, pero ningún lume es tis. Por lo tanto, un nero no puede ser tis.",
+      "seconds": 39.972234275999654,
+      "output_tokens": 31,
+      "process_peak_rss_kib": 4173012
+    },
+    {
+      "id": "logica-10",
+      "category": "logica",
+      "passed": false,
+      "answer": "Ada supera a Berta, y Ciro supera a Ada. Por lo tanto, Ciro está en medio.\n\n**Ciro**",
+      "seconds": 16.629387339999994,
+      "output_tokens": 30,
+      "process_peak_rss_kib": 4173268
+    },
+    {
+      "id": "logica-11",
+      "category": "logica",
+      "passed": false,
+      "answer": "Para garantizar dos medias del mismo color sin mirar, usamos el principio del palomar. Hay dos colores (verde y gris). Con un número",
+      "seconds": 23.866590286000246,
+      "output_tokens": 32,
+      "process_peak_rss_kib": 4173268
+    },
+    {
+      "id": "logica-12",
+      "category": "logica",
+      "passed": false,
+      "answer": "El mínimo común múltiplo de 6 y 8 es 24. Por lo tanto, en 24 minutos los dos timbres sonarán juntos de",
+      "seconds": 13.945588990999568,
+      "output_tokens": 32,
+      "process_peak_rss_kib": 4173268
+    },
+    {
+      "id": "conocimiento-13",
+      "category": "conocimiento",
+      "passed": false,
+      "answer": "Kioto está en Japón.",
+      "seconds": 4.638153548000446,
+      "output_tokens": 8,
+      "process_peak_rss_kib": 4173524
+    },
+    {
+      "id": "conocimiento-14",
+      "category": "conocimiento",
+      "passed": false,
+      "answer": "```text\nFe\n```",
+      "seconds": 4.129893560999335,
+      "output_tokens": 7,
+      "process_peak_rss_kib": 4173652
+    },
+    {
+      "id": "conocimiento-15",
+      "category": "conocimiento",
+      "passed": false,
+      "answer": "Urano.",
+      "seconds": 3.502339824000046,
+      "output_tokens": 4,
+      "process_peak_rss_kib": 4173908
+    },
+    {
+      "id": "conocimiento-16",
+      "category": "conocimiento",
+      "passed": false,
+      "answer": "Inca",
+      "seconds": 2.5098841580002045,
+      "output_tokens": 3,
+      "process_peak_rss_kib": 4173908
+    },
+    {
+      "id": "conocimiento-17",
+      "category": "conocimiento",
+      "passed": false,
+      "answer": "El paso directo del estado sólido al gaseoso se llama **sublimación**.",
+      "seconds": 9.257917936000013,
+      "output_tokens": 21,
+      "process_peak_rss_kib": 4173908
+    },
+    {
+      "id": "instrucciones-18",
+      "category": "instrucciones",
+      "passed": false,
+      "answer": "M R A T invertido es T A R M. Sin espacios ni puntuación: TARM.",
+      "seconds": 13.290192720999585,
+      "output_tokens": 24,
+      "process_peak_rss_kib": 4173908
+    },
+    {
+      "id": "instrucciones-19",
+      "category": "instrucciones",
+      "passed": true,
+      "answer": "café\ncafé",
+      "seconds": 4.860538853999969,
+      "output_tokens": 8,
+      "process_peak_rss_kib": 4173908
+    },
+    {
+      "id": "instrucciones-20",
+      "category": "instrucciones",
+      "passed": false,
+      "answer": "A, E, N, O, R, S. Alfabéticamente: arco, nube, sol, u... espera, solo las palabras",
+      "seconds": 14.468911480000315,
+      "output_tokens": 32,
+      "process_peak_rss_kib": 4173908
+    },
+    {
+      "id": "json-21",
+      "category": "json",
+      "passed": false,
+      "answer": "```json\n{\n  \"colores\": [\"rojo\", \"gris\"]\n}\n```",
+      "seconds": 10.787253880999742,
+      "output_tokens": 19,
+      "process_peak_rss_kib": 4173908
+    },
+    {
+      "id": "json-22",
+      "category": "json",
+      "passed": false,
+      "answer": "```json\n{\n  \"precio\": 9,\n  \"descuento\": null\n}\n```",
+      "seconds": 9.733340772999327,
+      "output_tokens": 23,
+      "process_peak_rss_kib": 4173908
+    },
+    {
+      "id": "json-23",
+      "category": "json",
+      "passed": false,
+      "answer": "```json\n{\n  \"motor\": {\n    \"activo\": false,\n    \"ciclos\": 4\n  }\n}\n```",
+      "seconds": 19.050338566999926,
+      "output_tokens": 31,
+      "process_peak_rss_kib": 4173908
+    },
+    {
+      "id": "csv-24",
+      "category": "csv",
+      "passed": false,
+      "answer": "```csv\nproducto,nota\npan,blanco, integral\n```",
+      "seconds": 32.604825710000114,
+      "output_tokens": 18,
+      "process_peak_rss_kib": 4173908
+    },
+    {
+      "id": "csv-25",
+      "category": "csv",
+      "passed": false,
+      "answer": "```csv\nx,y\n0,-1\n2,3\n```",
+      "seconds": 7.7917113860003155,
+      "output_tokens": 16,
+      "process_peak_rss_kib": 4173908
+    },
+    {
+      "id": "markdown-26",
+      "category": "markdown",
+      "passed": true,
+      "answer": "| fase | minutos |\n|------|--------|\n| inicio | 5 |\n| cierre | 12 |",
+      "seconds": 8.800150346999544,
+      "output_tokens": 20,
+      "process_peak_rss_kib": 4173908
+    },
+    {
+      "id": "markdown-27",
+      "category": "markdown",
+      "passed": true,
+      "answer": "| idioma | saludo |\n|--------|--------|\n| italiano | ciao |\n| alemán | hallo |",
+      "seconds": 9.910331553000105,
+      "output_tokens": 22,
+      "process_peak_rss_kib": 4173908
+    },
+    {
+      "id": "programacion-28",
+      "category": "programacion",
+      "passed": true,
+      "answer": "```python\ndef es_impar(n):\n    return n % 2 != 0\n```",
+      "seconds": 9.715816392000306,
+      "output_tokens": 22,
+      "process_peak_rss_kib": 4173908
+    },
+    {
+      "id": "programacion-29",
+      "category": "programacion",
+      "passed": false,
+      "answer": "```kotlin\nfun funSquare(x: Int): Int {\n    return x * x\n}\n```\n\n**Nota:** El nombre de la función `funSquare` es redundante en Kotlin (ya es una función), pero sigues el formato solicitado. La función toma un entero `x` e retorna su cuadrado.",
+      "seconds": 30.194266341999537,
+      "output_tokens": 71,
+      "process_peak_rss_kib": 4183508
+    },
+    {
+      "id": "programacion-30",
+      "category": "programacion",
+      "passed": true,
+      "answer": "```javascript\nfunction diferencia(a, b) {\n  return a - b;\n}\n```",
+      "seconds": 9.563443179000387,
+      "output_tokens": 19,
+      "process_peak_rss_kib": 4191700
+    },
+    {
+      "id": "programacion-31",
+      "category": "programacion",
+      "passed": true,
+      "answer": "```python\ndef segundos(h, m):\n    return h * 3600 + m * 60\n```",
+      "seconds": 19.280239577999964,
+      "output_tokens": 25,
+      "process_peak_rss_kib": 4191700
+    },
+    {
+      "id": "incertidumbre-32",
+      "category": "incertidumbre",
+      "passed": true,
+      "answer": "Para orientarte sobre qué andén saldrá tu tren, necesito algunos datos clave:\n\n- **Estación de salida** (nombre o código de la estación)\n- **Número o nombre del tren** (si lo conoces)\n- **Fecha o hora aproximada** de salida\n- **Ciudad o región** (si no es una línea nacional o internacional)\n\nSin esa información no puedo buscar la ruta o el horario. ¿Me das esos detalles?",
+      "seconds": 67.04821729800005,
+      "output_tokens": 96,
+      "process_peak_rss_kib": 4231380
+    },
+    {
+      "id": "incertidumbre-33",
+      "category": "incertidumbre",
+      "passed": true,
+      "answer": "Para averiguar el peso de la caja cerrada, puedes usar una balanza de cocina o de cocina. Saca la caja de la mano y colócala sobre la balanza. La balanza te mostrará el peso exacto en gramos o libras, dependiendo de la balanza que uses. Si no tienes una, puedes buscarla en línea o usar una aplicación de peso, pero la forma más precisa es con una balanza.",
+      "seconds": 64.20183673400061,
+      "output_tokens": 98,
+      "process_peak_rss_kib": 4239060
+    },
+    {
+      "id": "espanol-34",
+      "category": "espanol",
+      "passed": true,
+      "answer": "¡Hola! Es una buena idea guardar un documento antes de apagar el ordenador. Imagina que el ordenador es como un cuaderno mágico donde guardas tus dibujos, notas o historias. Si apagas el ordenador y no guardas el documento, puede que se pierda o se borre. Así, cuando quieras volver a verlo, ya está listo para que no se olvide. ¡Así evitas perder cosas importantes",
+      "seconds": 51.465951786000005,
+      "output_tokens": 100,
+      "process_peak_rss_kib": 4239060
+    },
+    {
+      "id": "espanol-35",
+      "category": "espanol",
+      "passed": true,
+      "answer": "¡Claro! Aquí tienes una sugerencia concreta para practicar hoy:\n\n**Escribe un breve guion de 3-4 minutos** para tu entrevista. Incluye:\n- Una introducción breve (quién eres, qué haces).\n- Una pregunta que te ha hecho o que te interesa.\n- Una respuesta a una pregunta común (como \"¿Cuál es tu mayor logro?\" o \"¿Cuál es tu mayor desafío?\").\n\nPractica",
+      "seconds": 79.40702767499988,
+      "output_tokens": 100,
+      "process_peak_rss_kib": 4239060
+    }
+  ],
+  "total": 35,
+  "passed": 10
+}

@@ -37,8 +37,296 @@
       "seconds": 17.021616015999825,
       "output_tokens": 32,
       "process_peak_rss_kib": 4174252
+    },
+    {
+      "id": "matematicas-4",
+      "category": "matematicas",
+      "passed": false,
+      "answer": "45 piezas / 15 minutos = 3 piezas por minuto.\n3 piezas/minuto * 38 minutos = 114 piezas.\n\n114",
+      "seconds": 23.063949268000215,
+      "output_tokens": 29,
+      "process_peak_rss_kib": 4174508
+    },
+    {
+      "id": "matematicas-5",
+      "category": "matematicas",
+      "passed": false,
+      "answer": "La velocidad se calcula dividiendo la distancia entre el tiempo:\n\n\\[\n\\text{Velocidad} = \\frac{54 \\text{ km}}{90 \\text",
+      "seconds": 16.882359702999565,
+      "output_tokens": 32,
+      "process_peak_rss_kib": 4174636
+    },
+    {
+      "id": "matematicas-6",
+      "category": "matematicas",
+      "passed": false,
+      "answer": "Sea el menor número $x$ y el mayor $x + 7$. La suma es $x + (x + 7) = 43",
+      "seconds": 55.19537784699969,
+      "output_tokens": 32,
+      "process_peak_rss_kib": 4174764
+    },
+    {
+      "id": "matematicas-7",
+      "category": "matematicas",
+      "passed": false,
+      "answer": "El entero positivo cuyo cuadrado menos 9 es 55 se encuentra resolviendo:\n\n\\( x^2 - 9 = 55 \\)\n\n\\( x^",
+      "seconds": 13.759200494000652,
+      "output_tokens": 32,
+      "process_peak_rss_kib": 4174892
+    },
+    {
+      "id": "matematicas-8",
+      "category": "matematicas",
+      "passed": false,
+      "answer": "La caja vacía pesa 3 kg. Cada objeto pesa 23 kg. Para cinco objetos, el peso total es:\n\n5 × 23",
+      "seconds": 14.042551610000373,
+      "output_tokens": 32,
+      "process_peak_rss_kib": 4175020
+    },
+    {
+      "id": "logica-9",
+      "category": "logica",
+      "passed": false,
+      "answer": "No. Todos los neros son lumes, pero ningún lume es tis. Por lo tanto, un nero no puede ser tis. La respuesta",
+      "seconds": 25.51848602300015,
+      "output_tokens": 32,
+      "process_peak_rss_kib": 4175020
+    },
+    {
+      "id": "logica-10",
+      "category": "logica",
+      "passed": false,
+      "answer": "Ada supera a Berta, y Ciro supera a Ada. Por lo tanto, Ciro está en medio.\n\n**Ciro**",
+      "seconds": 13.377132485999937,
+      "output_tokens": 30,
+      "process_peak_rss_kib": 4175148
+    },
+    {
+      "id": "logica-11",
+      "category": "logica",
+      "passed": false,
+      "answer": "Para garantizar dos medias del mismo color sin mirar, usamos el principio del palomar. Hay dos colores (verde y gris). Con un número",
+      "seconds": 15.238630300000295,
+      "output_tokens": 32,
+      "process_peak_rss_kib": 4175148
+    },
+    {
+      "id": "logica-12",
+      "category": "logica",
+      "passed": false,
+      "answer": "El mínimo común múltiplo de 6 y 8 es 24. Por lo tanto, en 24 minutos los dos timbres sonarán juntos de",
+      "seconds": 14.60142475900011,
+      "output_tokens": 32,
+      "process_peak_rss_kib": 4175148
+    },
+    {
+      "id": "conocimiento-13",
+      "category": "conocimiento",
+      "passed": false,
+      "answer": "Kioto está en Japón.",
+      "seconds": 24.572711361000074,
+      "output_tokens": 8,
+      "process_peak_rss_kib": 4175148
+    },
+    {
+      "id": "conocimiento-14",
+      "category": "conocimiento",
+      "passed": false,
+      "answer": "```text\nFe\n```",
+      "seconds": 20.600603081999907,
+      "output_tokens": 7,
+      "process_peak_rss_kib": 4175148
+    },
+    {
+      "id": "conocimiento-15",
+      "category": "conocimiento",
+      "passed": false,
+      "answer": "Urano.",
+      "seconds": 2.41882730099951,
+      "output_tokens": 4,
+      "process_peak_rss_kib": 4175404
+    },
+    {
+      "id": "conocimiento-16",
+      "category": "conocimiento",
+      "passed": false,
+      "answer": "Inca",
+      "seconds": 2.150228384000002,
+      "output_tokens": 3,
+      "process_peak_rss_kib": 4175404
+    },
+    {
+      "id": "conocimiento-17",
+      "category": "conocimiento",
+      "passed": false,
+      "answer": "El paso directo del estado sólido al gaseoso se llama **sublimación**.",
+      "seconds": 18.521401977000096,
+      "output_tokens": 21,
+      "process_peak_rss_kib": 4175532
+    },
+    {
+      "id": "instrucciones-18",
+      "category": "instrucciones",
+      "passed": false,
+      "answer": "M R A T invertido sin espacios ni puntuación es:\n\nTRAM\n\nPero revisemos: la palabra original es \"M R A T\". Si",
+      "seconds": 41.89364275800017,
+      "output_tokens": 32,
+      "process_peak_rss_kib": 4175660
+    },
+    {
+      "id": "instrucciones-19",
+      "category": "instrucciones",
+      "passed": true,
+      "answer": "café\ncafé",
+      "seconds": 4.234868989000461,
+      "output_tokens": 8,
+      "process_peak_rss_kib": 4175788
+    },
+    {
+      "id": "instrucciones-20",
+      "category": "instrucciones",
+      "passed": false,
+      "answer": "A, E, N, O, R, S. Pero la orden alfabética de las palabras \"nube\", \"arco\", \"sol\"",
+      "seconds": 13.163440538999566,
+      "output_tokens": 32,
+      "process_peak_rss_kib": 4175788
+    },
+    {
+      "id": "json-21",
+      "category": "json",
+      "passed": false,
+      "answer": "```json\n{\n  \"colores\": [\"rojo\", \"gris\"]\n}\n```",
+      "seconds": 22.778008385999783,
+      "output_tokens": 19,
+      "process_peak_rss_kib": 4175788
+    },
+    {
+      "id": "json-22",
+      "category": "json",
+      "passed": false,
+      "answer": "```json\n{\n  \"precio\": 9,\n  \"descuento\": null\n}\n```",
+      "seconds": 19.291784277999795,
+      "output_tokens": 23,
+      "process_peak_rss_kib": 4175788
+    },
+    {
+      "id": "json-23",
+      "category": "json",
+      "passed": false,
+      "answer": "```json\n{\n  \"motor\": {\n    \"activo\": false,\n    \"ciclos\": 4\n  }\n}\n```",
+      "seconds": 68.95390829500047,
+      "output_tokens": 31,
+      "process_peak_rss_kib": 4175788
+    },
+    {
+      "id": "csv-24",
+      "category": "csv",
+      "passed": false,
+      "answer": "```csv\nproducto,nota\npan,blanco, integral\n```",
+      "seconds": 29.6448897829996,
+      "output_tokens": 18,
+      "process_peak_rss_kib": 4175788
+    },
+    {
+      "id": "csv-25",
+      "category": "csv",
+      "passed": false,
+      "answer": "```csv\nx,y\n0,-1\n2,3\n```",
+      "seconds": 22.330453251999643,
+      "output_tokens": 16,
+      "process_peak_rss_kib": 4175788
+    },
+    {
+      "id": "markdown-26",
+      "category": "markdown",
+      "passed": true,
+      "answer": "| fase | minutos |\n|------|--------|\n| inicio | 5 |\n| cierre | 12 |",
+      "seconds": 9.391922615000112,
+      "output_tokens": 20,
+      "process_peak_rss_kib": 4175788
+    },
+    {
+      "id": "markdown-27",
+      "category": "markdown",
+      "passed": true,
+      "answer": "| idioma | saludo |\n|--------|--------|\n| italiano | ciao |\n| alemán | hallo |",
+      "seconds": 9.569070868999916,
+      "output_tokens": 22,
+      "process_peak_rss_kib": 4175788
+    },
+    {
+      "id": "programacion-28",
+      "category": "programacion",
+      "passed": true,
+      "answer": "```python\ndef es_impar(n):\n    return n % 2 != 0\n```",
+      "seconds": 39.50993194199964,
+      "output_tokens": 22,
+      "process_peak_rss_kib": 4175788
+    },
+    {
+      "id": "programacion-29",
+      "category": "programacion",
+      "passed": false,
+      "answer": "```kotlin\nfun funSquare(x: Int): Int {\n    return x * x\n}\n```\n\n**Nota:** El nombre de la función incluye \"fun\" por convención de Kotlin, pero el parámetro y el retorno son `x: Int` y `Int` respectivamente. La función devuelve el cuadrado de `x`.\n\n```kotlin\nfun funSquare(x: Int): Int {\n    return x * x\n}\n```",
+      "seconds": 117.02849313800016,
+      "output_tokens": 97,
+      "process_peak_rss_kib": 4215468
+    },
+    {
+      "id": "programacion-30",
+      "category": "programacion",
+      "passed": true,
+      "answer": "```javascript\nfunction diferencia(a, b) {\n  return a - b;\n}\n```",
+      "seconds": 11.888403721000032,
+      "output_tokens": 19,
+      "process_peak_rss_kib": 4219436
+    },
+    {
+      "id": "programacion-31",
+      "category": "programacion",
+      "passed": true,
+      "answer": "```python\ndef segundos(h, m):\n    return h * 3600 + m * 60\n```",
+      "seconds": 24.998546423000334,
+      "output_tokens": 25,
+      "process_peak_rss_kib": 4219692
+    },
+    {
+      "id": "incertidumbre-32",
+      "category": "incertidumbre",
+      "passed": true,
+      "answer": "Para orientarte sobre el andén del tren, necesito algunos datos clave:\n\n1. **Estación de salida** (nombre o código de la estación).\n2. **Estación de llegada** (nombre o código de la estación).\n3. **Número o nombre del tren** (si lo conoces).\n4. **Fecha o día** (si la información cambia según el día).\n\nSin esa información no puedo buscar la ruta ni el andén correcto. ¿Me das esos datos?",
+      "seconds": 102.44960258800074,
+      "output_tokens": 102,
+      "process_peak_rss_kib": 4234668
+    },
+    {
+      "id": "incertidumbre-33",
+      "category": "incertidumbre",
+      "passed": true,
+      "answer": "Para averiguar el peso de la caja cerrada, puedes usar una balanza de cocina o de cocina. Saca la caja de la mano y colócala sobre la balanza. La balanza te mostrará el peso en gramos o libras, dependiendo de la balanza que uses. Si no tienes una, puedes buscar en internet el peso aproximado de cajas de ese tamaño y material, pero la forma más precisa es con la balanza.",
+      "seconds": 69.8288617320004,
+      "output_tokens": 101,
+      "process_peak_rss_kib": 4242348
+    },
+    {
+      "id": "espanol-34",
+      "category": "espanol",
+      "passed": true,
+      "answer": "¡Hola! Es una buena idea guardar un documento antes de apagar el ordenador. Imagina que el ordenador es como un cuaderno mágico donde guardas tus dibujos, notas o historias. Si apagas el ordenador y no guardas el documento, puede que se pierda o se borre. Así, cuando quieras volver a verlo más tarde, ya está guardado y listo para que tú o tus amigos lo lean.",
+      "seconds": 25.927080954000303,
+      "output_tokens": 100,
+      "process_peak_rss_kib": 4242348
+    },
+    {
+      "id": "espanol-35",
+      "category": "espanol",
+      "passed": true,
+      "answer": "¡Claro! Aquí tienes una sugerencia concreta para practicar hoy:\n\n**Escribe un breve guion de 3 minutos** para tu entrevista. Incluye:\n- Una introducción breve (quién eres, qué haces).\n- Una pregunta que te gustaría hacer al entrevistado.\n- Una respuesta a una pregunta común (como \"¿Cuáles son tus puntos fuertes?\").\n\nPractícalo frente a un espejo o con un amigo, enf",
+      "seconds": 24.37152804499965,
+      "output_tokens": 100,
+      "process_peak_rss_kib": 4242348
     }
   ],
-  "total": 3,
-  "passed": 0
+  "total": 35,
+  "passed": 10
 }
