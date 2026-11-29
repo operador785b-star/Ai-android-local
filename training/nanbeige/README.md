@@ -4,7 +4,7 @@ El piloto parte de los pesos instruct oficiales de Nanbeige, revisión b82e54bd6
 
 La referencia usa el LlamaTokenizer lento documentado por Nanbeige. El cargador comprueba los identificadores de inicio y fin, la plantilla de asistente y la huella de los archivos con la revisión fijada. La generación usa el prefijo de razonamiento vacío del perfil Nanbeige de la aplicación y añade el texto de sistema en español de este ensayo. Temperatura voraz y presupuestos por caso se fijan para comparar. El contexto máximo publicado es 262.144 tokens. Para el teléfono importa el contexto efectivo asignado por el motor y la RAM disponible para Android, los pesos y la caché de ambas pasadas. [Plantilla oficial](https://huggingface.co/Nanbeige/Nanbeige4.2-3B/blob/b82e54bd609793562a75cbf9337970a93369eab5/tokenizer_config.json) · [Diagnóstico del motor en el proyecto](../../docs/rendimiento-android.md).
 
-El conversor llama.cpp del proyecto reconoce NanbeigeForCausalLM y escribe la cantidad de pasadas en GGUF. El GGUF Q4_K_M del catálogo pesa 2.684.023.968 bytes. En un ensayo anterior, el JNI del repositorio lo cargó en Linux x86-64 y obtuvo 8/10 en el banco inicial. Se reutiliza ese ensayo para evitar repetir una compilación del JNI. El modelo de entrenamiento parte del original oficial y el del catálogo es una conversión comunitaria. Las pruebas son distintas. [Conversor fijado](https://github.com/ggml-org/llama.cpp/blob/171527522610996f5f0acf12334e185156ca8f44/conversion/nanbeige.py) · [Evidencia JNI existente](../../evaluation/results/nanbeige.json).
+El conversor llama.cpp del proyecto reconoce NanbeigeForCausalLM y escribe la cantidad de pasadas en GGUF. El GGUF Q4_K_M del catálogo pesa 2.684.023.968 bytes. En un ensayo anterior, el JNI del repositorio lo cargó en Linux x86-64 y obtuvo 8/10 en el banco inicial. Se reutiliza ese ensayo para evitar repetir una compilación del JNI. La versión fijada del motor reserva una posición de caché por capa lógica. Con dos pasadas de 22 capas, 8 cabezas KV de 128 valores y K/V en FP16, el cálculo teórico es 88 MiB a 512 tokens y 352 MiB a 2.048. Hay que sumar pesos, buffers y Android. El modelo de entrenamiento parte del original oficial y el del catálogo es una conversión comunitaria. Las pruebas son distintas. [Conversor fijado](https://github.com/ggml-org/llama.cpp/blob/171527522610996f5f0acf12334e185156ca8f44/conversion/nanbeige.py) · [Evidencia JNI existente](../../evaluation/results/nanbeige.json).
 
 ## Datos y criterio previo
 
@@ -20,6 +20,7 @@ En Linux usa Python 3.12, Node, JDK 17 y Kotlin CLI 2.0.20. El runner CPU públi
 python -m pip install 'torch==2.14.1+cpu' --index-url https://download.pytorch.org/whl/cpu
 python -m pip install -r training/nanbeige/requirements.txt
 python -m pip check
+python training/nanbeige/test_comparar.py
 python training/nanbeige/compatibilidad.py
 scripts/fetch-llama.sh
 BASE="$(python training/nanbeige/modelo.py --weights)"
