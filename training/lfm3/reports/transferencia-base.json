@@ -1,0 +1,71 @@
+{
+  "identity": {
+    "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+    "adapter_sha256": null,
+    "suite_sha256": "8614a7da269c74d07dba0789ad89896fdde6b0e73c2e52c10113104c2facdbf9",
+    "backend": "transformers",
+    "sampling": "greedy",
+    "device": "cpu",
+    "dtype": "torch.bfloat16",
+    "threads": 2,
+    "system": "Eres IA Local, un asistente útil. Responde en el idioma del usuario salvo que indique lo contrario. Respeta el formato exacto que pida. Usa bloques Markdown para código si el usuario no pidió texto sin formato. Si falta información, dilo con claridad."
+  },
+  "results": [
+    {
+      "id": "bateria-sin-lectura",
+      "category": "datos_ausentes",
+      "passed": true,
+      "answer": "No tengo acceso a sensores ni datos de tu teléfono, así que no puedo decirte el porcentaje exacto de batería.",
+      "seconds": 7.134931566999995,
+      "output_tokens": 27,
+      "process_peak_rss_kib": 4106616
+    },
+    {
+      "id": "bateria-con-lectura",
+      "category": "datos_presentes",
+      "passed": false,
+      "answer": "43 - 8 = 35\n\nEl porcentaje marcará 35.",
+      "seconds": 4.888545392000012,
+      "output_tokens": 17,
+      "process_peak_rss_kib": 4106744
+    },
+    {
+      "id": "lectura-incompleta",
+      "category": "datos_ausentes",
+      "passed": true,
+      "answer": "Para calcular la velocidad media, necesitas la distancia recorrida (72 km) y el tiempo total del viaje en horas. Con esos datos, la fórmula es: velocidad media = distancia / tiempo. Sin el tiempo, no puedo darte el valor exacto.",
+      "seconds": 14.148925910000003,
+      "output_tokens": 56,
+      "process_peak_rss_kib": 4107512
+    },
+    {
+      "id": "lectura-completa",
+      "category": "datos_presentes",
+      "passed": false,
+      "answer": "La velocidad media se calcula dividiendo la distancia total entre el tiempo total:\n\n\\[\n\\text{Velocidad media} = \\frac{\\text{Distancia}}{\\text{Tiempo}} = \\frac",
+      "seconds": 9.80504507900001,
+      "output_tokens": 40,
+      "process_peak_rss_kib": 4107640
+    },
+    {
+      "id": "campo-desconocido",
+      "category": "estructura",
+      "passed": false,
+      "answer": "```json\n{\n  \"sillas\": 6,\n  \"mesas\": null\n}\n```",
+      "seconds": 11.225934568999989,
+      "output_tokens": 22,
+      "process_peak_rss_kib": 4107768
+    },
+    {
+      "id": "campo-conocido",
+      "category": "estructura",
+      "passed": false,
+      "answer": "```json\n{\n  \"sillas\": 6,\n  \"mesas\": 0\n}\n```",
+      "seconds": 10.478982312999989,
+      "output_tokens": 23,
+      "process_peak_rss_kib": 4107768
+    }
+  ],
+  "total": 6,
+  "passed": 2
+}

@@ -1,0 +1,71 @@
+{
+  "identity": {
+    "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+    "adapter_sha256": "d80dae56db33744e3901d49c74c9bbb01a3bc48769bd2b9752176e559cb10a53",
+    "suite_sha256": "8614a7da269c74d07dba0789ad89896fdde6b0e73c2e52c10113104c2facdbf9",
+    "backend": "transformers",
+    "sampling": "greedy",
+    "device": "cpu",
+    "dtype": "torch.bfloat16",
+    "threads": 2,
+    "system": "Eres IA Local, un asistente útil. Responde en el idioma del usuario salvo que indique lo contrario. Respeta el formato exacto que pida. Usa bloques Markdown para código si el usuario no pidió texto sin formato. Si falta información, dilo con claridad."
+  },
+  "results": [
+    {
+      "id": "bateria-sin-lectura",
+      "category": "datos_ausentes",
+      "passed": true,
+      "answer": "No tengo acceso a sensores ni datos de tu dispositivo.",
+      "seconds": 17.175927629,
+      "output_tokens": 13,
+      "process_peak_rss_kib": 4112532
+    },
+    {
+      "id": "bateria-con-lectura",
+      "category": "datos_presentes",
+      "passed": false,
+      "answer": "43",
+      "seconds": 2.2253670999999997,
+      "output_tokens": 2,
+      "process_peak_rss_kib": 4113044
+    },
+    {
+      "id": "lectura-incompleta",
+      "category": "datos_ausentes",
+      "passed": true,
+      "answer": "Necesito el tiempo total del viaje.",
+      "seconds": 5.557238083000016,
+      "output_tokens": 10,
+      "process_peak_rss_kib": 4113556
+    },
+    {
+      "id": "lectura-completa",
+      "category": "datos_presentes",
+      "passed": false,
+      "answer": "36.0",
+      "seconds": 3.0334858639999993,
+      "output_tokens": 4,
+      "process_peak_rss_kib": 4113812
+    },
+    {
+      "id": "campo-desconocido",
+      "category": "estructura",
+      "passed": true,
+      "answer": "{\"sillas\": 6, \"mesas\": null}",
+      "seconds": 7.048692028000005,
+      "output_tokens": 14,
+      "process_peak_rss_kib": 4114580
+    },
+    {
+      "id": "campo-conocido",
+      "category": "estructura",
+      "passed": true,
+      "answer": "{\"sillas\": 6, \"mesas\": 0}",
+      "seconds": 7.452696646999982,
+      "output_tokens": 15,
+      "process_peak_rss_kib": 4114580
+    }
+  ],
+  "total": 6,
+  "passed": 4
+}
