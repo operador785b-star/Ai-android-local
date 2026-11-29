@@ -5,6 +5,7 @@ import json
 import math
 import re
 import sys
+from fractions import Fraction
 from collections import Counter
 from pathlib import Path
 
@@ -75,6 +76,8 @@ def quantity(text, case):
     target=case["unit"]
     if unit in UNITS.get(target,()):
         return match[1]
+    if target in ("cm","m") and unit in ("mm","milímetros"):
+        return str(Fraction(re.sub(r"\s+","",match[1]).replace(",", "."))/1000)+" m"
     if len(unit.split())>3 or any(c in unit for c in "!?;:"):
         return None
     return bare
