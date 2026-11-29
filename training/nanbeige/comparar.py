@@ -66,9 +66,10 @@ def main():
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("directory",type=Path)
     cli.add_argument("--hoja",action="store_true")
+    cli.add_argument("--suite", choices=["reserva","control"], default="reserva")
     args=cli.parse_args()
-    cases = [json.loads(line) for line in (D/"reserva.jsonl").read_text().splitlines()]
-    raw = (D/"reserva.jsonl").read_bytes()
+    raw = (D/(args.suite+".jsonl")).read_bytes()
+    cases = [json.loads(line) for line in raw.splitlines()]
     suite = hashlib.sha256(raw).hexdigest()
     review_file=D/"revision.json"
     review=json.loads(review_file.read_text()) if review_file.exists() else {}
