@@ -2,6 +2,7 @@ name: Publicar checkpoint LFM3 verificado
 on:
   push:
     branches: [checkpoints-lfm3]
+    paths: ['piloto-01.zip.part-*', 'SHA256SUMS']
 permissions:
   contents: write
 jobs:
