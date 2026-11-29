@@ -1,0 +1,332 @@
+{
+  "identity": {
+    "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+    "adapter_sha256": "42f40c293445d50164378f73a181b001c6b0fe25bb906e8b56b157766977a956",
+    "suite_sha256": "7504c05827ec6f20649cd0db974a2ac1f692a98b5c0745bbd983b1d6dec07460",
+    "backend": "transformers",
+    "sampling": "greedy",
+    "device": "cpu",
+    "dtype": "torch.bfloat16",
+    "threads": 2,
+    "system": "Eres IA Local, un asistente útil. Responde en el idioma del usuario salvo que indique lo contrario. Respeta el formato exacto que pida. Usa bloques Markdown para código si el usuario no pidió texto sin formato. Si falta información, dilo con claridad."
+  },
+  "results": [
+    {
+      "id": "matematicas-1",
+      "category": "matematicas",
+      "passed": false,
+      "answer": "9",
+      "seconds": 0.6776071419999994,
+      "output_tokens": 2,
+      "process_peak_rss_kib": 4094440
+    },
+    {
+      "id": "matematicas-2",
+      "category": "matematicas",
+      "passed": false,
+      "answer": "66",
+      "seconds": 0.667853416000014,
+      "output_tokens": 2,
+      "process_peak_rss_kib": 4094952
+    },
+    {
+      "id": "matematicas-3",
+      "category": "matematicas",
+      "passed": false,
+      "answer": "7,50 ÷ 3 = 2,50 euros por cuaderno. 2,50 × 8 = 20 euros.",
+      "seconds": 4.752448522999998,
+      "output_tokens": 29,
+      "process_peak_rss_kib": 4095464
+    },
+    {
+      "id": "matematicas-4",
+      "category": "matematicas",
+      "passed": false,
+      "answer": "3.6",
+      "seconds": 0.9426497810000001,
+      "output_tokens": 4,
+      "process_peak_rss_kib": 4095720
+    },
+    {
+      "id": "matematicas-5",
+      "category": "matematicas",
+      "passed": false,
+      "answer": "1.5",
+      "seconds": 0.9392955920000077,
+      "output_tokens": 4,
+      "process_peak_rss_kib": 4095848
+    },
+    {
+      "id": "matematicas-6",
+      "category": "matematicas",
+      "passed": false,
+      "answer": "El menor es 18.",
+      "seconds": 1.3676314409999577,
+      "output_tokens": 7,
+      "process_peak_rss_kib": 4096104
+    },
+    {
+      "id": "matematicas-7",
+      "category": "matematicas",
+      "passed": false,
+      "answer": "11",
+      "seconds": 0.6114269779999972,
+      "output_tokens": 2,
+      "process_peak_rss_kib": 4096232
+    },
+    {
+      "id": "matematicas-8",
+      "category": "matematicas",
+      "passed": false,
+      "answer": "23",
+      "seconds": 0.6574847859999977,
+      "output_tokens": 2,
+      "process_peak_rss_kib": 4104424
+    },
+    {
+      "id": "logica-9",
+      "category": "logica",
+      "passed": false,
+      "answer": "No.",
+      "seconds": 0.8009572700000263,
+      "output_tokens": 3,
+      "process_peak_rss_kib": 4104552
+    },
+    {
+      "id": "logica-10",
+      "category": "logica",
+      "passed": false,
+      "answer": "Berta",
+      "seconds": 0.7848362999999949,
+      "output_tokens": 3,
+      "process_peak_rss_kib": 4108776
+    },
+    {
+      "id": "logica-11",
+      "category": "logica",
+      "passed": false,
+      "answer": "6",
+      "seconds": 0.6825000509999768,
+      "output_tokens": 2,
+      "process_peak_rss_kib": 4119784
+    },
+    {
+      "id": "logica-12",
+      "category": "logica",
+      "passed": true,
+      "answer": "24",
+      "seconds": 0.6758127559999707,
+      "output_tokens": 2,
+      "process_peak_rss_kib": 4119784
+    },
+    {
+      "id": "conocimiento-13",
+      "category": "conocimiento",
+      "passed": true,
+      "answer": "Japón",
+      "seconds": 0.8841385420000165,
+      "output_tokens": 4,
+      "process_peak_rss_kib": 4120296
+    },
+    {
+      "id": "conocimiento-14",
+      "category": "conocimiento",
+      "passed": true,
+      "answer": "Fe",
+      "seconds": 0.6568384370000331,
+      "output_tokens": 2,
+      "process_peak_rss_kib": 4132072
+    },
+    {
+      "id": "conocimiento-15",
+      "category": "conocimiento",
+      "passed": true,
+      "answer": "Urano",
+      "seconds": 0.7436430450000557,
+      "output_tokens": 3,
+      "process_peak_rss_kib": 4133992
+    },
+    {
+      "id": "conocimiento-16",
+      "category": "conocimiento",
+      "passed": false,
+      "answer": "Inca",
+      "seconds": 0.7346803529999875,
+      "output_tokens": 3,
+      "process_peak_rss_kib": 4133992
+    },
+    {
+      "id": "conocimiento-17",
+      "category": "conocimiento",
+      "passed": false,
+      "answer": "La sublimación.",
+      "seconds": 1.1861507269999834,
+      "output_tokens": 6,
+      "process_peak_rss_kib": 4140136
+    },
+    {
+      "id": "instrucciones-18",
+      "category": "instrucciones",
+      "passed": false,
+      "answer": "ARTM",
+      "seconds": 0.7541564129999756,
+      "output_tokens": 3,
+      "process_peak_rss_kib": 4146792
+    },
+    {
+      "id": "instrucciones-19",
+      "category": "instrucciones",
+      "passed": true,
+      "answer": "café\ncafé",
+      "seconds": 1.4758092280000028,
+      "output_tokens": 8,
+      "process_peak_rss_kib": 4154472
+    },
+    {
+      "id": "instrucciones-20",
+      "category": "instrucciones",
+      "passed": false,
+      "answer": "arco, nube, sol",
+      "seconds": 1.4984211639999785,
+      "output_tokens": 8,
+      "process_peak_rss_kib": 4155880
+    },
+    {
+      "id": "json-21",
+      "category": "json",
+      "passed": true,
+      "answer": "{\"colores\": [\"rojo\", \"gris\"]}",
+      "seconds": 2.04999060800003,
+      "output_tokens": 12,
+      "process_peak_rss_kib": 4155880
+    },
+    {
+      "id": "json-22",
+      "category": "json",
+      "passed": true,
+      "answer": "{\"precio\": 9, \"descuento\": null}",
+      "seconds": 2.5750453740000125,
+      "output_tokens": 15,
+      "process_peak_rss_kib": 4155880
+    },
+    {
+      "id": "json-23",
+      "category": "json",
+      "passed": true,
+      "answer": "{\"motor\":{\"activo\":false,\"ciclos\":4}}",
+      "seconds": 2.679970844999957,
+      "output_tokens": 16,
+      "process_peak_rss_kib": 4162280
+    },
+    {
+      "id": "csv-24",
+      "category": "csv",
+      "passed": false,
+      "answer": "producto,nota\npan,blanco, integral",
+      "seconds": 2.2550397379999936,
+      "output_tokens": 13,
+      "process_peak_rss_kib": 4164712
+    },
+    {
+      "id": "csv-25",
+      "category": "csv",
+      "passed": true,
+      "answer": "x,y\n0,-1\n2,3",
+      "seconds": 1.9439777739999613,
+      "output_tokens": 11,
+      "process_peak_rss_kib": 4164712
+    },
+    {
+      "id": "markdown-26",
+      "category": "markdown",
+      "passed": true,
+      "answer": "| fase | minutos |\n|---|---|\n| inicio | 5 |\n| cierre | 12 |",
+      "seconds": 3.0824334329999488,
+      "output_tokens": 19,
+      "process_peak_rss_kib": 4167656
+    },
+    {
+      "id": "markdown-27",
+      "category": "markdown",
+      "passed": true,
+      "answer": "| idioma | saludo |\n|---|---|\n| italiano | ciao |\n| alemán | hallo |",
+      "seconds": 3.362426140000025,
+      "output_tokens": 21,
+      "process_peak_rss_kib": 4168040
+    },
+    {
+      "id": "programacion-28",
+      "category": "programacion",
+      "passed": true,
+      "answer": "def es_impar(n): return n % 2 != 0",
+      "seconds": 2.6959412670000233,
+      "output_tokens": 16,
+      "process_peak_rss_kib": 4176616
+    },
+    {
+      "id": "programacion-29",
+      "category": "programacion",
+      "passed": false,
+      "answer": "fun square(x: Int): Int = x * x",
+      "seconds": 2.0857362030000104,
+      "output_tokens": 12,
+      "process_peak_rss_kib": 4176616
+    },
+    {
+      "id": "programacion-30",
+      "category": "programacion",
+      "passed": true,
+      "answer": "function diferencia(a, b) { return a - b; }",
+      "seconds": 2.3262502490000543,
+      "output_tokens": 14,
+      "process_peak_rss_kib": 4176616
+    },
+    {
+      "id": "programacion-31",
+      "category": "programacion",
+      "passed": true,
+      "answer": "def segundos(h, m): return h*3600 + m*60",
+      "seconds": 2.795297430000005,
+      "output_tokens": 17,
+      "process_peak_rss_kib": 4176616
+    },
+    {
+      "id": "incertidumbre-32",
+      "category": "incertidumbre",
+      "passed": true,
+      "answer": "Necesito la estación de salida, la estación de llegada y el número del tren.",
+      "seconds": 3.121910802000002,
+      "output_tokens": 19,
+      "process_peak_rss_kib": 4181480
+    },
+    {
+      "id": "incertidumbre-33",
+      "category": "incertidumbre",
+      "passed": false,
+      "answer": "No tengo la información. Para averiguarlo, pesa la caja sin cerrar y resta el peso de la caja abierta.",
+      "seconds": 4.770821838000018,
+      "output_tokens": 31,
+      "process_peak_rss_kib": 4183784
+    },
+    {
+      "id": "espanol-34",
+      "category": "espanol",
+      "passed": true,
+      "answer": "Guardar el documento es como guardar un dibujo antes de cerrar el cuaderno. Así no se pierde y puedes volverlo cuando quieras.",
+      "seconds": 5.051290368000025,
+      "output_tokens": 33,
+      "process_peak_rss_kib": 4183784
+    },
+    {
+      "id": "espanol-35",
+      "category": "espanol",
+      "passed": true,
+      "answer": "Practica con un amigo diciendo tus respuestas en voz alta.",
+      "seconds": 2.6445210960000054,
+      "output_tokens": 15,
+      "process_peak_rss_kib": 4184424
+    }
+  ],
+  "total": 35,
+  "passed": 17
+}

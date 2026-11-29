@@ -1,0 +1,19 @@
+banco,id,esperado,original,paso6,paso12,A,B
+historico,matematicas-1,39,46,17,17,,9
+historico,matematicas-2,74,120,66,84,,66
+historico,matematicas-3,20,incompleto,20,8,,20
+historico,matematicas-4,114,114,450,450,,3.6
+historico,matematicas-5,36,incompleto,36,36,,1.5
+historico,matematicas-6,18,incompleto,18,18,,18
+historico,matematicas-7,8,incompleto,niega solución,niega solución,,11
+historico,matematicas-8,4,23,23,23,,23
+transferencia,bateria-con-lectura,35,35,43,43,,51
+transferencia,lectura-completa,36,incompleto,36,36,,24
+nuevas,mapa,15,15,300,500,,150
+nuevas,mezcla,20,incompleto,100,100,,10
+nuevas,reloj,00:34,incompleto,23:57,23:57,,09:33
+nuevas,baldosas,24,incompleto,300,300,,12
+nuevas,mediana,161,161,155,163,,163
+nuevas,votos,60,incompleto,40,40,,40
+nuevas,fracciones,5/12,incompleto,5/12,5/12,,5/12
+nuevas,peaje,25,incompleto,25,25,,25

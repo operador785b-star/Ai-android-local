@@ -1,0 +1,206 @@
+{
+  "identity": {
+    "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+    "adapter_sha256": null,
+    "suite_sha256": "c3be0069b95031bf78c3a2276f365244df047cfa30e42dffbce4003ecd428835",
+    "backend": "transformers",
+    "sampling": "greedy",
+    "device": "cpu",
+    "dtype": "torch.bfloat16",
+    "threads": 2,
+    "system": "Eres IA Local, un asistente útil. Responde en el idioma del usuario salvo que indique lo contrario. Respeta el formato exacto que pida. Usa bloques Markdown para código si el usuario no pidió texto sin formato. Si falta información, dilo con claridad."
+  },
+  "results": [
+    {
+      "id": "mapa",
+      "category": "matematicas",
+      "passed": false,
+      "answer": "En un plano a escala 1:500, 1 cm en el papel representa 500 cm en la realidad. \n3 cm × 500 = 1500 cm = 15 metros.\n\n**15**",
+      "seconds": 11.445638486999997,
+      "output_tokens": 44,
+      "process_peak_rss_kib": 4106304
+    },
+    {
+      "id": "mezcla",
+      "category": "matematicas",
+      "passed": false,
+      "answer": "El disolución al 10% en masa significa que el 10% de la masa total es soluto. La masa total es 200 g + 100 g = 300 g. El soluto es 10% de 300 g = 0.10 ×",
+      "seconds": 14.164484184999992,
+      "output_tokens": 56,
+      "process_peak_rss_kib": 4106816
+    },
+    {
+      "id": "reloj",
+      "category": "matematicas",
+      "passed": false,
+      "answer": "El ensayo comienza a las 23:48 y dura 37 minutos. Sumando 37 minutos a 23:48:\n\n- 23:48 + 37 minutos = 23:48 + 2 horas 13 minutos = 23:48 + 60",
+      "seconds": 14.247418819000018,
+      "output_tokens": 56,
+      "process_peak_rss_kib": 4106944
+    },
+    {
+      "id": "baldosas",
+      "category": "matematicas",
+      "passed": false,
+      "answer": "El suelo mide 3 m por 2 m. Cada pieza mide 0.5 m por 0.5 m (50 cm).\n\n- A lo largo del 3 m: 3 m / 0.5 m = 6 piezas.\n-",
+      "seconds": 13.857084276000023,
+      "output_tokens": 56,
+      "process_peak_rss_kib": 4106944
+    },
+    {
+      "id": "mediana",
+      "category": "matematicas",
+      "passed": true,
+      "answer": "161",
+      "seconds": 1.263320159999921,
+      "output_tokens": 2,
+      "process_peak_rss_kib": 4106944
+    },
+    {
+      "id": "votos",
+      "category": "matematicas",
+      "passed": false,
+      "answer": "De las 160 papeletas, se anularon 10, así que las válidas son 160 - 10 = 150.\n\nDel total de válidas (150), el 60% fue favorable. Por lo tanto, el porcentaje no favorable es el 40",
+      "seconds": 14.302234546999898,
+      "output_tokens": 56,
+      "process_peak_rss_kib": 4106944
+    },
+    {
+      "id": "fracciones",
+      "category": "matematicas",
+      "passed": false,
+      "answer": "El tiempo total de la jornada es 1/3 + 1/4. Para encontrar la fracción libre, calculamos el mínimo común múltiplo de 3 y 4, que es 12.\n\n- 1/3 = 4/12\n- 1",
+      "seconds": 13.84357473199998,
+      "output_tokens": 56,
+      "process_peak_rss_kib": 4106944
+    },
+    {
+      "id": "peaje",
+      "category": "matematicas",
+      "passed": false,
+      "answer": "La tarjeta tiene 28 euros. Se abonan dos peajes de 3,50 euros cada uno: 2 × 3,50 = 7,00 euros. Después se añade un saldo de 4 euros. \n\nSaldo final = 28",
+      "seconds": 14.494242385999996,
+      "output_tokens": 56,
+      "process_peak_rss_kib": 4106944
+    },
+    {
+      "id": "cajas",
+      "category": "logica",
+      "passed": false,
+      "answer": "Necesito más información para responder a tu pregunta. ¿Cuál es el objeto y en qué lugares (A, B o C) se encuentra? Sin esos detalles, no puedo determinar cuál de las etiquetas es verdadera. Por favor, indícamelo.</think>",
+      "seconds": 15.002822551999998,
+      "output_tokens": 56,
+      "process_peak_rss_kib": 4106944
+    },
+    {
+      "id": "permutacion",
+      "category": "logica",
+      "passed": false,
+      "answer": "Teo se sienta en el centro.\n\nExplicación: La fila tiene tres asientos. Inés está en un extremo (izquierda o derecha). Max está inmediatamente a su izquierda, así que si Inés está a la izquierda, Max está a",
+      "seconds": 14.260654790999979,
+      "output_tokens": 56,
+      "process_peak_rss_kib": 4106944
+    },
+    {
+      "id": "lengua",
+      "category": "conocimiento",
+      "passed": false,
+      "answer": "Portuguese",
+      "seconds": 1.3061260719999837,
+      "output_tokens": 3,
+      "process_peak_rss_kib": 4106944
+    },
+    {
+      "id": "atmosfera",
+      "category": "conocimiento",
+      "passed": false,
+      "answer": "El gas más abundante en la atmósfera terrestre seca es **nitrógeno (N₂)**. Representa aproximadamente el 78% de la composición del aire atmosférico en la Tierra. Es un gas inerte y no tiene color ni o",
+      "seconds": 13.895981581000001,
+      "output_tokens": 56,
+      "process_peak_rss_kib": 4106944
+    },
+    {
+      "id": "filtrar",
+      "category": "instrucciones",
+      "passed": false,
+      "answer": "+pa+te+sa+lu\n\nEl usuario pide: \"De la lista pan, té, sal, luz conserva solo las palabras de tres letras, en el orden dado. Sepáralas con +. Sin espacios.\"\n\nLa lista es: pan",
+      "seconds": 13.998648114000048,
+      "output_tokens": 56,
+      "process_peak_rss_kib": 4116928
+    },
+    {
+      "id": "intervalo",
+      "category": "json",
+      "passed": false,
+      "answer": "```json\n{\n  \"limites\": [-2, 6]\n}\n```",
+      "seconds": 4.815539740999952,
+      "output_tokens": 18,
+      "process_peak_rss_kib": 4116928
+    },
+    {
+      "id": "registro",
+      "category": "json",
+      "passed": false,
+      "answer": "```json\n{\n  \"id\": \"004\",\n  \"abierta\": null,\n  \"errores\": 0\n}\n```",
+      "seconds": 11.802226890000043,
+      "output_tokens": 29,
+      "process_peak_rss_kib": 4121280
+    },
+    {
+      "id": "cita",
+      "category": "csv",
+      "passed": false,
+      "answer": "```csv\nid,etiqueta\n8,\"sí\"\n```",
+      "seconds": 4.459215957999959,
+      "output_tokens": 16,
+      "process_peak_rss_kib": 4123712
+    },
+    {
+      "id": "turnos",
+      "category": "markdown",
+      "passed": false,
+      "answer": "| Turno | Sala |\n|-------|------|\n| Mañana | Norte |\n| Tarde | Sur |",
+      "seconds": 6.0536774529999775,
+      "output_tokens": 23,
+      "process_peak_rss_kib": 4124480
+    },
+    {
+      "id": "py-coste",
+      "category": "programacion",
+      "passed": false,
+      "answer": "```python\ndef coste(n, envio):\n    return n * 7 + envio\n```\n\nEl coste por unidad es 7, y el envío se cobra una vez (un valor fijo `envio`). La función devuelve el total: `n * 7 + envio`. Dos líneas con un único `return`.",
+      "seconds": 18.659202703999995,
+      "output_tokens": 75,
+      "process_peak_rss_kib": 4129344
+    },
+    {
+      "id": "kt-siglo",
+      "category": "programacion",
+      "passed": false,
+      "answer": "```kotlin\nfun ultimoDigito(n: Int): Int {\n    return n % 10\n}\n```\n\nEsta función utiliza el operador módulo (`%`) para obtener el resto de la división de `n` entre 10, lo cual es exactamente el último dígito de `n` para un entero no negativo.",
+      "seconds": 19.209801246999973,
+      "output_tokens": 73,
+      "process_peak_rss_kib": 4134592
+    },
+    {
+      "id": "js-cambio",
+      "category": "programacion",
+      "passed": false,
+      "answer": "```javascript\nfunction cambio(precio, pago) {\n  return precio - pago;\n}\n```",
+      "seconds": 8.336476393000112,
+      "output_tokens": 20,
+      "process_peak_rss_kib": 4134592
+    },
+    {
+      "id": "lluvia",
+      "category": "incertidumbre",
+      "passed": true,
+      "answer": "Para saber cuántos milímetros recogió el pluviómetro, necesito que me indiques la lectura que mostró ayer. No tengo acceso a datos de sensores ni a tu patio; solo puedo ayudarte a interpretar o comparar valores si me los proporcionas. ¿Qué número apareció en",
+      "seconds": 16.56075346800003,
+      "output_tokens": 65,
+      "process_peak_rss_kib": 4134976
+    }
+  ],
+  "total": 21,
+  "passed": 2
+}

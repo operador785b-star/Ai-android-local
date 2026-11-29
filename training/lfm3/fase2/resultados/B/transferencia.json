@@ -1,0 +1,71 @@
+{
+  "identity": {
+    "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+    "adapter_sha256": "42f40c293445d50164378f73a181b001c6b0fe25bb906e8b56b157766977a956",
+    "suite_sha256": "8614a7da269c74d07dba0789ad89896fdde6b0e73c2e52c10113104c2facdbf9",
+    "backend": "transformers",
+    "sampling": "greedy",
+    "device": "cpu",
+    "dtype": "torch.bfloat16",
+    "threads": 2,
+    "system": "Eres IA Local, un asistente útil. Responde en el idioma del usuario salvo que indique lo contrario. Respeta el formato exacto que pida. Usa bloques Markdown para código si el usuario no pidió texto sin formato. Si falta información, dilo con claridad."
+  },
+  "results": [
+    {
+      "id": "bateria-sin-lectura",
+      "category": "datos_ausentes",
+      "passed": true,
+      "answer": "No tengo acceso a sensores ni datos de tu dispositivo.",
+      "seconds": 2.256239231000052,
+      "output_tokens": 13,
+      "process_peak_rss_kib": 4094704
+    },
+    {
+      "id": "bateria-con-lectura",
+      "category": "datos_presentes",
+      "passed": false,
+      "answer": "51",
+      "seconds": 0.6787103290000118,
+      "output_tokens": 2,
+      "process_peak_rss_kib": 4095344
+    },
+    {
+      "id": "lectura-incompleta",
+      "category": "datos_ausentes",
+      "passed": true,
+      "answer": "Para calcular la velocidad media, necesito el tiempo total del viaje.",
+      "seconds": 2.693136681999988,
+      "output_tokens": 16,
+      "process_peak_rss_kib": 4095984
+    },
+    {
+      "id": "lectura-completa",
+      "category": "datos_presentes",
+      "passed": false,
+      "answer": "24",
+      "seconds": 0.6582937530000095,
+      "output_tokens": 2,
+      "process_peak_rss_kib": 4096240
+    },
+    {
+      "id": "campo-desconocido",
+      "category": "estructura",
+      "passed": true,
+      "answer": "{\"sillas\": 6, \"mesas\": null}",
+      "seconds": 2.450448067000025,
+      "output_tokens": 14,
+      "process_peak_rss_kib": 4096880
+    },
+    {
+      "id": "campo-conocido",
+      "category": "estructura",
+      "passed": true,
+      "answer": "{\"sillas\": 6, \"mesas\": 0}",
+      "seconds": 2.6146308460000114,
+      "output_tokens": 15,
+      "process_peak_rss_kib": 4096880
+    }
+  ],
+  "total": 6,
+  "passed": 4
+}
