@@ -83,10 +83,27 @@ def quantity(text, case):
     return bare
 
 
+def executable(answer, spec, preferred=None):
+    blocks=re.findall(r"^\x60{3}(?:python|py|javascript|js|kotlin|kt)?[ \t]*\n(.*?)^\x60{3}[ \t]*$",answer,re.M|re.S)
+    if preferred is not None:
+        return function(blocks[preferred].strip(),spec)
+    if len(set(blocks)) > 1:
+        name=re.escape(spec["name"])
+        declarations={b.strip() for b in blocks if re.search(rf"(?m)^\s*(?:def|fun|function|const|let)\s+{name}\b",b)}
+        if len(declarations)==1:
+            return function(declarations.pop(),spec)
+        if declarations and re.search(r"(?i)(correcci[oó]n|versi[oó]n final)",answer):
+            final=next(b.strip() for b in reversed(blocks) if b.strip() in declarations)
+            return function(final,spec)
+        return False
+    return function(answer,spec)
+
+
 def metric(case, row, reviews, missing, execute):
     answer=row["answer"].strip()
     mode=case["check"]
     metrics={}
+    review=reviews.get(answer_key(case,row["answer"]))
     review_needed=False
     if mode=="quantity":
         q=quantity(answer,case)
@@ -100,14 +117,16 @@ def metric(case, row, reviews, missing, execute):
         metrics["formato"]=bool(re.fullmatch(r"\x60{3}\w*[ \t]*\n.*\n\x60{3}",answer,re.S) or
                                 (clean==answer and re.match(r"^(?:def|fun|function|const|let)\s+",clean)))
         if execute:
-            metrics["correcto"]=function(answer,case["expect"])
+            metrics["correcto"]=executable(answer,case["expect"],(review or {}).get("bloque"))
         review_needed=(execute and not metrics["correcto"]) or not row["eos"]
     elif mode=="json":
         scores=json_metrics(answer,case["expect"])
         metrics.update(correcto=scores["contenido"],formato=scores["sintaxis"])
     elif mode=="markdown":
         scores=structured(case,answer)
-        metrics.update(correcto=scores["contenido"],formato=scores["directo"])
+        text=re.sub(r"(?m)^(\s*\|)([^\n]+)$",lambda m:m[1]+m[2].casefold(),answer,count=1)
+        lower_headers=structured(case,text)["contenido"]
+        metrics.update(correcto=scores["contenido"] or lower_headers,formato=scores["directo"])
     elif mode=="literal":
         metrics["correcto"]=metrics["formato"]=answer==case["expect"]
     elif mode=="text":
@@ -119,7 +138,6 @@ def metric(case, row, reviews, missing, execute):
             metrics["formato"]=False
     else:
         review_needed=True
-    review=reviews.get(answer_key(case,row["answer"]))
     if review is not None:
         if mode=="quantity" and "valor" in review:
             metrics["correcto"]=bool(review["valor"] and equivalent(review["valor"],case["expect"],case["unit"]))

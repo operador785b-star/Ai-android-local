@@ -1,0 +1,96 @@
+{
+  "revision": "b82e54bd609793562a75cbf9337970a93369eab5",
+  "suite": "a6ae21ea84a20533507a2f16997650e9d82a67936db44cf189863dd8444f473a",
+  "system": "Eres IA Local. Responde en español y respeta el formato solicitado.",
+  "backend": "transformers",
+  "transformers": "4.45.1",
+  "torch": "2.14.1+cpu",
+  "peft": "0.13.2",
+  "dtype": "bfloat16",
+  "parte": 7,
+  "partes": 8,
+  "threads": 4,
+  "device": "cpu",
+  "sampling": "greedy",
+  "use_cache": true,
+  "enable_thinking": false,
+  "preserve_thinking": false,
+  "eos": 166101,
+  "pad": 0,
+  "cases": [
+    {
+      "id": "m-cables",
+      "tokens": 3,
+      "prompt_tokens": 91,
+      "limit": 320,
+      "eos": true,
+      "seconds": 4.4457905489999945,
+      "answer": "35"
+    },
+    {
+      "id": "m-pista",
+      "tokens": 7,
+      "prompt_tokens": 89,
+      "limit": 320,
+      "eos": true,
+      "seconds": 7.008968652999997,
+      "answer": "10800 metros"
+    },
+    {
+      "id": "p-alterno",
+      "tokens": 222,
+      "prompt_tokens": 95,
+      "limit": 384,
+      "eos": true,
+      "seconds": 151.48886588,
+      "answer": "```python\ndef nbalterno(a, b):\n    return 2 * a - 3 * b\n```\n\n**Explicación:**\n- `2 * a`: calcula el doble de la primera cantidad `a` (incluyendo su signo).\n- `3 * b`: calcula el triple de la segunda cantidad `b` (incluyendo su signo).\n- `2 * a - 3 * b`: resta el triple de `b` al doble de `a`, como solicita la expresión matemática.\n\nLa función cumple con:\n- ✅ Solo una expresión aritmética en el retorno.\n- ✅ Maneja cantidades con signo (el operador `-` preserva el signo de `b` en la resta).\n- ✅ Devuelve el resultado solicitado: *doble de la primera menos triple de la segunda*.\n- ✅ Formato solicitado: función `def nbalterno(a, b)` en Python."
+    },
+    {
+      "id": "p-recorrido",
+      "tokens": 232,
+      "prompt_tokens": 119,
+      "limit": 384,
+      "eos": true,
+      "seconds": 157.099697386,
+      "answer": "```kotlin\nfun nbrecorrido(a: Int, b: Int): Int = (a + b * 2) % 9\n```\n\n**Explicación:**\n- El tablero circular tiene **9 casillas** (índices 0 a 8), por lo tanto se usa el operador de módulo `% 9`.\n- Parte de `a` y avanza **el doble de `b`**, es decir, suma `a + (b * 2)`.\n- El operador `%` garantiza que el resultado esté dentro del rango `[0, 8]` incluso si la suma es negativa o superior a 8.\n- La expresión es **única y aritmética**, cumpliendo con el formato solicitado.\n\n✅ Ejemplo: si `a = 7` y `b = 3`, avanza `6` posiciones: `(7 + 6) % 9 = 13 % 9 = 4` → índice final **4**."
+    },
+    {
+      "id": "l-triada",
+      "tokens": 3,
+      "prompt_tokens": 66,
+      "limit": 320,
+      "eos": true,
+      "seconds": 3.5815852489999997,
+      "answer": "Sara"
+    },
+    {
+      "id": "h-sellos",
+      "tokens": 3,
+      "prompt_tokens": 55,
+      "limit": 320,
+      "eos": true,
+      "seconds": 3.268065847999992,
+      "answer": "Quito"
+    },
+    {
+      "id": "t-unidad",
+      "tokens": 30,
+      "prompt_tokens": 65,
+      "limit": 320,
+      "eos": true,
+      "seconds": 20.42481784900002,
+      "answer": "| Instrumento | Unidad |\n|-------------|--------|\n| báscula | kg |\n| reloj | s |"
+    },
+    {
+      "id": "e-recibo",
+      "tokens": 193,
+      "prompt_tokens": 79,
+      "limit": 320,
+      "eos": true,
+      "seconds": 126.88675420100003,
+      "answer": "Para comprobar que pagaste la factura sin mostrar el recibo, puedes revisar las transacciones en tu cuenta bancaria o aplicación de pagos, buscando fechas, montos y descripciones que coincidan con la factura; también es útil consultar si la empresa publica registros internos de pagos o notificaciones confirmatorias. **Lo que puedo confirmar tú es la información que me proporciones tú mismo** (como datos de transacción, correos de confirmación o registros que tengas a tu disposición), pero **no tengo acceso directo a tu cuenta bancaria, sistemas de la empresa ni archivos externos**, por lo que la verificación completa requiere que verifiques estos puntos con las fuentes oficiales y, si es necesario, consultes a tu banco o al prestador."
+    }
+  ],
+  "adapter_sha256": null,
+  "peak_rss_kib": 8511164
+}

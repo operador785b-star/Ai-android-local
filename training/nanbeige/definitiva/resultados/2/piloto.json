@@ -1,0 +1,96 @@
+{
+  "revision": "b82e54bd609793562a75cbf9337970a93369eab5",
+  "suite": "a6ae21ea84a20533507a2f16997650e9d82a67936db44cf189863dd8444f473a",
+  "system": "Eres IA Local. Responde en español y respeta el formato solicitado.",
+  "backend": "transformers",
+  "transformers": "4.45.1",
+  "torch": "2.14.1+cpu",
+  "peft": "0.13.2",
+  "dtype": "bfloat16",
+  "parte": 2,
+  "partes": 8,
+  "threads": 4,
+  "device": "cpu",
+  "sampling": "greedy",
+  "use_cache": true,
+  "enable_thinking": false,
+  "preserve_thinking": false,
+  "eos": 166101,
+  "pad": 0,
+  "cases": [
+    {
+      "id": "m-bomba",
+      "tokens": 2,
+      "prompt_tokens": 97,
+      "limit": 320,
+      "eos": true,
+      "seconds": 60.888300240000035,
+      "answer": "6"
+    },
+    {
+      "id": "m-medicion",
+      "tokens": 2,
+      "prompt_tokens": 96,
+      "limit": 320,
+      "eos": true,
+      "seconds": 60.33810675599989,
+      "answer": "8"
+    },
+    {
+      "id": "m-tarro",
+      "tokens": 2,
+      "prompt_tokens": 88,
+      "limit": 320,
+      "eos": true,
+      "seconds": 55.22121621700012,
+      "answer": "5"
+    },
+    {
+      "id": "p-marco",
+      "tokens": 215,
+      "prompt_tokens": 91,
+      "limit": 384,
+      "eos": true,
+      "seconds": 219.67583184299997,
+      "answer": "```python\ndef nbmarco(a, b):\n    return (a + b) * 2\n```\n\n**Explicación:**\n- Para un rectángulo, el perímetro se calcula como $P = 2 \\times (lado_a + lado_b)$.\n- La función acepta `a` y `b` como los lados del rectángulo.\n- Retorna **solo una expresión aritmética** `(a + b) * 2`, que calcula el perímetro en la misma unidad de los lados proporcionados (`a` y `b`).\n- Cumple con el formato solicitado: única función `def nbmarco(a, b)` con retorno de una única expresión aritmética. \n\n✅ Ejemplo de uso:\n```python\nprint(nbmarco(3, 5))  # Salida: 16 (perímetro en unidades)\n```"
+    },
+    {
+      "id": "p-cronometro",
+      "tokens": 195,
+      "prompt_tokens": 99,
+      "limit": 384,
+      "eos": true,
+      "seconds": 209.351272224,
+      "answer": "```kotlin\nfun nbcronometro(a: Int, b: Int): Int = a * b * 60\n```\n\n**Explicación:**\n- `a` representa el tiempo en **minutos** (duración de cada medición).\n- `b` representa el número de **repeticiones**.\n- Para convertir minutos a segundos se multiplica por 60.\n- El total en segundos = `(a minutos × b repeticiones) × 60 segundos/minuto`.\n- La expresión aritmética única de retorno cumple con el requisito solicitado. \n\n✅ Cumple con:\n- Función en Kotlin con los parámetros especificados.\n- Retorno de tipo `Int`.\n- Única expresión aritmética en el cuerpo de la función."
+    },
+    {
+      "id": "l-reserva",
+      "tokens": 256,
+      "prompt_tokens": 81,
+      "limit": 320,
+      "eos": true,
+      "seconds": 246.354852059,
+      "answer": "**NO.**\n\n**Explicación lógica:**\n1. Todo artículo refrigerado lleva etiqueta verde → *Condición 1:* Artículo refrigerado ⇄ Etiqueta verde.\n2. Ningún artículo verde se envía por correo → *Condición 2:* Etiqueta verde ⇄ No correo.\n3. Para responder si *puede enviarse uno refrigerado por correo*, debemos verificar si existe un artículo refrigerado que *no tenga etiqueta verde* (lo cual contradice la Condición 1) o si hay una excepción. Pero las premisas son absolutas:\n   - Todo artículo refrigerado tiene etiqueta verde.\n   - Todo artículo con etiqueta verde **no** se envía por correo.\n   \nPor tanto, **ningún artículo refrigerado puede enviarse por correo**, ya que todos los refrigerados cumplen con la condición de \"artículo verde\", y la regla prohíbe su envío por correo.\n\n✅ Respuesta solicitada: **NO**."
+    },
+    {
+      "id": "h-huso",
+      "tokens": 4,
+      "prompt_tokens": 61,
+      "limit": 320,
+      "eos": true,
+      "seconds": 39.55497208599991,
+      "answer": "Índico"
+    },
+    {
+      "id": "i-salida",
+      "tokens": 36,
+      "prompt_tokens": 69,
+      "limit": 320,
+      "eos": true,
+      "seconds": 67.53025766199994,
+      "answer": "mesa-piedra → mesa:piedra\n\n**Respuesta solicitada (solo la cadena):**\nmesa:piedra"
+    }
+  ],
+  "adapter_sha256": "495bc04d4646cb88987c7edc2c51a747c650d426e859b2123923ea7603a3896a",
+  "peak_rss_kib": 8149400
+}

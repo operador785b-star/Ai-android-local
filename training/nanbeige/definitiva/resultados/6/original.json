@@ -1,0 +1,96 @@
+{
+  "revision": "b82e54bd609793562a75cbf9337970a93369eab5",
+  "suite": "a6ae21ea84a20533507a2f16997650e9d82a67936db44cf189863dd8444f473a",
+  "system": "Eres IA Local. Responde en español y respeta el formato solicitado.",
+  "backend": "transformers",
+  "transformers": "4.45.1",
+  "torch": "2.14.1+cpu",
+  "peft": "0.13.2",
+  "dtype": "bfloat16",
+  "parte": 6,
+  "partes": 8,
+  "threads": 4,
+  "device": "cpu",
+  "sampling": "greedy",
+  "use_cache": true,
+  "enable_thinking": false,
+  "preserve_thinking": false,
+  "eos": 166101,
+  "pad": 0,
+  "cases": [
+    {
+      "id": "m-cambio",
+      "tokens": 11,
+      "prompt_tokens": 85,
+      "limit": 320,
+      "eos": true,
+      "seconds": 9.998644658999993,
+      "answer": "El cliente recibe 100 soles."
+    },
+    {
+      "id": "m-peso",
+      "tokens": 4,
+      "prompt_tokens": 91,
+      "limit": 320,
+      "eos": true,
+      "seconds": 3.9576855319999993,
+      "answer": "150"
+    },
+    {
+      "id": "p-centilitros",
+      "tokens": 193,
+      "prompt_tokens": 98,
+      "limit": 384,
+      "eos": true,
+      "seconds": 164.186332816,
+      "answer": "```kotlin\nfun nbcentilitros(a: Int, b: Int): Int = a * 100 + b\n```\n\n**Explicación:**\n- `a` son litros enteros → multiplicar por 100 para convertir a centilitros: `a * 100`\n- `b` son centilitros → ya están en centilitros, se suman directamente: `+ b`\n- La expresión aritmética única de retorno combina ambas conversiones en una sola línea, cumpliendo con el requisito solicitado.\n\n✅ Ejemplo de uso:\n- `nbcentilitros(2, 5)` → `205` centilitros (2 L + 5 cL)\n- `nbcentilitros(0, 7)` → `7` centilitros"
+    },
+    {
+      "id": "p-edicion",
+      "tokens": 238,
+      "prompt_tokens": 106,
+      "limit": 384,
+      "eos": true,
+      "seconds": 204.79308116800001,
+      "answer": "```javascript\nfunction nbedicion(a, b) { return a * 3 * (1 - b); }\n```\n\n**Explicación:**\n- La fórmula solicitada aplica el descuento `b` **una sola vez al total de tres unidades**.\n- Cada unidad cuesta `a`, por lo tanto el valor total antes del descuento es `3 * a`.\n- Aplicamos el descuento multiplicando por `(1 - b)`, lo que equivale a restar el descuento `b` del precio total.\n- La expresión aritmética única de retorno es: `a * 3 * (1 - b)`.\n\n✅ Cumple todos los requisitos:\n- Corrige la fórmula incorrecta `- 3 * b`.\n- Aplica el descuento `b` una vez al total de tres unidades.\n- Entrega **solo** la función `nbedicion(a, b)`.\n- Retorna **una única expresión aritmética**."
+    },
+    {
+      "id": "l-sello",
+      "tokens": 2,
+      "prompt_tokens": 83,
+      "limit": 320,
+      "eos": true,
+      "seconds": 2.332104582999989,
+      "answer": "NO"
+    },
+    {
+      "id": "h-saturno",
+      "tokens": 5,
+      "prompt_tokens": 59,
+      "limit": 320,
+      "eos": true,
+      "seconds": 4.656664833000036,
+      "answer": "Júpiter"
+    },
+    {
+      "id": "t-precio",
+      "tokens": 29,
+      "prompt_tokens": 68,
+      "limit": 320,
+      "eos": true,
+      "seconds": 25.062112355999943,
+      "answer": "| fruta | precio |\n|-------|--------|\n| mango | 4 |\n| pera | 7 |"
+    },
+    {
+      "id": "e-frio",
+      "tokens": 76,
+      "prompt_tokens": 62,
+      "limit": 320,
+      "eos": true,
+      "seconds": 64.81776666400003,
+      "answer": "Un abrigo seco retiene el calor generado por el cuerpo al evitar la transferencia de calor al aire, protegiéndolo frente a las bajas temperaturas. Además, su estructura física bloquea la entrada de humedad y viento frío, manteniendo la temperatura interna más estable durante el día."
+    }
+  ],
+  "adapter_sha256": null,
+  "peak_rss_kib": 8754320
+}
