@@ -1,0 +1,116 @@
+{
+  "variant": "D",
+  "reference": "58947c723243ce14086e6a457a7b8c5bed232215d8ec60618cf185cd1c277865",
+  "base": "LiquidAI/LFM3-1.7B",
+  "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+  "adapter_sha256": "6308abeebfceaba783609d40bb5c7894d269048c7220c5b52fe1612c2060d372",
+  "device": "cpu",
+  "threads": 2,
+  "base_dtype": "bfloat16",
+  "torch": "2.14.1+cpu",
+  "seed": 42,
+  "lr": 0.0003,
+  "accumulation": 4,
+  "trainable_parameters": 311296,
+  "updated_tensors": [
+    "base_model.model.model.layers.22.feed_forward.w2.lora_A.default.weight",
+    "base_model.model.model.layers.22.feed_forward.w2.lora_B.default.weight",
+    "base_model.model.model.layers.23.feed_forward.w2.lora_A.default.weight",
+    "base_model.model.model.layers.23.feed_forward.w2.lora_B.default.weight"
+  ],
+  "data_sha256": {
+    "foco.jsonl": "5113cb1820543b0830bdc79ff1afe6b57430d095d4d2dacd7121df7ff7576066",
+    "examples.jsonl": "990ccfb07740865b7c84cc0a3879a9c3445c06f713275048c35bd7debf14d58a",
+    "datos.jsonl": "4044d9af717ee8293c0d75f6c2be46d1be23cc2f1d1034e8e5ea747d81c98d5e"
+  },
+  "prompt_order_sha256": [
+    "9ad1604f0e3d97b9e205ce64eb6bf63d96f93b745de0bf4b6b2dc8dd35dc91e9",
+    "b1dd828fb605043c12bafbb2ec80558fc1d811b540fe5678aa59c4b66187ce7a",
+    "046db89271864ad50cb8d756ec99163eecb832fe72524a1f4b8017fbb0ce8962",
+    "81c42f14c2c8441a22ecc8a9d2cf228f7b185388ae2f678fc6df0997caa615c7",
+    "8d934d34807504476fb8ff6513ef79ef9d255969c3d1057a917b6e7045ac5c78",
+    "895f02e2d6078338b8c14c19c982c22a7b317f554dc22dd87684476fb27e5046",
+    "4a11993c5d8994b2a6c29e76541fffe612913bc054c6f5f0705e7e741a6ecdd2",
+    "35ba4804e88757601842844c958ea700067ed38a09cacb1473348ec7a4b92962",
+    "dabb19db1f8dcf9834ffb5c7df3f09fc19148479660992fa6f7c3f6324cf6110",
+    "4db31f053359a482cc696dd52e857cc005890f9b8b572c4b7710fdd63c1ecbcb",
+    "9f902021c118ddd8a26a01fe8fec4f8c4d9433c715b9156adc32d9ebad5d38c9",
+    "c3e6207ebc0b4c6a5a711a0d3f0442f33bb868c4c69a9507b5ad4712dc05287f",
+    "3cb89056381a5c8af0679e11e187e1671e6f2a7b8ddb7ff6620fc0c4e2b8d9b6",
+    "5684fcaf8ad3bdb85bfb7d82777e9b889f363e7feb8770e8d1ae3aaa30e5a9a3",
+    "c4f48193ddde2bbc9b1f0682416d425ceca0231f13258c55f2d9d90bb61142ea",
+    "5aa3297a2a7181c3a256656abd2ff9b53e14bdb8c22177f7d8c00470931384f4",
+    "f7dc8c7a19b64711f6c9ee08595ac7d9630c420b56ad60704d42bf5ed4562219",
+    "aa883a7314bca2e387e6ab849cf6899d6ffd2cad1e1d9d7290a3dbdeb7a20666",
+    "7c6968d4193db78b401b945cd6b92d8a6f74d8ed3aeb2f88997c209192add991",
+    "347abaf6c819b83dd8b08ae82583239427e35d1da3334526a7b479f1ecca67f5",
+    "205422a094e8a3ac6840dc05493432f5da094249b53eb9a3f41384f5fceda381",
+    "b4ff26f617838a38e7abf36b97894772c315ab4b54f7180c14cf21a212f1afdb",
+    "6e7899bbc88c8c93c49995c37f8929c722455c607e1f0a42d046eaf6ba5b4e72",
+    "c6de064b5faa362f4c7a3b416dba12e2ac2c139a509f126691814ea002a8a69d"
+  ],
+  "validation_before": 0.6936841458082199,
+  "validation_after": 0.687104252477487,
+  "steps": [
+    {
+      "step": 1,
+      "losses": [
+        1.1846247911453247,
+        1.4665992259979248,
+        1.2704681158065796,
+        0.5057273507118225
+      ],
+      "grad_norm": 0.32919278740882874
+    },
+    {
+      "step": 2,
+      "losses": [
+        0.24783876538276672,
+        0.1329353153705597,
+        0.3655659258365631,
+        0.5907309651374817
+      ],
+      "grad_norm": 0.29565340280532837
+    },
+    {
+      "step": 3,
+      "losses": [
+        1.568362832069397,
+        0.0944233164191246,
+        0.6854313015937805,
+        0.8038504719734192
+      ],
+      "grad_norm": 0.30088722705841064
+    },
+    {
+      "step": 4,
+      "losses": [
+        0.9462913870811462,
+        1.233467936515808,
+        3.510723829269409,
+        1.6083582639694214
+      ],
+      "grad_norm": 0.9630303382873535
+    },
+    {
+      "step": 5,
+      "losses": [
+        0.6219677329063416,
+        1.1299307346343994,
+        1.5989221334457397,
+        0.6804807782173157
+      ],
+      "grad_norm": 0.5880239605903625
+    },
+    {
+      "step": 6,
+      "losses": [
+        2.676635503768921,
+        1.2685606479644775,
+        0.5687571167945862,
+        1.087388277053833
+      ],
+      "grad_norm": 0.6989240050315857
+    }
+  ]
+}

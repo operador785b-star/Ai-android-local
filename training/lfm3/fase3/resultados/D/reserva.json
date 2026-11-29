@@ -1,0 +1,170 @@
+{
+  "identity": {
+    "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+    "adapter_sha256": "6308abeebfceaba783609d40bb5c7894d269048c7220c5b52fe1612c2060d372",
+    "suite_sha256": "a0901a4107ccf4c2fc65d2127a19a8cc9aa00782a511ffb436a81f16e03f91cc",
+    "backend": "transformers",
+    "sampling": "greedy",
+    "device": "cpu",
+    "dtype": "torch.bfloat16",
+    "threads": 2,
+    "system": "Eres IA Local, un asistente útil. Responde en el idioma del usuario salvo que indique lo contrario. Respeta el formato exacto que pida. Usa bloques Markdown para código si el usuario no pidió texto sin formato. Si falta información, dilo con claridad."
+  },
+  "results": [
+    {
+      "id": "archivo",
+      "category": "matematicas",
+      "passed": false,
+      "answer": "1,5 GB = 1500 MB. 40 % de 1500 MB = 600 MB. 1500 MB - 600 MB = 900 MB.",
+      "seconds": 6.606088921999998,
+      "output_tokens": 37,
+      "process_peak_rss_kib": 4102012
+    },
+    {
+      "id": "sendero",
+      "category": "matematicas",
+      "passed": false,
+      "answer": "El ritmo medio es 1.5 km/h.",
+      "seconds": 2.4431663980000167,
+      "output_tokens": 13,
+      "process_peak_rss_kib": 4103164
+    },
+    {
+      "id": "limon",
+      "category": "matematicas",
+      "passed": false,
+      "answer": "La fracción que queda es 1/3 de la botella.",
+      "seconds": 2.812298978000001,
+      "output_tokens": 15,
+      "process_peak_rss_kib": 4110204
+    },
+    {
+      "id": "taller",
+      "category": "matematicas",
+      "passed": false,
+      "answer": "32 bicicletas. Dos necesitan dos ruedas nuevas, las demás una. Total: 2×2 + 30×1 = 34 ruedas nuevas.",
+      "seconds": 6.802042408999995,
+      "output_tokens": 38,
+      "process_peak_rss_kib": 4119420
+    },
+    {
+      "id": "derrame",
+      "category": "matematicas",
+      "passed": false,
+      "answer": "El volumen final es 120 ml + 35 ml = 155 ml.",
+      "seconds": 3.1453529210000113,
+      "output_tokens": 17,
+      "process_peak_rss_kib": 4122236
+    },
+    {
+      "id": "insignias",
+      "category": "matematicas",
+      "passed": false,
+      "answer": "Se repartieron 5 insignias a cada una de 14 personas, lo que son 70 insignias repartidas. Quedaron 9 sin repartir, así que al principio había 70 + 9 = 79.",
+      "seconds": 8.687504778999994,
+      "output_tokens": 49,
+      "process_peak_rss_kib": 4122364
+    },
+    {
+      "id": "js-desnivel",
+      "category": "programacion",
+      "passed": true,
+      "answer": "```javascript\nfunction desnivel(inicio, fin) {\n  return (fin - inicio);\n}\n```",
+      "seconds": 4.203644209999993,
+      "output_tokens": 23,
+      "process_peak_rss_kib": 4130300
+    },
+    {
+      "id": "js-inversion",
+      "category": "programacion",
+      "passed": false,
+      "answer": "```javascript\nfunction desnivel(fin, inicio) {\n  return function(n) {\n    return fin - inicio + n;\n  };\n}\n```",
+      "seconds": 5.762179010999972,
+      "output_tokens": 32,
+      "process_peak_rss_kib": 4130300
+    },
+    {
+      "id": "js-explicito",
+      "category": "programacion",
+      "passed": true,
+      "answer": "```javascript\nfunction desnivel(inicio, fin) {\n  return fin - inicio;\n}\n```",
+      "seconds": 4.020330002000009,
+      "output_tokens": 22,
+      "process_peak_rss_kib": 4137852
+    },
+    {
+      "id": "py-lindes",
+      "category": "programacion",
+      "passed": true,
+      "answer": "def cuantos(a, b):\n    return b - a + 1",
+      "seconds": 3.0300428429999897,
+      "output_tokens": 16,
+      "process_peak_rss_kib": 4147580
+    },
+    {
+      "id": "kt-lotes",
+      "category": "programacion",
+      "passed": false,
+      "answer": "```kotlin\nfun expressionOverflow(n: Int, lote: Int): Int {\n    val completeLotes = n / lote\n    return n % lote\n}\n```",
+      "seconds": 7.416052889000014,
+      "output_tokens": 41,
+      "process_peak_rss_kib": 4157692
+    },
+    {
+      "id": "cobre",
+      "category": "conocimiento",
+      "passed": false,
+      "answer": "El instrumento es un voltímetro.",
+      "seconds": 1.8273271959999988,
+      "output_tokens": 9,
+      "process_peak_rss_kib": 4173180
+    },
+    {
+      "id": "ecuador",
+      "category": "conocimiento",
+      "passed": false,
+      "answer": "La línea imaginaria de latitud cero se llama el ecuador.",
+      "seconds": 2.9974511140000004,
+      "output_tokens": 16,
+      "process_peak_rss_kib": 4183036
+    },
+    {
+      "id": "siglas",
+      "category": "instrucciones",
+      "passed": false,
+      "answer": "UNO: CÍELO: RÍO: NUBE",
+      "seconds": 3.022958547999991,
+      "output_tokens": 16,
+      "process_peak_rss_kib": 4200444
+    },
+    {
+      "id": "remiendo",
+      "category": "espanol",
+      "passed": true,
+      "answer": "Puedes exportar las fotos a una carpeta local y revisarlas antes de borrarlas. También puedes usar una función de copia de seguridad en el teléfono.",
+      "seconds": 6.588387023999985,
+      "output_tokens": 37,
+      "process_peak_rss_kib": 4206204
+    },
+    {
+      "id": "censo",
+      "category": "json",
+      "passed": false,
+      "answer": "{\"aves\": [\"sin aves\", \"sin contar\"]}",
+      "seconds": 2.4730726660000073,
+      "output_tokens": 13,
+      "process_peak_rss_kib": 4212604
+    },
+    {
+      "id": "mareas",
+      "category": "markdown",
+      "passed": false,
+      "answer": "| Puerto | Hora |\n|---|---|\n| Sur | 07:10 |\n| Este | 08:25 |",
+      "seconds": 4.374807414000003,
+      "output_tokens": 24,
+      "process_peak_rss_kib": 4218620
+    }
+  ],
+  "total": 17,
+  "passed": 4
+}
