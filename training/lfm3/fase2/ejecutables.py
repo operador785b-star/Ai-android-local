@@ -1,4 +1,5 @@
 """Revisa la función entregada incluso cuando la respuesta incluye explicaciones."""
+import argparse
 import ast
 import json
 import re
@@ -52,11 +53,15 @@ def executes(answer, spec):
 
 
 def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--model", nargs="+", choices=MODELS, default=MODELS)
+    args = cli.parse_args()
     out = {}
     for suite in ("historico", "nuevas"):
         cases = rows(SUITES[suite])
         out[suite] = {}
-        for i, model in enumerate(MODELS):
+        for model in args.model:
+            i = MODELS.index(model)
             source = (HERE / "reports" / (LEGACY[suite][i] + ".json") if suite in LEGACY and i < 3
                       else D / "resultados" / model / (suite + ".json"))
             scores = {}

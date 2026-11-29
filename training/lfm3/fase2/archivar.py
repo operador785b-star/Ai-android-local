@@ -9,6 +9,9 @@ from pathlib import Path
 
 REF = "58947c723243ce14086e6a457a7b8c5bed232215d8ec60618cf185cd1c277865"
 FILE = "adapter_model.safetensors"
+NOTICE = ("IA Local Android modificó el adaptador PEFT del paso 6 mediante ajuste supervisado. "
+          "Modelo de origen: LiquidAI/LFM3-1.7B, de Liquid AI, Inc. "
+          "Véanse LICENSE y training.json para la licencia, revisión y cambios del experimento.\n")
 EXTRAS = ("adapter_config.json", "LICENSE", "training.json")
 
 
@@ -45,6 +48,7 @@ def pack(reference, folder, archive):
         raise ValueError("Pesos distintos de la ejecución")
     with zipfile.ZipFile(archive, "x", compression=zipfile.ZIP_DEFLATED, compresslevel=3) as z:
         z.writestr("manifest.json", json.dumps({"reference": REF, "sha256": sha(blob), "changed": changed}, indent=2))
+        z.writestr("NOTICE.txt", NOTICE)
         z.writestr("header.bin", head)
         for k in changed:
             z.writestr("tensors/" + k, tensors[k])
@@ -71,7 +75,7 @@ def restore(reference, archive, output):
             f.write(header)
             for k in sorted(layout, key=lambda k: layout[k][0]):
                 f.write(z.read("tensors/" + k) if k in changed else previous[k])
-        for name in EXTRAS:
+        for name in (*EXTRAS, "NOTICE.txt"):
             (folder / name).write_bytes(z.read(name))
         with (folder / FILE).open("rb") as stream:
             result = hashlib.file_digest(stream, "sha256").hexdigest()

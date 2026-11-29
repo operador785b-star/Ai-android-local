@@ -13,6 +13,8 @@ sys.path.insert(0, str(D.parent))
 sys.path.insert(0, str(D.parents[2] / "evaluation"))
 from corpus import HERE, key, rows, splits
 from run import verify
+from comparar import csv_con_comillas_validas
+from ejecutables import executes
 
 
 class PhaseTwoTests(unittest.TestCase):
@@ -47,6 +49,17 @@ class PhaseTwoTests(unittest.TestCase):
                         "expect": row.get("spec", row.get("parsed"))}
                 with self.subTest(row=row["family"]):
                     self.assertTrue(verify(case, row["answer"]))
+
+    def test_csv_escapado(self):
+        self.assertFalse(csv_con_comillas_validas('id,etiqueta\n8,dice "sí"'))
+        self.assertTrue(csv_con_comillas_validas('id,etiqueta\n8,"dice ""sí"""'))
+
+    def test_python_completo(self):
+        spec = {"language":"python","args":["x"],"name":"suma","tests":[[[3],4],[[-1],0]]}
+        self.assertTrue(executes("Aquí está.\n```python\ndef suma(x):\n    return x + 1\n```", spec))
+        self.assertFalse(executes("def suma(x):\nreturn x + 1", spec))
+        self.assertFalse(executes("def suma(x): return x - 1", spec))
+        self.assertFalse(executes("def suma(x): return x + 1\nprint(1)", spec))
 
     def test_independent_keys(self):
         data = rows(D / "nuevas.jsonl")

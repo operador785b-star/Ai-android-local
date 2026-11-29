@@ -2,6 +2,8 @@
 
 La fase 0.5.0 usa los pesos entrenables BF16 de LiquidAI/LFM3-1.7B. La app admite varios GGUF en paralelo y calcula la huella al importarlos. Las versiones de entrenamiento y las entregas instalables se identifican por separado. [Abrir el cuaderno en Colab desde el móvil](https://colab.research.google.com/github/operador785b-star/Ai-android-local/blob/inferencia-local/training/lfm3/colab.ipynb) · [Datos y rúbricas](DATOS.md) · [Resultados y decisión para el Redmi](RESULTADOS.md).
 
+La segunda fase compara dos continuaciones del adaptador del paso 6 con el original y los dos checkpoints anteriores. [Datos, ensayos y resultados de la segunda fase](fase2/README.md).
+
 ## Modelo y receta
 
 Se fijó la revisión `1da06bec6a819da10b54c67e5c90972b46d81871`. La descarga del safetensors original ocupa 3.457.635.448 bytes. El cargador comprueba la huella de los pesos, código remoto, licencia, tokenizer y plantilla antes de abrir el modelo. Lfm3ForCausalLM tiene 24 capas que combinan convoluciones cortas, atención por ventana y atención completa. El tokenizer tiene 128.000 entradas. La plantilla oficial usa un turno de asistente con razonamiento explícito desactivado, igual que el chat de la app. Se enmascara el prompt durante el ajuste.
