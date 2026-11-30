@@ -80,9 +80,18 @@ def main():
 
 def infer(network,tokenizer,cases,eos,pad,device,out,meta):
     rows=[]
+    peak_rss=0
+    if out.exists():
+        prior=json.loads(out.read_text())
+        rows=prior.pop("cases")
+        peak_rss=prior.pop("peak_rss_kib")
+        if prior!=meta or [(r["id"],r["limit"]) for r in rows]!=[
+            (case["id"],case["max_tokens"]) for case in cases[:len(rows)]
+        ]:
+            raise ValueError(f"Informe parcial incompatible: {out}")
     network.eval()
     with torch.inference_mode():
-        for case in cases:
+        for case in cases[len(rows):]:
             rendered=tokenizer.apply_chat_template(chat(case["prompt"]),tokenize=False,
                                                    add_generation_prompt=True,enable_thinking=False)
             if not rendered.rstrip().endswith("<think>\n\n</think>"):
@@ -100,7 +109,8 @@ def infer(network,tokenizer,cases,eos,pad,device,out,meta):
             rows.append(dict(id=case["id"],tokens=len(tokens),prompt_tokens=inputs.input_ids.shape[1],
                 limit=case["max_tokens"],eos=bool(tokens and tokens[-1] in eos),
                 seconds=time.monotonic()-start,answer=tokenizer.decode(tokens,skip_special_tokens=True)))
-            save(out,dict(**meta,cases=rows,peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss))
+            peak_rss=max(peak_rss,resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
+            save(out,dict(**meta,cases=rows,peak_rss_kib=peak_rss))
             print(case["id"],len(tokens),rows[-1]["eos"],flush=True)
 
 
