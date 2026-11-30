@@ -15,17 +15,19 @@ def prepare(env_dir, log_path, *, require_cuda=True):
         raise RuntimeError("Activa GPU T4 en Colab y ejecuta de nuevo Comprobar GPU.")
 
     python = env_dir / "bin/python"
-    if not python.is_file():
-        subprocess.run(
-            (sys.executable, "-m", "venv", "--system-site-packages", str(env_dir)),
-            check=True,
-        )
+    # Repara la configuración de un entorno anterior sin borrar sus paquetes.
+    subprocess.run(
+        (sys.executable, "-m", "venv", "--system-site-packages", "--without-pip", str(env_dir)),
+        check=True,
+    )
 
     version = str(torch.__version__)
     constraint = env_dir / "torch-colab.txt"
     constraint.write_text(f"torch=={version}\n", encoding="utf-8")
     command = (
-        str(python), "-m", "pip", "--isolated", "--disable-pip-version-check",
+        # El pip de Colab instala dentro del entorno aunque allí no exista pip.
+        sys.executable, "-m", "pip", "--python", str(python),
+        "--isolated", "--disable-pip-version-check",
         "install", "--index-url", "https://pypi.org/simple", "--only-binary", ":all:",
         "--retries", "4", "--timeout", "30", "--progress-bar", "off",
         "-c", str(constraint), "-r", str(REQUIREMENTS),
