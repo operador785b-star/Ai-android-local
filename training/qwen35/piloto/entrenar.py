@@ -17,6 +17,7 @@ from peft import LoraConfig, PeftModel, get_peft_model
 from datos import HERE, REPLAY, EXTRA, audit, encode
 from estado import latest_valid
 from precision import FP16_SEQUENCE_LIMIT, configure_cuda_math, cuda_dtype, make_scaler, memory
+from respaldo import save_backup
 
 sys.path.insert(0,str(HERE.parent))
 from evaluar import MODEL, REV, SHA, SYSTEM, base_path, digest, load_base, save
@@ -168,11 +169,14 @@ def main():
     parser.add_argument("--reanudar",action="store_true")
     parser.add_argument("--solo-prueba",action="store_true",help="Aplica una sola actualización y guarda el diagnóstico.")
     parser.add_argument("--precision",choices=("auto","fp16","bf16"),default="bf16")
+    parser.add_argument("--respaldo",type=Path,help="Actualiza un ZIP local tras cada checkpoint.")
     parser.add_argument("--perfil-t4-verificado",action="store_true",
                         help="Reutiliza la evidencia publicada de una T4 con PyTorch 2.14.1+cu130.")
     args=parser.parse_args()
     if args.solo_prueba and args.reanudar:
         parser.error("La prueba de una actualización parte siempre del modelo oficial")
+    if args.respaldo and args.output.name!="entrenamiento":
+        parser.error("Para guardar el respaldo, usa una carpeta de salida llamada entrenamiento.")
     device="cuda:0"
     try:
         dtype=cuda_dtype(args.precision)
@@ -302,6 +306,9 @@ def main():
         state["vram_pico"]={k:max(v,prior_peak.get(k,0)) for k,v in memory(device).items() if k.startswith("pico_")}
         state["tiempo_acumulado_s"]=elapsed_before+perf_counter()-session_start
         checkpoint(out,network,optimizer,state,scaler)
+        if args.respaldo:
+            save_backup(out.parent,args.respaldo)
+            print(f"Respaldo descargable actualizado: {args.respaldo}",flush=True)
         print(json.dumps(dict(checkpoint=f"paso-{step:03d}",validacion=current,
                               mejor_paso=state["mejor_paso"],**state["vram_pico"])),flush=True)
     best_dir=out/f"paso-{state['mejor_paso']:03d}"
@@ -312,6 +319,8 @@ def main():
          tiempo_acumulado_s=elapsed_before+perf_counter()-session_start,
          detenido_temprano=state["paso"]<limit,
          pico_cuda_reservado_bytes=max(torch.cuda.max_memory_reserved(),prior_peak.get("pico_reservado_bytes",0))))
+    if args.respaldo:
+        save_backup(out.parent,args.respaldo)
     print((out/"final.json").read_text(),flush=True)
 
 
