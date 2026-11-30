@@ -41,15 +41,13 @@ Para probar una sola actualización, abre el cuaderno de un paso, selecciona T4 
 
 ### Ejecutar el piloto completo
 
-1. Abre el cuaderno en Chrome. Si el menú no aparece, activa **Sitio de escritorio**. Selecciona **GPU T4** en una sesión gratuita disponible y ejecuta **1** y **2**. Pulsa **3A** para usar Drive o **3B. Continuar sin Drive** si falla su autorización. El paso 3B guarda el trabajo en el disco temporal de Colab.
-2. Pulsa ▶ en **4. Entrenar o reanudar**. En la Tesla T4 con PyTorch 2.14.1+cu130, se reutiliza la evidencia de la prueba corta. Con Drive, los checkpoints y `final.json` quedan en `Mi unidad/IA-Local/Qwen35-piloto-01-FP16/entrenamiento/`. En el modo temporal se actualiza `Qwen35-respaldo.zip` tras cada checkpoint. Puedes descargarlo desde **Archivos** mientras el piloto corre o con el paso **7** antes de cerrar la sesión.
+1. Abre el cuaderno en Chrome. Si el menú no aparece, activa **Sitio de escritorio**. En **Entorno de ejecución → Cambiar tipo de entorno de ejecución**, selecciona **GPU T4** en una sesión gratuita disponible. Ejecuta las celdas **1**, **2** y **3** en orden y autoriza el acceso a tu Drive para guardar los checkpoints.
+2. Pulsa ▶ en **4. Entrenar o reanudar**. En la Tesla T4 con PyTorch 2.14.1+cu130, se reutiliza la evidencia de la prueba corta. Si la sesión cambia, vuelve a ejecutar las primeras cuatro celdas con la misma configuración. La carpeta `Mi unidad/IA-Local/Qwen35-piloto-01-FP16/entrenamiento/` contiene los checkpoints y `final.json`. El último archivo muestra los pasos, la pérdida y el tiempo acumulado.
 3. Cuando aparezca **Piloto completado**, pulsa ▶ en **5. Evaluar original, mejor y último**. Guarda las respuestas en `evaluacion/`. Las respuestas completas ya generadas se reutilizan cuando el entorno coincide. Si hay adjudicaciones pendientes, descarga **hoja-para-revisar.json** o compártela para revisarla. Tras guardar **revision.json** en esa carpeta, ejecuta **6. Calcular la comparación**. [Abrir el piloto en Colab](https://colab.research.google.com/github/operador785b-star/Ai-android-local/blob/inferencia-local/training/qwen35/piloto/Colab.ipynb).
 
 Para ejecutar el cuaderno publicado, usa los botones ▶ sin editar las celdas. Si Colab muestra cambios propuestos por Gemini en una copia anterior, pulsa **Cancelar** y abre el enlace del cuaderno publicado. El instalador reutiliza el PyTorch CUDA de Colab y usa el pip de la sesión para instalar paquetes precompilados desde PyPI dentro del entorno virtual, incluso si ese entorno quedó sin pip. Si falla, las últimas líneas visibles muestran la causa. La sesión guarda la salida completa en `/content/ia-local-qwen-pip.log`.
 
 El entorno virtual de LoRA denso oculta el backend opcional TorchAO, que Colab puede traer en una versión incompatible con PEFT. La preparación comprueba que PEFT pueda crear un adaptador sobre una capa lineal pequeña antes de que la prueba cargue Qwen.
-
-Para retomar el modo temporal tras perder la sesión, ejecuta **1**, **2**, **3B** y **3C. Restaurar respaldo**. Selecciona el ZIP que guardaste en el teléfono y pulsa **4**. Si el piloto ya terminó, el paso **5** retoma la evaluación. Descarga un respaldo actualizado con **7** cuando quieras conservar los resultados de evaluación. El respaldo contiene adaptadores, estados de entrenamiento e informes. Los pesos oficiales se obtienen de Hugging Face. Si Colab borra la sesión, solo se puede recuperar el progreso incluido en el ZIP que hayas descargado.
 
 ## Comparación y promoción
 
