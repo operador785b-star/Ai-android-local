@@ -1,4 +1,5 @@
 """Corpus reproducible; compara los enunciados con todos los bancos reservados."""
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -10,6 +11,13 @@ REPLAY = NAN / "auditoria/corpus-propuesto.jsonl"
 EXTRA = HERE / "ampliacion.jsonl"
 NEW = HERE / "evaluacion.jsonl"
 ARCHIVE = NAN / "definitiva/casos.jsonl"
+SUITES = {"historico": ARCHIVE, "nuevo": NEW}
+FROZEN = {
+    REPLAY: "e26d937e21934987551c7f8985945137c3ad7009b77b9a037929e14d71d30c1a",
+    EXTRA: "20b79792fc80ac8db24c34b2ed1b76d62044e61c686684bdd2d2893704595155",
+    ARCHIVE: "a6ae21ea84a20533507a2f16997650e9d82a67936db44cf189863dd8444f473a",
+    NEW: "190c6f58dd233f092d2a3f09ebb29740c89c4f70882c17407583c8606590b192",
+}
 
 sys.path.insert(0, str(NAN / "auditoria"))
 from corpus_propuesto import normalize
@@ -17,6 +25,24 @@ from corpus_propuesto import normalize
 
 def rows(path):
     return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+
+
+def audit():
+    for path, expected in FROZEN.items():
+        if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+            raise ValueError(f"Huella distinta al corpus fijado: {path.relative_to(ROOT)}")
+    corpus = sets()
+    if {key: len(items) for key, items in corpus.items()} != {"train": 151, "validation": 35}:
+        raise ValueError("Tamaños de entrenamiento o validación distintos al piloto verificado")
+    reserved = [rows(ARCHIVE), rows(NEW)]
+    training = corpus["train"] + corpus["validation"]
+    questions = reserved[0] + reserved[1]
+    if [len(items) for items in reserved] != [64, 25] or len({r["id"] for r in questions}) != 89:
+        raise ValueError("Tamaños o identificadores inválidos en los bancos reservados")
+    if (len({r["id"] for r in training}) != len(training)
+            or len({normalize(r["prompt"]) for r in questions}) != len(questions)):
+        raise ValueError("Identificadores o enunciados duplicados")
+    return corpus
 
 
 def sets():

@@ -14,7 +14,8 @@ from time import perf_counter
 import torch
 from peft import LoraConfig, PeftModel, get_peft_model
 
-from datos import HERE, REPLAY, EXTRA, sets, encode
+from datos import HERE, REPLAY, EXTRA, audit, encode
+from estado import latest_valid
 from precision import FP16_SEQUENCE_LIMIT, configure_cuda_math, cuda_dtype, make_scaler, memory
 
 sys.path.insert(0,str(HERE.parent))
@@ -139,6 +140,7 @@ def checkpoint(out, network, optimizer, state, scaler=None):
             payload["scaler"]=scaler.state_dict()
         torch.save(payload,dest/"estado.pt")
         state.update(adapter_sha256=digest(dest/"adapter_model.safetensors"),
+                     config_sha256=digest(dest/"adapter_config.json"),
                      optimizer_sha256=digest(dest/"estado.pt"))
         save(dest/"metricas.json",state)
         os.replace(dest,folder)
@@ -160,11 +162,14 @@ def one_update(network, optimizer, parameters, group, device, scaler):
 
 
 def main():
+    session_start=perf_counter()
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output",type=Path)
     parser.add_argument("--reanudar",action="store_true")
     parser.add_argument("--solo-prueba",action="store_true",help="Aplica una sola actualización y guarda el diagnóstico.")
     parser.add_argument("--precision",choices=("auto","fp16","bf16"),default="bf16")
+    parser.add_argument("--perfil-t4-verificado",action="store_true",
+                        help="Reutiliza la evidencia publicada de una T4 con PyTorch 2.14.1+cu130.")
     args=parser.parse_args()
     if args.solo_prueba and args.reanudar:
         parser.error("La prueba de una actualización parte siempre del modelo oficial")
@@ -177,7 +182,8 @@ def main():
     except RuntimeError as error:
         parser.error(str(error))
     torch.cuda.reset_peak_memory_stats(device)
-    config=json.loads((HERE/"config.json").read_text())
+    config_file=HERE/"config.json"
+    config=json.loads(config_file.read_text())
     if dtype == torch.float16:
         config["sequence_limit"]=FP16_SEQUENCE_LIMIT
     out=args.output
@@ -190,7 +196,8 @@ def main():
     torch.set_num_threads(2)
     configure_cuda_math(dtype)
     torch.backends.cudnn.benchmark=False
-    dataset=sets()
+    dataset=audit()
+    print("Datos verificados: 151 entrenamiento · 35 validación · 64 históricos · 25 reservados.",flush=True)
     random.Random(config["seed"]).shuffle(dataset["train"])
     identity=dict(model=MODEL,revision=REV,base_sha256=SHA,config=config,
                   data={p.name:digest(p) for p in (REPLAY,EXTRA)},dtype=str(dtype).removeprefix("torch."),
@@ -202,14 +209,14 @@ def main():
     if args.solo_prueba and verified:
         print(f"Ya existe una prueba satisfactoria para este entorno: {proof}",flush=True)
         return
-    if dtype == torch.float16 and not (args.solo_prueba or verified):
-        parser.error("Ejecuta --solo-prueba con este entorno FP16 antes de iniciar o reanudar el piloto")
-    restore=previous[-1] if not args.solo_prueba and previous else None
-    state=json.loads((restore/"metricas.json").read_text()) if restore else None
-    if state and (identity!=state["experiment"] or
-       digest(restore/"adapter_model.safetensors")!=state["adapter_sha256"] or
-       digest(restore/"estado.pt")!=state["optimizer_sha256"]):
-        raise ValueError("Estado de reanudación incompatible")
+    verified_t4=(args.perfil_t4_verificado and identity["gpu"]=="Tesla T4"
+                 and identity["torch"]=="2.14.1+cu130"
+                 and digest(config_file)=="b76f7c1e15942d6825fbfab3345d6256b35b9004c0daa8460cb6c99c18f2fa51")
+    if dtype == torch.float16 and not (args.solo_prueba or verified or verified_t4):
+        parser.error("Este entorno FP16 difiere de la T4 verificada y carece de informe compatible. "
+                     "Usa --solo-prueba para validar esta configuración.")
+    restore,state=latest_valid(out,previous,identity) if args.reanudar else (None,None)
+    load_start=perf_counter()
     local_model=base_path()
     memory(device,minimum_gib=10)
     base,tokenizer=load_base(local_model,device,dtype)
@@ -224,8 +231,9 @@ def main():
     optimizer=torch.optim.AdamW(parameters,lr=config["lr"])
     scaler=make_scaler(device,dtype)
     loaded_memory=memory(device,minimum_gib=3)
+    load_seconds=perf_counter()-load_start
     print(json.dumps(dict(vram_despues_de_cargar=loaded_memory,max_tokens=config["sequence_limit"],
-                          microbatch=1,acumulacion=config["group_size"])),flush=True)
+                          microbatch=1,acumulacion=config["group_size"],carga_s=load_seconds)),flush=True)
     group=config["group_size"]
     train=batches["train"]
     if args.solo_prueba:
@@ -243,6 +251,7 @@ def main():
     groups=[train[i:i+group] for i in range(0,len(train),group)]
     limit=min(len(groups),config["max_steps"])
     if state:
+        print(f"Reanudando desde {restore.name}",flush=True)
         payload=torch.load(restore/"estado.pt",map_location="cpu",weights_only=True)
         optimizer.load_state_dict(payload["optimizer"])
         if scaler is not None:
@@ -254,37 +263,55 @@ def main():
             raise ValueError("La pérdida restaurada difiere")
     else:
         value,norm=forward_backward(network,optimizer,train[:1],parameters,device,preflight=True,scaler=scaler)
+        started=perf_counter()
         baseline=evaluate_loss(network,batches["validation"],device)
         state=dict(experiment=identity,paso=0,validacion_original=baseline,mejor_paso=None,mejor_perdida=None,
                    sin_mejora=0,train_steps=[],validaciones=[],gradiente_previo=norm,perdida_previa=value,
-                   proyecciones=names,parametros=sum(p.numel() for p in parameters))
+                   proyecciones=names,parametros=sum(p.numel() for p in parameters),
+                   validacion_original_s=perf_counter()-started)
         print(json.dumps({k:state[k] for k in ("gradiente_previo","perdida_previa","validacion_original","parametros")}),flush=True)
+    elapsed_before=state.get("tiempo_acumulado_s",0.0)
+    prior_peak=state.get("vram_pico",{})
+    state.setdefault("cargas_s",[]).append(load_seconds)
     for i in range(state["paso"],limit):
         if state["sin_mejora"]>=config["patience"]:
             break
+        started=perf_counter()
         value,norm=forward_backward(network,optimizer,groups[i],parameters,device,scaler=scaler)
         step=i+1
-        state["train_steps"].append(dict(paso=step,perdida=value,gradiente=norm))
+        state["train_steps"].append(dict(paso=step,perdida=value,gradiente=norm,segundos=perf_counter()-started))
         if scaler is not None:
             state["train_steps"][-1]["escala"]=scaler.get_scale()
         print(json.dumps(state["train_steps"][-1]),flush=True)
         if step%config["verify_every"]!=0 and step!=limit:
             continue
+        started=perf_counter()
         current=evaluate_loss(network,batches["validation"],device)
         state["validacion"]=current
         state["paso"]=step
-        state["validaciones"].append(dict(paso=step,perdida=current))
+        state["validaciones"].append(dict(paso=step,perdida=current,segundos=perf_counter()-started))
         best=state["mejor_perdida"]
-        if best is None or current<best-config["min_delta"]:
-            state.update(mejor_paso=step,mejor_perdida=current,sin_mejora=0)
+        reference=state.get("referencia_paciencia",best)
+        if best is None or current<best:
+            state.update(mejor_paso=step,mejor_perdida=current)
+        if reference is None or current<reference-config["min_delta"]:
+            state.update(referencia_paciencia=current,sin_mejora=0)
         else:
+            state["referencia_paciencia"]=reference
             state["sin_mejora"]+=1
+        state["vram_pico"]={k:max(v,prior_peak.get(k,0)) for k,v in memory(device).items() if k.startswith("pico_")}
+        state["tiempo_acumulado_s"]=elapsed_before+perf_counter()-session_start
         checkpoint(out,network,optimizer,state,scaler)
+        print(json.dumps(dict(checkpoint=f"paso-{step:03d}",validacion=current,
+                              mejor_paso=state["mejor_paso"],**state["vram_pico"])),flush=True)
     best_dir=out/f"paso-{state['mejor_paso']:03d}"
     save(out/"final.json",dict(mejor_checkpoint=best_dir.name,paso_final=state["paso"],
+         ultimo_checkpoint=f"paso-{state['paso']:03d}",
          validation_original=state["validacion_original"],validation_checkpoint=state["mejor_perdida"],
+         validation_ultimo=state["validacion"],vram_pico=state.get("vram_pico"),
+         tiempo_acumulado_s=elapsed_before+perf_counter()-session_start,
          detenido_temprano=state["paso"]<limit,
-         pico_cuda_reservado_bytes=torch.cuda.max_memory_reserved()))
+         pico_cuda_reservado_bytes=max(torch.cuda.max_memory_reserved(),prior_peak.get("pico_reservado_bytes",0))))
     print((out/"final.json").read_text(),flush=True)
 
 

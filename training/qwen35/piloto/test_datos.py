@@ -3,7 +3,7 @@ import sys
 import unittest
 from fractions import Fraction as F
 
-from datos import HERE, ROOT, NAN, NEW, EXTRA, ARCHIVE, normalize, rows, sets
+from datos import HERE, ROOT, NAN, NEW, EXTRA, ARCHIVE, audit, normalize, rows
 
 sys.path[:0]=[str(NAN/"definitiva")]
 from puntuar import function, structured, json_metrics
@@ -20,7 +20,7 @@ def contract(spec, expr):
 
 class Datos(unittest.TestCase):
     def test_particiones(self):
-        corpus=sets()
+        corpus=audit()
         self.assertEqual({k:len(v) for k,v in corpus.items()},{"train":151,"validation":35})
         bank=rows(NEW)
         self.assertEqual(len(bank),25)

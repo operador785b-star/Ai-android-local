@@ -8,7 +8,9 @@ El tokenizer y la plantilla son los del checkpoint. Se usa el perfil de conversa
 
 Se combinan 126 ejemplos previos de entrenamiento y 26 de validación bajo CC0 con 25 y nueve ejemplos nuevos, respectivamente. La ampliación cubre unidades, porcentajes, aritmética de varios pasos, lógica, depuración, hechos educativos, tablas y límites de lo que el asistente puede verificar. Incluye seis funciones nuevas de entrenamiento repartidas por igual entre Python, JavaScript y Kotlin. Hay 25 preguntas nuevas reservadas, incluidas seis funciones ejecutables y ocho operaciones matemáticas. Los 64 casos históricos detectan regresiones. La comprobación coteja enunciados normalizados y separa familias entre entrenamiento y validación. Se recalcularon 19 soluciones numéricas nuevas, se ejecutaron 15 funciones de referencia con vectores y se verificaron CSV, Markdown y JSON. Los nuevos textos, referencias de código y preguntas reservadas se ofrecen bajo CC0. La comprobación de contaminación cubre el corpus conocido del proyecto. [Ampliación](ampliacion.jsonl) · [Reserva](evaluacion.jsonl) · [Pruebas](test_datos.py) · [Corpus de origen](../../nanbeige/auditoria/DIAGNOSTICO.md) · [CC0](https://creativecommons.org/publicdomain/zero/1.0/legalcode.es).
 
-AdamW con tasa 0,00005, semilla 42, rango 8, alfa 16, batch de una secuencia y acumulación de cuatro. El piloto opcional usa hasta 38 actualizaciones. Cada cuatro pasos se mide pérdida media por token supervisado. Tres validaciones consecutivas sin una mejora de 0,002 detienen el ajuste. Cada checkpoint guarda el adaptador, los estados del optimizador y aleatoriedad, el hash del orden de ejemplos y las huellas de los archivos. En FP16 también guarda el estado del escalador. La restauración comprueba integridad y pérdida antes de seguir. Para reanudar conserva la versión de PyTorch y el tipo de GPU.
+AdamW con tasa 0,00005, semilla 42, rango 8, alfa 16, lote de una secuencia y acumulación de cuatro. El piloto usa hasta 38 actualizaciones y mide la pérdida media por token supervisado cada cuatro pasos y al final. Tres validaciones consecutivas sin una mejora de 0,002 detienen el ajuste. El menor valor de validación identifica el mejor checkpoint, incluso si la diferencia es menor de 0,002. Los checkpoints guardan el adaptador, el optimizador, el escalador FP16, los estados de aleatoriedad, las métricas y las huellas de los archivos. Al reanudar, se verifica la pérdida restaurada. Si hay un checkpoint más reciente dañado, se conserva en una carpeta aparte y se retoma el último íntegro. Para reanudar conserva la versión de PyTorch y el tipo de GPU.
+
+El arranque comprueba las huellas y el tamaño de los cuatro archivos fijados. Coteja identificadores y enunciados normalizados, y comprueba que las familias de entrenamiento y validación estén separadas. Un cotejo adicional de los 89 enunciados con los 186 ejemplos sustituyó números por un marcador y no halló duplicados. Los casos más parecidos de Markdown comparten instrucciones de formato y tienen columnas y datos diferentes. Estos controles cubren los conjuntos conocidos del proyecto.
 
 ## Verificaciones y ejecución
 
@@ -37,11 +39,11 @@ La duración incluye medir la pérdida antes y después de actualizar. La descar
 
 Para probar una sola actualización, abre el cuaderno de un paso, selecciona T4 GPU y toca ▶. El resultado aparece al final de la celda y se guarda temporalmente en la sesión. El cuaderno completo conserva el flujo con Drive para entrenar y evaluar más adelante. [Abrir la prueba de un paso](https://colab.research.google.com/github/operador785b-star/Ai-android-local/blob/inferencia-local/training/qwen35/piloto/Colab-Prueba.ipynb).
 
-Para usar el cuaderno completo:
+### Ejecutar el piloto completo
 
-1. Abre el cuaderno en Chrome. Si el menú no aparece, activa **Sitio de escritorio**. En **Entorno de ejecución → Cambiar tipo de entorno de ejecución**, selecciona **GPU T4** en una sesión gratuita disponible y conéctate.
-2. Ejecuta en orden las celdas **Comprobar GPU**, **Preparar dependencias**, **Guardar en Drive** y **Probar una actualización**. Autoriza el acceso a Drive si Colab te lo solicita. La primera carga descarga el modelo oficial de Hugging Face.
-3. Confirma que la GPU indicada sea la T4 y que el informe incluya `"actualizaciones": 1` con pérdidas y gradiente finitos. El informe queda en `Mi unidad/IA-Local/Qwen35-piloto-01-FP16/entrenamiento/`. Las opciones de piloto y evaluación permanecen apagadas para la prueba. [Abrir Colab](https://colab.research.google.com/github/operador785b-star/Ai-android-local/blob/inferencia-local/training/qwen35/piloto/Colab.ipynb).
+1. Abre el cuaderno en Chrome. Si el menú no aparece, activa **Sitio de escritorio**. En **Entorno de ejecución → Cambiar tipo de entorno de ejecución**, selecciona **GPU T4** en una sesión gratuita disponible. Ejecuta las celdas **1**, **2** y **3** en orden y autoriza el acceso a tu Drive para guardar los checkpoints.
+2. Pulsa ▶ en **4. Entrenar o reanudar**. En la Tesla T4 con PyTorch 2.14.1+cu130, se reutiliza la evidencia de la prueba corta. Si la sesión cambia, vuelve a ejecutar las primeras cuatro celdas con la misma configuración. La carpeta `Mi unidad/IA-Local/Qwen35-piloto-01-FP16/entrenamiento/` contiene los checkpoints y `final.json`. El último archivo muestra los pasos, la pérdida y el tiempo acumulado.
+3. Cuando aparezca **Piloto completado**, pulsa ▶ en **5. Evaluar original, mejor y último**. Guarda las respuestas en `evaluacion/`. Las respuestas completas ya generadas se reutilizan cuando el entorno coincide. Si hay adjudicaciones pendientes, descarga **hoja-para-revisar.json** o compártela para revisarla. Tras guardar **revision.json** en esa carpeta, ejecuta **6. Calcular la comparación**. [Abrir el piloto en Colab](https://colab.research.google.com/github/operador785b-star/Ai-android-local/blob/inferencia-local/training/qwen35/piloto/Colab.ipynb).
 
 Para ejecutar el cuaderno publicado, usa los botones ▶ sin editar las celdas. Si Colab muestra cambios propuestos por Gemini en una copia anterior, pulsa **Cancelar** y abre el enlace del cuaderno publicado. El instalador reutiliza el PyTorch CUDA de Colab y usa el pip de la sesión para instalar paquetes precompilados desde PyPI dentro del entorno virtual, incluso si ese entorno quedó sin pip. Si falla, las últimas líneas visibles muestran la causa. La sesión guarda la salida completa en `/content/ia-local-qwen-pip.log`.
 
@@ -49,9 +51,9 @@ El entorno virtual de LoRA denso oculta el backend opcional TorchAO, que Colab p
 
 ## Comparación y promoción
 
-El cuaderno evalúa original y adaptador con la misma GPU, decodificación voraz, plantilla y presupuestos. Conserva los textos completos y retoma las respuestas registradas si el entorno coincide. La hoja ciega facilita revisar los cálculos desarrollados, código fallido y calidad en español. Se repite el original en GPU porque sus kernels pueden producir respuestas diferentes del archivo Linux.
+El cuaderno fija la selección antes de generar respuestas. Evalúa el original, el mejor adaptador por validación y el último con la misma GPU, precisión, decodificación voraz, plantilla y presupuestos. Si los dos nombres apuntan al mismo paso, se reutilizan sus respuestas. La hoja ciega facilita revisar cálculos, código fallido y español. La referencia original en GPU forma parte de la comparación, pues sus kernels pueden producir respuestas diferentes del archivo Linux. El último checkpoint se incluye como diagnóstico de la trayectoria.
 
-El criterio del repositorio exige 95 % de pares evaluables por banco, ganar ocho puntos porcentuales en matemáticas y código sobre el conjunto, avanzar en la reserva y evitar pérdidas importantes de capacidades o formatos. El comparador enumera las regresiones y calcula la prueba pareada de signos. Con una sola semilla y una reserva de 25 casos, superar este filtro permite una confirmación independiente. La pérdida de validación solo elige el checkpoint que pasa a evaluación.
+El criterio exige 95 % de pares evaluables por banco y al menos ocho puntos porcentuales de mejora en cada capacidad primaria, matemáticas y código. También exige avanzar en la reserva y conservar las capacidades protegidas, incluida la claridad en español y la entrega exclusiva de código. El comparador registra aciertos, retrocesos, formato y respuestas truncadas por pregunta. La prueba exacta de signos usa un umbral de 0,025 por capacidad primaria. Con 28 preguntas matemáticas y 24 de código, cruzar el umbral de ocho puntos porcentuales puede ser un resultado exploratorio. La recomendación se basa en el checkpoint elegido por validación y su evidencia independiente.
 
 La revisión de llama.cpp utilizada por la app reconoce Qwen3_5ForConditionalGeneration. La fusión del adaptador efectivo, la conversión y la cuantización Q4_K_M se condicionan a evidencia de calidad. La ruta posterior debe verificar logits o salidas antes y después de fusionar, cotejar plantilla y tokens especiales, comprobar la huella del GGUF y probar el JNI. La verificación del Redmi incluirá compatibilidad de importación, memoria y tiempo al primer fragmento. [Conversor fijado](https://github.com/ggml-org/llama.cpp/blob/171527522610996f5f0acf12334e185156ca8f44/conversion/qwen.py).
 
@@ -64,9 +66,8 @@ Usa Python 3.12 con las dependencias de requirements.txt, Node.js, Java y Kotlin
 ~~~bash
 python training/qwen35/piloto/test_datos.py -v
 python training/qwen35/piloto/preflight.py /ruta/a/metadatos-oficiales --fp16
-# Los siguientes comandos requieren CUDA. El segundo es el piloto opcional.
-python training/qwen35/piloto/entrenar.py /ruta/al/piloto --precision fp16 --solo-prueba
-python training/qwen35/piloto/entrenar.py /ruta/al/piloto --precision fp16
+# Usa el perfil publicado en una Tesla T4 con PyTorch 2.14.1+cu130.
+python training/qwen35/piloto/entrenar.py /ruta/al/piloto --precision fp16 --perfil-t4-verificado
 python training/qwen35/piloto/evaluar_pareja.py /ruta/al/piloto /ruta/a/evaluacion
 python training/qwen35/piloto/comparar_piloto.py /ruta/a/evaluacion --hoja
 ~~~
