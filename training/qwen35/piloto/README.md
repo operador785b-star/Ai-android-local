@@ -2,19 +2,27 @@
 
 La base es Qwen/Qwen3.5-2B, revisión 15852e8c16360a2fea060d615a32b45270f8a8fc y licencia Apache 2.0. El cargador descarga el safetensors oficial y verifica su SHA-256. Se usa Qwen3_5ForConditionalGeneration de Transformers 5.20.2. La arquitectura tiene 18 capas de atención lineal y seis completas. Se ajustan únicamente las proyecciones de salida de atención y MLP en las últimas 12 capas físicas. El script valida 24 módulos nn.Linear y 1.179.648 parámetros LoRA de rango 8. Se congela el modelo base, incluida la rama visual. [Modelo oficial](https://huggingface.co/Qwen/Qwen3.5-2B/tree/15852e8c16360a2fea060d615a32b45270f8a8fc) · [Licencia](https://huggingface.co/Qwen/Qwen3.5-2B/blob/15852e8c16360a2fea060d615a32b45270f8a8fc/LICENSE).
 
-El tokenizer y la plantilla son los del checkpoint. Se usa el perfil de conversación del banco de 64 casos, con el bloque de pensamiento vacío. Se enmascara el prompt y se supervisa la respuesta con su marcador de fin de turno. El preflight verificó las fronteras de la máscara de los 186 ejemplos con el tokenizer oficial. El mayor tiene 166 tokens, dentro del máximo de 256. [Comparación BF16 del original](../RESULTADOS.md) · [Registro de la prueba](resultados/preflight-cpu.json).
+El tokenizer y la plantilla son los del checkpoint. Se usa el perfil de conversación del banco de 64 casos, con el bloque de pensamiento vacío. Se enmascara el prompt y se supervisa la respuesta con su marcador de fin de turno. Se verificaron los 186 ejemplos con el tokenizer oficial. El máximo observado fue 166 tokens en entrenamiento y 120 en validación. Los límites son 192 para FP16 y 256 para BF16. [Comparación BF16 del original](../RESULTADOS.md) · [Registro de la prueba FP16](resultados/preflight-fp16-cpu.json).
 
 ## Datos y receta
 
 Se combinan 126 ejemplos previos de entrenamiento y 26 de validación bajo CC0 con 25 y nueve ejemplos nuevos, respectivamente. La ampliación cubre unidades, porcentajes, aritmética de varios pasos, lógica, depuración, hechos educativos, tablas y límites de lo que el asistente puede verificar. Incluye seis funciones nuevas de entrenamiento repartidas por igual entre Python, JavaScript y Kotlin. Hay 25 preguntas nuevas reservadas, incluidas seis funciones ejecutables y ocho operaciones matemáticas. Los 64 casos históricos detectan regresiones. La comprobación coteja enunciados normalizados y separa familias entre entrenamiento y validación. Se recalcularon 19 soluciones numéricas nuevas, se ejecutaron 15 funciones de referencia con vectores y se verificaron CSV, Markdown y JSON. Los nuevos textos, referencias de código y preguntas reservadas se ofrecen bajo CC0. La comprobación de contaminación cubre el corpus conocido del proyecto. [Ampliación](ampliacion.jsonl) · [Reserva](evaluacion.jsonl) · [Pruebas](test_datos.py) · [Corpus de origen](../../nanbeige/auditoria/DIAGNOSTICO.md) · [CC0](https://creativecommons.org/publicdomain/zero/1.0/legalcode.es).
 
-AdamW con tasa 0,00005, semilla 42, rango 8, alfa 16 y acumulación de cuatro. Es un recorrido de hasta 38 actualizaciones. La comprobación de gradientes con los pesos oficiales ocurre antes de la primera actualización. Cada cuatro pasos se mide pérdida media por token supervisado. Tres validaciones consecutivas sin una mejora de 0,002 detienen el ajuste. Cada checkpoint guarda el adaptador, los estados del optimizador y aleatoriedad, el hash del orden de ejemplos y las huellas de los archivos. La restauración comprueba integridad y pérdida antes de seguir. Para reanudar conserva la versión de PyTorch y el tipo de GPU.
+AdamW con tasa 0,00005, semilla 42, rango 8, alfa 16, batch de una secuencia y acumulación de cuatro. El piloto opcional usa hasta 38 actualizaciones. Cada cuatro pasos se mide pérdida media por token supervisado. Tres validaciones consecutivas sin una mejora de 0,002 detienen el ajuste. Cada checkpoint guarda el adaptador, los estados del optimizador y aleatoriedad, el hash del orden de ejemplos y las huellas de los archivos. En FP16 también guarda el estado del escalador. La restauración comprueba integridad y pérdida antes de seguir. Para reanudar conserva la versión de PyTorch y el tipo de GPU.
 
 ## Verificaciones y ejecución
 
-Codex Cloud tiene PyTorch 2.14.1+cpu, cero GPUs CUDA visibles y cerca de 172 MiB libres en disco local. El script detectó esa condición antes de descargar los pesos. En CPU se ejecutó una actualización LoRA sobre pesos sintéticos con la clase real y ambos tipos de atención. La norma de gradiente del paso fue 0,5753. Los pesos congelados quedaron iguales, se restauró la pérdida exactamente, se verificó la fusión dentro de tolerancia BF16 y se generaron tokens con caché. El preflight sobre la configuración completa verificó por separado los nombres, tipos y dimensiones de los módulos. Las métricas sintéticas validan el mecanismo de entrenamiento.
+El perfil T4 carga los pesos congelados en FP16 y conserva los adaptadores y AdamW en FP32. Usa gradient checkpointing no reentrante, desactiva el caché durante entrenamiento y conserva los cálculos FP32 internos de la atención lineal. `GradScaler` empieza en 128. Una pérdida NaN o Inf detiene la ejecución. Si los gradientes se desbordan, reduce la escala a la mitad y repite ese grupo, con un máximo de tres intentos. La prueba corta verifica que AdamW hizo exactamente una actualización, que cambió al menos un peso LoRA y que la pérdida posterior es finita.
 
-Abre el cuaderno desde Android y elige una sesión de GPU gratuita con BF16 nativo. Se estiman 16 GiB de VRAM y 15 GB libres de disco local. Una L4 de 24 GiB es una opción cuando el proveedor la ofrece. Una T4 queda fuera de esta receta por carecer de BF16 nativo. El safetensors oficial pesa 4,55 GB. El cuaderno fija la revisión y guarda checkpoints e informes en tu Drive. QLoRA reduciría memoria de pesos, pero su ruta CUDA con bitsandbytes, los gradientes de la arquitectura híbrida y la fusión del adaptador siguen pendientes de validación. El primer piloto usa LoRA BF16. [Abrir Colab](https://colab.research.google.com/github/operador785b-star/Ai-android-local/blob/inferencia-local/training/qwen35/piloto/Colab.ipynb) · [Soporte NF4](https://huggingface.co/docs/transformers/quantization/bitsandbytes).
+Los umbrales preventivos son 10 GiB de VRAM libre antes de cargar el modelo y 3 GiB libres tras cargar el modelo y los adaptadores. El archivo oficial pesa 4,55 GB. La prueba aplica una sola actualización con los cuatro ejemplos más largos de entrenamiento. Registra VRAM libre y picos de memoria CUDA asignada y reservada, tiempos, gradiente, pérdidas y escala en `prueba-una-actualizacion.json`. Los picos corresponden al asignador de PyTorch. La prueba conserva el informe y descarta el adaptador temporal. El piloto está desactivado por defecto y, en FP16, requiere un informe favorable para el mismo entorno. La evaluación pareada usa la precisión del checkpoint para ambas variantes.
+
+En CPU con PyTorch 2.14.1 se verificó una actualización LoRA con pesos sintéticos y la clase real de Qwen, con atención lineal y completa. Un desbordamiento inducido redujo la escala de 128 a 64 antes de la única actualización. Se comprobó que los pesos congelados quedaron iguales, que se restauraron el adaptador y el escalador, y que la fusión y la generación con caché funcionaron en la prueba sintética. También se repitió la ruta BF16. Codex Cloud carece de GPU CUDA. La ejecución con los pesos oficiales y el pico de VRAM de una T4 siguen pendientes.
+
+### Desde Android
+
+1. Abre el cuaderno en Chrome. Si el menú no aparece, activa **Sitio de escritorio**. En **Entorno de ejecución → Cambiar tipo de entorno de ejecución**, selecciona **GPU T4** en una sesión gratuita disponible y conéctate.
+2. Ejecuta en orden las celdas **Comprobar GPU**, **Preparar dependencias**, **Guardar en Drive** y **Probar una actualización**. Autoriza el acceso a Drive si Colab te lo solicita. La primera carga descarga el modelo oficial de Hugging Face.
+3. Confirma que la GPU indicada sea la T4 y que el informe incluya `"actualizaciones": 1` con pérdidas y gradiente finitos. El informe queda en `Mi unidad/IA-Local/Qwen35-piloto-01-FP16/entrenamiento/`. Las opciones de piloto y evaluación permanecen apagadas para la prueba. [Abrir Colab](https://colab.research.google.com/github/operador785b-star/Ai-android-local/blob/inferencia-local/training/qwen35/piloto/Colab.ipynb).
 
 ## Comparación y promoción
 
@@ -24,7 +32,7 @@ El criterio del repositorio exige 95 % de pares evaluables por banco, ganar ocho
 
 La revisión de llama.cpp utilizada por la app reconoce Qwen3_5ForConditionalGeneration. La fusión del adaptador efectivo, la conversión y la cuantización Q4_K_M se condicionan a evidencia de calidad. La ruta posterior debe verificar logits o salidas antes y después de fusionar, cotejar plantilla y tokens especiales, comprobar la huella del GGUF y probar el JNI. La verificación del Redmi incluirá compatibilidad de importación, memoria y tiempo al primer fragmento. [Conversor fijado](https://github.com/ggml-org/llama.cpp/blob/171527522610996f5f0acf12334e185156ca8f44/conversion/qwen.py).
 
-**Estado.** El piloto con pesos oficiales, sus checkpoints, la comparación de calidad y el GGUF personalizado quedan pendientes de una GPU compatible. Conviene ejecutar un único piloto en ese entorno. Todavía falta evidencia para promover un modelo personalizado.
+**Estado.** La primera actualización con pesos oficiales, el piloto, la evaluación y el GGUF personalizado siguen pendientes. En la T4, empieza por la celda de una actualización y revisa su informe.
 
 ## Comandos de verificación
 
@@ -32,9 +40,10 @@ Usa Python 3.12 con las dependencias de requirements.txt, Node.js, Java y Kotlin
 
 ~~~bash
 python training/qwen35/piloto/test_datos.py -v
-python training/qwen35/piloto/preflight.py /ruta/a/metadatos-oficiales
-# Los comandos siguientes requieren una GPU CUDA BF16.
-python training/qwen35/piloto/entrenar.py /ruta/al/piloto
+python training/qwen35/piloto/preflight.py /ruta/a/metadatos-oficiales --fp16
+# Los siguientes comandos requieren CUDA. El segundo es el piloto opcional.
+python training/qwen35/piloto/entrenar.py /ruta/al/piloto --precision fp16 --solo-prueba
+python training/qwen35/piloto/entrenar.py /ruta/al/piloto --precision fp16
 python training/qwen35/piloto/evaluar_pareja.py /ruta/al/piloto /ruta/a/evaluacion
 python training/qwen35/piloto/comparar_piloto.py /ruta/a/evaluacion --hoja
 ~~~

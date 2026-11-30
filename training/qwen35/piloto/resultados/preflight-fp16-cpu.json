@@ -1,0 +1,66 @@
+{
+  "dispositivo": "cpu",
+  "pesos": "sintéticos en prueba de gradientes",
+  "configuracion_oficial": {
+    "lineal": 18,
+    "completa": 6,
+    "modulos_lora": 24,
+    "parametros_lora": 1179648,
+    "proyecciones": [
+      "model.language_model.layers.12.linear_attn.out_proj",
+      "model.language_model.layers.12.mlp.down_proj",
+      "model.language_model.layers.13.linear_attn.out_proj",
+      "model.language_model.layers.13.mlp.down_proj",
+      "model.language_model.layers.14.linear_attn.out_proj",
+      "model.language_model.layers.14.mlp.down_proj",
+      "model.language_model.layers.15.mlp.down_proj",
+      "model.language_model.layers.15.self_attn.o_proj",
+      "model.language_model.layers.16.linear_attn.out_proj",
+      "model.language_model.layers.16.mlp.down_proj",
+      "model.language_model.layers.17.linear_attn.out_proj",
+      "model.language_model.layers.17.mlp.down_proj",
+      "model.language_model.layers.18.linear_attn.out_proj",
+      "model.language_model.layers.18.mlp.down_proj",
+      "model.language_model.layers.19.mlp.down_proj",
+      "model.language_model.layers.19.self_attn.o_proj",
+      "model.language_model.layers.20.linear_attn.out_proj",
+      "model.language_model.layers.20.mlp.down_proj",
+      "model.language_model.layers.21.linear_attn.out_proj",
+      "model.language_model.layers.21.mlp.down_proj",
+      "model.language_model.layers.22.linear_attn.out_proj",
+      "model.language_model.layers.22.mlp.down_proj",
+      "model.language_model.layers.23.mlp.down_proj",
+      "model.language_model.layers.23.self_attn.o_proj"
+    ]
+  },
+  "precision": "torch.float16",
+  "longitudes": {
+    "train": {
+      "filas": 151,
+      "max_tokens": 166,
+      "min_supervision": 4
+    },
+    "validation": {
+      "filas": 35,
+      "max_tokens": 120,
+      "min_supervision": 9
+    }
+  },
+  "prueba": {
+    "pasos": 1,
+    "gradiente_previo": 0.7371228337287903,
+    "actualizaciones": 1,
+    "perdida_antes": 4.90720534324646,
+    "perdida_entrenamiento": 4.90720534324646,
+    "perdida_despues": 4.905987739562988,
+    "gradiente": 0.5761849880218506,
+    "escala_inicial": 128.0,
+    "escala_final": 64.0,
+    "validacion_restaurada": 4.905987739562988,
+    "pesos_base_congelados": true,
+    "restauracion_exacta": true,
+    "fusion_verificada": true,
+    "cache_generacion": true,
+    "recuperacion_overflow": true
+  }
+}

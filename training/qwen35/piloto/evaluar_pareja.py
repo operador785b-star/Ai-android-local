@@ -9,6 +9,7 @@ import transformers
 from peft import PeftModel
 
 from datos import HERE, NEW, ARCHIVE, rows
+from precision import PRECISIONS, configure_cuda_math, cuda_dtype
 
 sys.path.insert(0,str(HERE.parent))
 from evaluar import MODEL, REV, SHA, SYSTEM, base_path, digest, infer, load_base, stop_ids
@@ -19,10 +20,7 @@ def main():
     cli.add_argument("piloto",type=Path,help="La carpeta de entrenar.py que contiene final.json")
     cli.add_argument("output",type=Path)
     args=cli.parse_args()
-    if not torch.cuda.is_available() or not torch.cuda.is_bf16_supported(including_emulation=False):
-        cli.error("La prueba pareada usa CUDA BF16 para los dos modelos")
     torch.set_num_threads(2)
-    torch.backends.cuda.matmul.allow_tf32=False
     files={"historico":ARCHIVE,"nuevo":NEW}
     final=json.loads((args.piloto/"final.json").read_text())
     checkpoint=args.piloto/final["mejor_checkpoint"]
@@ -32,11 +30,20 @@ def main():
     sha=digest(checkpoint/"adapter_model.safetensors")
     if sha!=state["adapter_sha256"]:
         raise ValueError("Checkpoint incompleto")
+    dtype_name=state["experiment"]["dtype"]
+    modes={str(dtype).removeprefix("torch."):name for name,dtype in PRECISIONS.items()}
+    if dtype_name not in modes:
+        cli.error(f"Precisión del checkpoint desconocida: {dtype_name}")
+    try:
+        dtype=cuda_dtype(modes[dtype_name])
+    except RuntimeError as error:
+        cli.error(str(error))
+    configure_cuda_math(dtype)
     args.output.mkdir(parents=True,exist_ok=True)
     device="cuda:0"
-    network,tokenizer=load_base(base_path(),device)
+    network,tokenizer=load_base(base_path(),device,dtype)
     eos,pad=stop_ids(network,tokenizer)
-    meta=dict(model=MODEL,revision=REV,weights_sha256=SHA,dtype="bfloat16",sampling="greedy",
+    meta=dict(model=MODEL,revision=REV,weights_sha256=SHA,dtype=dtype_name,sampling="greedy",
               system=SYSTEM,enable_thinking=False,use_cache=True,eos=eos,pad=pad,
               transformers=transformers.__version__,torch=str(torch.__version__),
               device=device,gpu=torch.cuda.get_device_name(0))

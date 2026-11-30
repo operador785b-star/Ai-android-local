@@ -9,11 +9,13 @@ import re
 import sys
 import tempfile
 from pathlib import Path
+from time import perf_counter
 
 import torch
 from peft import LoraConfig, PeftModel, get_peft_model
 
 from datos import HERE, REPLAY, EXTRA, sets, encode
+from precision import FP16_SEQUENCE_LIMIT, configure_cuda_math, cuda_dtype, make_scaler, memory
 
 sys.path.insert(0,str(HERE.parent))
 from evaluar import MODEL, REV, SHA, SYSTEM, base_path, digest, load_base, save
@@ -40,9 +42,9 @@ def wrap(network, config, names, resume=None):
     if resume is None:
         lora=LoraConfig(task_type="CAUSAL_LM",r=config["rank"],lora_alpha=config["alpha"],
                         lora_dropout=0.0,bias="none",target_modules=names,revision=REV)
-        model=get_peft_model(network,lora)
+        model=get_peft_model(network,lora,autocast_adapter_dtype=True)
     else:
-        model=PeftModel.from_pretrained(network,resume,is_trainable=True)
+        model=PeftModel.from_pretrained(network,resume,is_trainable=True,autocast_adapter_dtype=True)
     model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant":False})
     named={n:p for n,p in model.named_parameters() if p.requires_grad}
     if len(named)!=2*len(names) or any(
@@ -74,32 +76,56 @@ def evaluate_loss(network, batches, device):
     return total/count
 
 
-def forward_backward(network, optimizer, items, parameters, device, preflight=False):
+def forward_backward(network, optimizer, items, parameters, device, preflight=False, scaler=None):
+    if scaler is not None and any(p.dtype != torch.float32 for p in parameters):
+        raise RuntimeError("El perfil FP16 requiere parámetros LoRA entrenables en FP32")
     network.train()
-    optimizer.zero_grad(set_to_none=True)
-    losses=[]
     strength=sum(sum(x!=-100 for x in labels) for _,labels in items)
-    for batch in items:
-        score=loss_on(network,batch,device)
-        value=score.item()
-        if not math.isfinite(value):
-            raise RuntimeError("Pérdida no finita")
-        supervised=sum(x!=-100 for x in batch[1])
-        (score*(supervised/strength)).backward()
-        losses.append((value,supervised))
-    if preflight and any(v.grad is None for v in parameters):
-        raise RuntimeError("Alguna proyección LoRA no recibió gradiente")
-    norm=torch.nn.utils.clip_grad_norm_(parameters,1.0,error_if_nonfinite=True).item()
-    if norm<=0:
-        raise RuntimeError("Gradiente nulo")
-    if preflight:
+    for attempt in range(3 if scaler is not None else 1):
         optimizer.zero_grad(set_to_none=True)
-    else:
-        optimizer.step()
-    return sum(val*size for val,size in losses)/strength,norm
+        weighted_loss=0.0
+        for batch in items:
+            score=loss_on(network,batch,device)
+            value=score.item()
+            if not math.isfinite(value):
+                raise RuntimeError("Pérdida NaN/Inf antes del escalado")
+            supervised=sum(x!=-100 for x in batch[1])
+            weight=supervised/strength
+            loss=score*weight
+            # Se evita autocast global para conservar los cálculos FP32 internos de DeltaNet.
+            (scaler.scale(loss) if scaler is not None else loss).backward()
+            weighted_loss+=value*weight
+        if any(p.grad is None for p in parameters):
+            raise RuntimeError("Alguna proyección LoRA no recibió gradiente")
+        if scaler is not None:
+            scaler.unscale_(optimizer)
+        norm=torch.nn.utils.clip_grad_norm_(parameters,1.0).item()
+        if not math.isfinite(norm):
+            if scaler is not None:
+                # Se descarta el grupo entero. No se actualiza AdamW con este gradiente.
+                scaler.update(new_scale=scaler.get_scale()*0.5)
+                print(f"Gradiente NaN/Inf (intento {attempt+1}/3). Nueva escala: {scaler.get_scale()}",
+                      file=sys.stderr,flush=True)
+                continue
+            raise RuntimeError("Gradiente NaN/Inf")
+        if norm<=0:
+            raise RuntimeError("Gradiente nulo")
+        if preflight:
+            optimizer.zero_grad(set_to_none=True)
+            if scaler is not None:
+                scaler.update(new_scale=scaler.get_scale())
+        elif scaler is not None:
+            scaler.step(optimizer)
+            scaler.update()
+        else:
+            optimizer.step()
+        if not preflight and not torch.stack([torch.isfinite(p).all() for p in parameters]).all().item():
+            raise RuntimeError("Parámetros LoRA NaN/Inf después de actualizar")
+        return weighted_loss,norm
+    raise RuntimeError("Gradientes NaN/Inf en tres intentos FP16. No se aplicó ninguna actualización.")
 
 
-def checkpoint(out, network, optimizer, state):
+def checkpoint(out, network, optimizer, state, scaler=None):
     folder=out/f"paso-{state['paso']:03d}"
     if folder.exists():
         raise FileExistsError(folder)
@@ -107,8 +133,11 @@ def checkpoint(out, network, optimizer, state):
         dest=Path(scratch)/"checkpoint"
         network.peft_config["default"].base_model_name_or_path=MODEL
         network.save_pretrained(dest,safe_serialization=True,save_embedding_layers=False)
-        torch.save(dict(optimizer=optimizer.state_dict(),cpu_random=torch.get_rng_state(),
-                        cuda_random=torch.cuda.get_rng_state_all()),dest/"estado.pt")
+        payload=dict(optimizer=optimizer.state_dict(),cpu_random=torch.get_rng_state(),
+                     cuda_random=torch.cuda.get_rng_state_all())
+        if scaler is not None:
+            payload["scaler"]=scaler.state_dict()
+        torch.save(payload,dest/"estado.pt")
         state.update(adapter_sha256=digest(dest/"adapter_model.safetensors"),
                      optimizer_sha256=digest(dest/"estado.pt"))
         save(dest/"metricas.json",state)
@@ -116,58 +145,115 @@ def checkpoint(out, network, optimizer, state):
     return folder
 
 
+def one_update(network, optimizer, parameters, group, device, scaler):
+    before=evaluate_loss(network,group,device)
+    initial=[p.detach().clone() for p in parameters]
+    initial_scale=scaler.get_scale() if scaler is not None else None
+    loss,norm=forward_backward(network,optimizer,group,parameters,device,scaler=scaler)
+    if any(optimizer.state[p]["step"].item()!=1 for p in parameters):
+        raise RuntimeError("El optimizador no registró exactamente una actualización")
+    if not any(not torch.equal(p,previous) for p,previous in zip(parameters,initial)):
+        raise RuntimeError("La actualización no modificó ningún parámetro LoRA")
+    return dict(actualizaciones=1,perdida_antes=before,perdida_entrenamiento=loss,
+                perdida_despues=evaluate_loss(network,group,device),gradiente=norm,
+                escala_inicial=initial_scale,escala_final=scaler.get_scale() if scaler is not None else None)
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output",type=Path)
     parser.add_argument("--reanudar",action="store_true")
+    parser.add_argument("--solo-prueba",action="store_true",help="Aplica una sola actualización y guarda el diagnóstico.")
+    parser.add_argument("--precision",choices=("auto","fp16","bf16"),default="bf16")
     args=parser.parse_args()
-    if not torch.cuda.is_available() or not torch.cuda.is_bf16_supported(including_emulation=False):
-        parser.error("El piloto requiere CUDA con BF16 nativo. Utiliza una GPU compatible en el cuaderno.")
+    if args.solo_prueba and args.reanudar:
+        parser.error("La prueba de una actualización parte siempre del modelo oficial")
     device="cuda:0"
+    try:
+        dtype=cuda_dtype(args.precision)
+        initial_memory=memory(device,minimum_gib=10)
+        print(json.dumps(dict(gpu=torch.cuda.get_device_name(0),precision=str(dtype),
+                              vram_antes=initial_memory)),flush=True)
+    except RuntimeError as error:
+        parser.error(str(error))
+    torch.cuda.reset_peak_memory_stats(device)
     config=json.loads((HERE/"config.json").read_text())
+    if dtype == torch.float16:
+        config["sequence_limit"]=FP16_SEQUENCE_LIMIT
     out=args.output
     out.mkdir(parents=True,exist_ok=True)
     previous=sorted(out.glob("paso-*"))
-    if bool(previous)!=args.reanudar or (out/"final.json").exists():
+    if not args.solo_prueba and (bool(previous)!=args.reanudar or (out/"final.json").exists()):
         parser.error("Usa una carpeta nueva o reanuda un piloto interrumpido")
     torch.manual_seed(config["seed"])
     torch.cuda.manual_seed_all(config["seed"])
     torch.set_num_threads(2)
-    torch.backends.cuda.matmul.allow_tf32=False
+    configure_cuda_math(dtype)
     torch.backends.cudnn.benchmark=False
     dataset=sets()
     random.Random(config["seed"]).shuffle(dataset["train"])
     identity=dict(model=MODEL,revision=REV,base_sha256=SHA,config=config,
-                  data={p.name:digest(p) for p in (REPLAY,EXTRA)},dtype="bfloat16",
+                  data={p.name:digest(p) for p in (REPLAY,EXTRA)},dtype=str(dtype).removeprefix("torch."),
                   torch=str(torch.__version__),gpu=torch.cuda.get_device_name(0),
                   train_ids_sha256=hashlib.sha256("\n".join(r["id"] for r in dataset["train"]).encode()).hexdigest())
-    restore=previous[-1] if previous else None
+    proof=out/"prueba-una-actualizacion.json"
+    verified=json.loads(proof.read_text()) if proof.exists() else {}
+    verified=(verified.get("experimento")==identity and verified.get("actualizaciones")==1)
+    if args.solo_prueba and verified:
+        print(f"Ya existe una prueba satisfactoria para este entorno: {proof}",flush=True)
+        return
+    if dtype == torch.float16 and not (args.solo_prueba or verified):
+        parser.error("Ejecuta --solo-prueba con este entorno FP16 antes de iniciar o reanudar el piloto")
+    restore=previous[-1] if not args.solo_prueba and previous else None
     state=json.loads((restore/"metricas.json").read_text()) if restore else None
     if state and (identity!=state["experiment"] or
        digest(restore/"adapter_model.safetensors")!=state["adapter_sha256"] or
        digest(restore/"estado.pt")!=state["optimizer_sha256"]):
         raise ValueError("Estado de reanudación incompatible")
-    base,tokenizer=load_base(base_path(),device)
+    local_model=base_path()
+    memory(device,minimum_gib=10)
+    base,tokenizer=load_base(local_model,device,dtype)
+    layer_types=base.config.text_config.layer_types
+    if base.config.model_type!="qwen3_5" or (layer_types.count("linear_attention"),layer_types.count("full_attention"))!=(18,6):
+        raise RuntimeError("La arquitectura cargada no coincide con Qwen3.5-2B híbrido")
     max_tokens=config["sequence_limit"]
     batches={split:[encode(tokenizer,SYSTEM,r,max_tokens) for r in rows] for split,rows in dataset.items()}
     names=targets(base,config)
     network,named=wrap(base,config,names,restore)
     parameters=list(named.values())
     optimizer=torch.optim.AdamW(parameters,lr=config["lr"])
+    scaler=make_scaler(device,dtype)
+    loaded_memory=memory(device,minimum_gib=3)
+    print(json.dumps(dict(vram_despues_de_cargar=loaded_memory,max_tokens=config["sequence_limit"],
+                          microbatch=1,acumulacion=config["group_size"])),flush=True)
     group=config["group_size"]
     train=batches["train"]
+    if args.solo_prueba:
+        # Una sola actualización con las muestras más largas. Cada pasada usa una secuencia.
+        longest=sorted(train,key=lambda batch:len(batch[0]),reverse=True)[:group]
+        start=perf_counter()
+        result=one_update(network,optimizer,parameters,longest,device,scaler)
+        save(proof,dict(**result,experimento=identity,tokens=[len(batch[0]) for batch in longest],
+                        atencion_lineal=18,atencion_completa=6,proyecciones_lora=len(names),
+                        microbatch=1,segundos=perf_counter()-start,vram_antes=initial_memory,
+                        vram_despues_de_cargar=loaded_memory,
+                        vram_prueba=memory(device)))
+        print(proof.read_text(),flush=True)
+        return
     groups=[train[i:i+group] for i in range(0,len(train),group)]
     limit=min(len(groups),config["max_steps"])
     if state:
         payload=torch.load(restore/"estado.pt",map_location="cpu",weights_only=True)
         optimizer.load_state_dict(payload["optimizer"])
+        if scaler is not None:
+            scaler.load_state_dict(payload["scaler"])
         torch.set_rng_state(payload["cpu_random"])
         torch.cuda.set_rng_state_all(payload["cuda_random"])
         restored=evaluate_loss(network,batches["validation"],device)
         if not math.isclose(restored,state["validacion"],rel_tol=1e-4,abs_tol=1e-4):
             raise ValueError("La pérdida restaurada difiere")
     else:
-        value,norm=forward_backward(network,optimizer,train[:1],parameters,device,preflight=True)
+        value,norm=forward_backward(network,optimizer,train[:1],parameters,device,preflight=True,scaler=scaler)
         baseline=evaluate_loss(network,batches["validation"],device)
         state=dict(experiment=identity,paso=0,validacion_original=baseline,mejor_paso=None,mejor_perdida=None,
                    sin_mejora=0,train_steps=[],validaciones=[],gradiente_previo=norm,perdida_previa=value,
@@ -176,9 +262,11 @@ def main():
     for i in range(state["paso"],limit):
         if state["sin_mejora"]>=config["patience"]:
             break
-        value,norm=forward_backward(network,optimizer,groups[i],parameters,device)
+        value,norm=forward_backward(network,optimizer,groups[i],parameters,device,scaler=scaler)
         step=i+1
         state["train_steps"].append(dict(paso=step,perdida=value,gradiente=norm))
+        if scaler is not None:
+            state["train_steps"][-1]["escala"]=scaler.get_scale()
         print(json.dumps(state["train_steps"][-1]),flush=True)
         if step%config["verify_every"]!=0 and step!=limit:
             continue
@@ -191,7 +279,7 @@ def main():
             state.update(mejor_paso=step,mejor_perdida=current,sin_mejora=0)
         else:
             state["sin_mejora"]+=1
-        checkpoint(out,network,optimizer,state)
+        checkpoint(out,network,optimizer,state,scaler)
     best_dir=out/f"paso-{state['mejor_paso']:03d}"
     save(out/"final.json",dict(mejor_checkpoint=best_dir.name,paso_final=state["paso"],
          validation_original=state["validacion_original"],validation_checkpoint=state["mejor_perdida"],
@@ -201,4 +289,8 @@ def main():
 
 
 if __name__=="__main__":
-    main()
+    try:
+        main()
+    except torch.cuda.OutOfMemoryError as error:
+        raise SystemExit("CUDA agotó la VRAM. Reinicia la sesión, vuelve a medir memoria y repite "
+                         "solo la prueba. No continúes al piloto si persiste el error.") from error

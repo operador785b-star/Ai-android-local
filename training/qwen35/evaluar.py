@@ -33,9 +33,9 @@ def base_path():
     return path
 
 
-def load_base(path,device):
+def load_base(path,device,dtype=torch.bfloat16):
     tokenizer=AutoTokenizer.from_pretrained(path,local_files_only=True)
-    network,loading=AutoModelForImageTextToText.from_pretrained(path,local_files_only=True,dtype=torch.bfloat16,
+    network,loading=AutoModelForImageTextToText.from_pretrained(path,local_files_only=True,dtype=dtype,
         device_map={"":device},attn_implementation="eager",use_safetensors=True,output_loading_info=True)
     if any(loading.get(k) for k in ("missing_keys","unexpected_keys","mismatched_keys","error_msgs")):
         raise ValueError(loading)
