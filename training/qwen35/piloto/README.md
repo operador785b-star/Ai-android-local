@@ -16,7 +16,22 @@ El perfil T4 carga los pesos congelados en FP16 y conserva los adaptadores y Ada
 
 Los umbrales preventivos son 10 GiB de VRAM libre antes de cargar el modelo y 3 GiB libres tras cargar el modelo y los adaptadores. El archivo oficial pesa 4,55 GB. La prueba aplica una sola actualización con los cuatro ejemplos más largos de entrenamiento. Registra VRAM libre y picos de memoria CUDA asignada y reservada, tiempos, gradiente, pérdidas y escala en `prueba-una-actualizacion.json`. Los picos corresponden al asignador de PyTorch. La prueba conserva el informe y descarta el adaptador temporal. El piloto está desactivado por defecto y, en FP16, requiere un informe favorable para el mismo entorno. La evaluación pareada usa la precisión del checkpoint para ambas variantes.
 
-En CPU con PyTorch 2.14.1 se verificó una actualización LoRA con pesos sintéticos y la clase real de Qwen, con atención lineal y completa. Un desbordamiento inducido redujo la escala de 128 a 64 antes de la única actualización. Se comprobó que los pesos congelados quedaron iguales, que se restauraron el adaptador y el escalador, y que la fusión y la generación con caché funcionaron en la prueba sintética. También se repitió la ruta BF16. Codex Cloud carece de GPU CUDA. La ejecución con los pesos oficiales y el pico de VRAM de una T4 siguen pendientes.
+En CPU con PyTorch 2.14.1 se verificó una actualización LoRA con pesos sintéticos y la clase real de Qwen, con atención lineal y completa. Un desbordamiento inducido redujo la escala de 128 a 64 antes de la única actualización. Se comprobó que los pesos congelados quedaron iguales, que se restauraron el adaptador y el escalador, y que la fusión y la generación con caché funcionaron en la prueba sintética. También se repitió la ruta BF16.
+
+### Resultado en una T4 de Colab
+
+La captura compartida por el usuario muestra **PRUEBA SUPERADA** con los pesos oficiales de Qwen3.5-2B en FP16, una Tesla T4 y PyTorch 2.14.1+cu130. El cuaderno registró una actualización, 24 proyecciones LoRA y un lote de una secuencia con acumulación de cuatro.
+
+| Métrica | Valor observado |
+| --- | --- |
+| Duración de la prueba de actualización | 7,24 s |
+| Pérdida en los cuatro ejemplos antes y después | 0,4346 → 0,4219 |
+| Norma del gradiente | 0,6561 |
+| Escala inicial y final | 128 → 128 |
+| Pico de VRAM asignada y reservada por PyTorch | 4,62 y 4,76 GiB |
+| VRAM libre al terminar | 9,51 GiB de 14,56 GiB |
+
+La duración incluye medir la pérdida antes y después de actualizar. La descarga y la carga del modelo ocurrieron antes de esa medición. La pérdida se midió sobre los mismos cuatro ejemplos del paso. La calidad del adaptador requiere la evaluación independiente. Durante la instalación, pip mostró un conflicto entre el paquete `datasets` de Colab y la versión de Hugging Face Hub fijada para el piloto. El cargador del piloto lee los corpus JSONL sin usar `datasets`, y la actualización terminó correctamente. [Cuaderno ejecutado](https://colab.research.google.com/github/operador785b-star/Ai-android-local/blob/066be8a31ca82f477b7277584166f709f5bd79c8/training/qwen35/piloto/Colab-Prueba.ipynb).
 
 ### Desde Android
 
@@ -40,7 +55,7 @@ El criterio del repositorio exige 95 % de pares evaluables por banco, ganar ocho
 
 La revisión de llama.cpp utilizada por la app reconoce Qwen3_5ForConditionalGeneration. La fusión del adaptador efectivo, la conversión y la cuantización Q4_K_M se condicionan a evidencia de calidad. La ruta posterior debe verificar logits o salidas antes y después de fusionar, cotejar plantilla y tokens especiales, comprobar la huella del GGUF y probar el JNI. La verificación del Redmi incluirá compatibilidad de importación, memoria y tiempo al primer fragmento. [Conversor fijado](https://github.com/ggml-org/llama.cpp/blob/171527522610996f5f0acf12334e185156ca8f44/conversion/qwen.py).
 
-**Estado.** La primera actualización con pesos oficiales, el piloto, la evaluación y el GGUF personalizado siguen pendientes. En la T4, empieza por la celda de una actualización y revisa su informe.
+**Estado.** La prueba de una actualización con pesos oficiales pasó en la T4. El piloto completo, la evaluación independiente y el GGUF personalizado siguen pendientes.
 
 ## Comandos de verificación
 
