@@ -43,18 +43,35 @@ def prepare(env_dir, log_path, *, require_cuda=True):
         if process.wait() != 0:
             raise RuntimeError(f"Falló la instalación. El motivo aparece arriba. Registro: {log_path}")
 
+    # PEFT consulta este backend opcional incluso para nn.Linear sin cuantizar.
+    # Se aísla únicamente en el entorno de LoRA denso del cuaderno.
+    purelib = Path(subprocess.check_output(
+        (str(python), "-c", "import sysconfig; print(sysconfig.get_path('purelib'))"),
+        text=True,
+    ).strip()).resolve()
+    if not purelib.is_relative_to(env_dir.resolve()):
+        raise RuntimeError("No se encontró el directorio de paquetes del entorno del piloto.")
+    (purelib / "ia_local_lora_denso.pth").write_text(
+        'import sys; sys.modules["torchao"] = None\n', encoding="utf-8",
+    )
+
     probe = """
 import sys
 from pathlib import Path
 import torch
 import transformers
 import peft
+from peft import LoraConfig, get_peft_model
 
 if torch.__version__ != sys.argv[1] or Path(torch.__file__).resolve() != Path(sys.argv[2]):
     raise RuntimeError("El entorno del piloto debe usar el mismo PyTorch que Colab.")
 if sys.argv[3] == "True" and not torch.cuda.is_available():
     raise RuntimeError("CUDA no está disponible en el entorno del piloto.")
-print(f"Dependencias listas. PyTorch {torch.__version__} · Transformers {transformers.__version__} · PEFT {peft.__version__}")
+probe = get_peft_model(torch.nn.Sequential(torch.nn.Linear(4, 4)), LoraConfig(r=2, target_modules=["0"]))
+if not any("lora_A" in name and param.requires_grad for name, param in probe.named_parameters()):
+    raise RuntimeError("PEFT no creó la proyección LoRA en la prueba de dependencias.")
+print(f"Dependencias listas. LoRA denso comprobado · PyTorch {torch.__version__} · "
+      f"Transformers {transformers.__version__} · PEFT {peft.__version__}")
 """
     subprocess.run(
         (str(python), "-c", probe, version, str(Path(torch.__file__).resolve()), str(require_cuda)),

@@ -30,6 +30,8 @@ Para usar el cuaderno completo:
 
 Para ejecutar el cuaderno publicado, usa los botones ▶ sin editar las celdas. Si Colab muestra cambios propuestos por Gemini en una copia anterior, pulsa **Cancelar** y abre el enlace del cuaderno publicado. El instalador reutiliza el PyTorch CUDA de Colab y usa el pip de la sesión para instalar paquetes precompilados desde PyPI dentro del entorno virtual, incluso si ese entorno quedó sin pip. Si falla, las últimas líneas visibles muestran la causa. La sesión guarda la salida completa en `/content/ia-local-qwen-pip.log`.
 
+El entorno virtual de LoRA denso oculta el backend opcional TorchAO, que Colab puede traer en una versión incompatible con PEFT. La preparación comprueba que PEFT pueda crear un adaptador sobre una capa lineal pequeña antes de que la prueba cargue Qwen.
+
 ## Comparación y promoción
 
 El cuaderno evalúa original y adaptador con la misma GPU, decodificación voraz, plantilla y presupuestos. Conserva los textos completos y retoma las respuestas registradas si el entorno coincide. La hoja ciega facilita revisar los cálculos desarrollados, código fallido y calidad en español. Se repite el original en GPU porque sus kernels pueden producir respuestas diferentes del archivo Linux.
