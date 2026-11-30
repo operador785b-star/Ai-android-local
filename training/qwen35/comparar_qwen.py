@@ -84,8 +84,11 @@ def main():
         ids=[c["id"] for c in cases if c["check"]=="function" and c["expect"]["language"]==language]
         langs[language]={m:sum(records[i]["correcto"] for i in ids) for m,records in (("nanbeige",before),("qwen",rows))}
     meta={k:v for k,v in files[0].items() if k not in ("cases","peak_rss_kib","parte","cpu")}
+    hosts={host:performance([f for f in files if f["cpu"]==host]) | {
+        "casos":sum(len(f["cases"]) for f in files if f["cpu"]==host)}
+        for host in sorted({f["cpu"] for f in files})}
     print(json.dumps(dict(**stats,programacion_por_lenguaje=langs,qwen_config=meta,nanbeige_config=official["config"],
-        linux_bf16=dict(nanbeige=performance(archive),qwen=performance(files)),linux_jni_q4_archivado=q4_archive(),
+        linux_bf16=dict(nanbeige=performance(archive),qwen=performance(files),qwen_por_cpu=hosts),linux_jni_q4_archivado=q4_archive(),
         qwen_por_pregunta=rows),ensure_ascii=False,indent=2))
 
 

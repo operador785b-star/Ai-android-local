@@ -1,0 +1,173 @@
+{
+  "model": "Qwen/Qwen3.5-2B",
+  "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "weights_sha256": "aa33250c4fc64891ddfaba3a314fd9542ea371843c387178b425fbcc5ed680b1",
+  "suite": "a6ae21ea84a20533507a2f16997650e9d82a67936db44cf189863dd8444f473a",
+  "system": "Eres IA Local. Responde en español y respeta el formato solicitado.",
+  "backend": "transformers",
+  "transformers": "5.20.2",
+  "torch": "2.14.1+cpu",
+  "dtype": "bfloat16",
+  "parte": 1,
+  "partes": 4,
+  "threads": 4,
+  "device": "cpu",
+  "sampling": "greedy",
+  "use_cache": true,
+  "enable_thinking": false,
+  "preserve_thinking": false,
+  "eos": [
+    248046,
+    248044
+  ],
+  "pad": 248044,
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "architecture": "x86_64",
+  "cases": [
+    {
+      "id": "m-tinta",
+      "tokens": 5,
+      "prompt_tokens": 84,
+      "limit": 320,
+      "eos": true,
+      "seconds": 15.655538934999996,
+      "answer": "120 ml"
+    },
+    {
+      "id": "m-bateria",
+      "tokens": 4,
+      "prompt_tokens": 73,
+      "limit": 320,
+      "eos": true,
+      "seconds": 13.349798828999994,
+      "answer": "15%"
+    },
+    {
+      "id": "m-ascensor",
+      "tokens": 3,
+      "prompt_tokens": 75,
+      "limit": 320,
+      "eos": true,
+      "seconds": 12.508957901999992,
+      "answer": "-1"
+    },
+    {
+      "id": "m-obra",
+      "tokens": 3,
+      "prompt_tokens": 70,
+      "limit": 320,
+      "eos": true,
+      "seconds": 11.768630604999998,
+      "answer": "3 días"
+    },
+    {
+      "id": "m-placas",
+      "tokens": 22,
+      "prompt_tokens": 77,
+      "limit": 320,
+      "eos": true,
+      "seconds": 32.533578259999985,
+      "answer": "12 * 7 * 6 * 5 * 4 = 12096"
+    },
+    {
+      "id": "p-semanal",
+      "tokens": 23,
+      "prompt_tokens": 80,
+      "limit": 384,
+      "eos": true,
+      "seconds": 33.93606695099999,
+      "answer": "function nbsemanal(a, b) {\n  return a + b * 5;\n}"
+    },
+    {
+      "id": "p-saldo",
+      "tokens": 23,
+      "prompt_tokens": 94,
+      "limit": 384,
+      "eos": true,
+      "seconds": 35.625209826,
+      "answer": "fun nbsaldo(a: Int, b: Int): Int { return a * b - 5 }"
+    },
+    {
+      "id": "p-revision",
+      "tokens": 17,
+      "prompt_tokens": 84,
+      "limit": 384,
+      "eos": true,
+      "seconds": 28.16577982300001,
+      "answer": "def nbrevision(a, b):\n    return a + b + 2"
+    },
+    {
+      "id": "p-cuadricula",
+      "tokens": 18,
+      "prompt_tokens": 82,
+      "limit": 384,
+      "eos": true,
+      "seconds": 28.973739798999986,
+      "answer": "function nbcuadricula(a, b) { return a + b; }"
+    },
+    {
+      "id": "p-final",
+      "tokens": 19,
+      "prompt_tokens": 92,
+      "limit": 384,
+      "eos": true,
+      "seconds": 31.821268704999966,
+      "answer": "fun nbfinal(a: Int, b: Int): Int { return a - b }"
+    },
+    {
+      "id": "l-turno",
+      "tokens": 2,
+      "prompt_tokens": 75,
+      "limit": 320,
+      "eos": true,
+      "seconds": 11.354352015000018,
+      "answer": "NO"
+    },
+    {
+      "id": "l-vaso",
+      "tokens": 2,
+      "prompt_tokens": 66,
+      "limit": 320,
+      "eos": true,
+      "seconds": 10.297413145999997,
+      "answer": "NO"
+    },
+    {
+      "id": "h-hueso",
+      "tokens": 4,
+      "prompt_tokens": 52,
+      "limit": 320,
+      "eos": true,
+      "seconds": 10.580351433000033,
+      "answer": "Fémur"
+    },
+    {
+      "id": "j-estado",
+      "tokens": 13,
+      "prompt_tokens": 59,
+      "limit": 320,
+      "eos": true,
+      "seconds": 20.769245036999962,
+      "answer": "{\"remote_falso\":null,\"bateria\":null}"
+    },
+    {
+      "id": "i-filtro",
+      "tokens": 8,
+      "prompt_tokens": 59,
+      "limit": 320,
+      "eos": true,
+      "seconds": 15.642880853000008,
+      "answer": "Lila-Gris-Verde"
+    },
+    {
+      "id": "e-espejo",
+      "tokens": 26,
+      "prompt_tokens": 55,
+      "limit": 320,
+      "eos": true,
+      "seconds": 34.156446864999964,
+      "answer": "Cuando te alejas de un espejo plano, el tamaño de tu imagen se hace más pequeño y se acerca a ti."
+    }
+  ],
+  "peak_rss_kib": 4553056
+}

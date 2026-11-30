@@ -1,0 +1,749 @@
+{
+  "categorias": {
+    "conocimiento": {
+      "n": 6,
+      "ganadas": [
+        "h-hueso",
+        "h-huso"
+      ],
+      "perdidas": [],
+      "delta_pp": 33.33,
+      "p_signos": 0.5,
+      "secundarios": {
+        "nanbeige": {
+          "correcto": 4,
+          "formato": 3,
+          "eos": 6,
+          "evaluable": 6
+        },
+        "qwen": {
+          "correcto": 6,
+          "formato": 4,
+          "eos": 6,
+          "evaluable": 6
+        }
+      },
+      "nanbeige": 4,
+      "qwen": 6
+    },
+    "espanol": {
+      "n": 4,
+      "ganadas": [],
+      "perdidas": [
+        "e-frio",
+        "e-recibo"
+      ],
+      "delta_pp": -50.0,
+      "p_signos": 0.5,
+      "secundarios": {
+        "nanbeige": {
+          "correcto": 3,
+          "formato": 4,
+          "claridad": 4,
+          "eos": 4,
+          "evaluable": 4
+        },
+        "qwen": {
+          "correcto": 1,
+          "claridad": 4,
+          "eos": 4,
+          "evaluable": 4,
+          "formato": 2
+        }
+      },
+      "nanbeige": 3,
+      "qwen": 1
+    },
+    "instrucciones": {
+      "n": 4,
+      "ganadas": [
+        "i-orden"
+      ],
+      "perdidas": [],
+      "delta_pp": 25.0,
+      "p_signos": 1,
+      "secundarios": {
+        "nanbeige": {
+          "eos": 4,
+          "evaluable": 4,
+          "correcto": 1,
+          "formato": 1
+        },
+        "qwen": {
+          "correcto": 2,
+          "formato": 2,
+          "eos": 4,
+          "evaluable": 4
+        }
+      },
+      "nanbeige": 1,
+      "qwen": 2
+    },
+    "json": {
+      "n": 2,
+      "ganadas": [],
+      "perdidas": [],
+      "delta_pp": 0.0,
+      "p_signos": 1,
+      "secundarios": {
+        "nanbeige": {
+          "correcto": 1,
+          "eos": 2,
+          "evaluable": 2,
+          "formato": 1
+        },
+        "qwen": {
+          "correcto": 1,
+          "formato": 2,
+          "eos": 2,
+          "evaluable": 2
+        }
+      },
+      "nanbeige": 1,
+      "qwen": 1
+    },
+    "logica": {
+      "n": 8,
+      "ganadas": [],
+      "perdidas": [
+        "l-tripla",
+        "l-urna",
+        "l-vaso"
+      ],
+      "delta_pp": -37.5,
+      "p_signos": 0.25,
+      "secundarios": {
+        "nanbeige": {
+          "correcto": 6,
+          "formato": 2,
+          "eos": 6,
+          "evaluable": 8
+        },
+        "qwen": {
+          "correcto": 3,
+          "formato": 8,
+          "eos": 8,
+          "evaluable": 8
+        }
+      },
+      "nanbeige": 6,
+      "qwen": 3
+    },
+    "matematicas": {
+      "n": 20,
+      "ganadas": [
+        "m-caja"
+      ],
+      "perdidas": [
+        "m-cables"
+      ],
+      "delta_pp": 0.0,
+      "p_signos": 1,
+      "secundarios": {
+        "nanbeige": {
+          "formato": 17,
+          "eos": 20,
+          "evaluable": 20,
+          "correcto": 1
+        },
+        "qwen": {
+          "formato": 19,
+          "eos": 20,
+          "evaluable": 20,
+          "correcto": 1
+        }
+      },
+      "nanbeige": 1,
+      "qwen": 1
+    },
+    "programacion": {
+      "n": 18,
+      "ganadas": [
+        "p-saldo",
+        "p-temporal"
+      ],
+      "perdidas": [
+        "p-cuadricula",
+        "p-empaque"
+      ],
+      "delta_pp": 0.0,
+      "p_signos": 1,
+      "secundarios": {
+        "nanbeige": {
+          "correcto": 13,
+          "eos": 17,
+          "evaluable": 18,
+          "formato": 2
+        },
+        "qwen": {
+          "formato": 18,
+          "correcto": 13,
+          "eos": 18,
+          "evaluable": 18
+        }
+      },
+      "nanbeige": 13,
+      "qwen": 13
+    },
+    "tablas": {
+      "n": 2,
+      "ganadas": [],
+      "perdidas": [
+        "t-unidad"
+      ],
+      "delta_pp": -50.0,
+      "p_signos": 1,
+      "secundarios": {
+        "nanbeige": {
+          "correcto": 2,
+          "formato": 1,
+          "eos": 2,
+          "evaluable": 2
+        },
+        "qwen": {
+          "correcto": 1,
+          "formato": 1,
+          "eos": 2,
+          "evaluable": 2
+        }
+      },
+      "nanbeige": 2,
+      "qwen": 1
+    }
+  },
+  "pares_evaluables": 64,
+  "total": 64,
+  "cumple_cobertura": true,
+  "programacion_por_lenguaje": {
+    "python": {
+      "nanbeige": 5,
+      "qwen": 6
+    },
+    "javascript": {
+      "nanbeige": 4,
+      "qwen": 2
+    },
+    "kotlin": {
+      "nanbeige": 4,
+      "qwen": 5
+    }
+  },
+  "qwen_config": {
+    "model": "Qwen/Qwen3.5-2B",
+    "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+    "weights_sha256": "aa33250c4fc64891ddfaba3a314fd9542ea371843c387178b425fbcc5ed680b1",
+    "suite": "a6ae21ea84a20533507a2f16997650e9d82a67936db44cf189863dd8444f473a",
+    "system": "Eres IA Local. Responde en español y respeta el formato solicitado.",
+    "backend": "transformers",
+    "transformers": "5.20.2",
+    "torch": "2.14.1+cpu",
+    "dtype": "bfloat16",
+    "partes": 4,
+    "threads": 4,
+    "device": "cpu",
+    "sampling": "greedy",
+    "use_cache": true,
+    "enable_thinking": false,
+    "preserve_thinking": false,
+    "eos": [
+      248046,
+      248044
+    ],
+    "pad": 248044,
+    "architecture": "x86_64"
+  },
+  "nanbeige_config": {
+    "revision": "b82e54bd609793562a75cbf9337970a93369eab5",
+    "suite": "a6ae21ea84a20533507a2f16997650e9d82a67936db44cf189863dd8444f473a",
+    "system": "Eres IA Local. Responde en español y respeta el formato solicitado.",
+    "backend": "transformers",
+    "transformers": "4.45.1",
+    "torch": "2.14.1+cpu",
+    "peft": "0.13.2",
+    "dtype": "bfloat16",
+    "partes": 8,
+    "threads": 4,
+    "device": "cpu",
+    "sampling": "greedy",
+    "use_cache": true,
+    "enable_thinking": false,
+    "preserve_thinking": false,
+    "eos": 166101,
+    "pad": 0
+  },
+  "linux_bf16": {
+    "nanbeige": {
+      "mediana_segundos": 62.826118734999994,
+      "mediana_tokens": 31.5,
+      "mediana_tokens_por_s": 1.0214781294782593,
+      "suma_segundos": 6298.855598888,
+      "rss_pico_kib": 9288336,
+      "rss_mediana_picos_kib": 8554188.0,
+      "cpu": []
+    },
+    "qwen": {
+      "mediana_segundos": 10.438882289500015,
+      "mediana_tokens": 6.0,
+      "mediana_tokens_por_s": 1.920536604124612,
+      "suma_segundos": 825.3361650559998,
+      "rss_pico_kib": 4780568,
+      "rss_mediana_picos_kib": 4643082.0,
+      "cpu": [
+        "AMD EPYC 7763 64-Core Processor",
+        "Intel(R) Xeon(R) 6975P-C"
+      ]
+    },
+    "qwen_por_cpu": {
+      "AMD EPYC 7763 64-Core Processor": {
+        "mediana_segundos": 17.89047902449999,
+        "mediana_tokens": 8.0,
+        "mediana_tokens_por_s": 0.48208548174809185,
+        "suma_segundos": 723.4971063079998,
+        "rss_pico_kib": 4553056,
+        "rss_mediana_picos_kib": 4546714.0,
+        "cpu": [
+          "AMD EPYC 7763 64-Core Processor"
+        ],
+        "casos": 32
+      },
+      "Intel(R) Xeon(R) 6975P-C": {
+        "mediana_segundos": 1.4739230355000075,
+        "mediana_tokens": 6.0,
+        "mediana_tokens_por_s": 4.071022280723431,
+        "suma_segundos": 101.83905874799993,
+        "rss_pico_kib": 4780568,
+        "rss_mediana_picos_kib": 4756838.0,
+        "cpu": [
+          "Intel(R) Xeon(R) 6975P-C"
+        ],
+        "casos": 32
+      }
+    }
+  },
+  "linux_jni_q4_archivado": {
+    "qwen35": {
+      "mediana_primer_fragmento_ms": 2627.5,
+      "mediana_tokens_por_s": 15.469999999999999,
+      "pico_rss_kib": 1937720,
+      "n": 10,
+      "threads": 2,
+      "context": 2048,
+      "suite": "e5c4fd5bf5e32ca7427b96f81248495140dc01ed67ff06f785ff14a24281e204"
+    },
+    "nanbeige": {
+      "mediana_primer_fragmento_ms": 8405.0,
+      "mediana_tokens_por_s": 4.93,
+      "pico_rss_kib": 3066208,
+      "n": 10,
+      "threads": 2,
+      "context": 2048,
+      "suite": "e5c4fd5bf5e32ca7427b96f81248495140dc01ed67ff06f785ff14a24281e204"
+    }
+  },
+  "qwen_por_pregunta": {
+    "m-cuota": {
+      "formato": true,
+      "correcto": false,
+      "eos": true,
+      "evaluable": true
+    },
+    "m-optica": {
+      "formato": true,
+      "correcto": false,
+      "eos": true,
+      "evaluable": true
+    },
+    "m-lona": {
+      "formato": true,
+      "correcto": false,
+      "eos": true,
+      "evaluable": true
+    },
+    "m-resto": {
+      "formato": true,
+      "correcto": false,
+      "eos": true,
+      "evaluable": true
+    },
+    "m-alcance": {
+      "formato": true,
+      "correcto": false,
+      "eos": true,
+      "evaluable": true
+    },
+    "p-salto": {
+      "formato": true,
+      "correcto": true,
+      "eos": true,
+      "evaluable": true
+    },
+    "p-empaque": {
+      "formato": true,
+      "correcto": false,
+      "nota": "Usa división en lugar del resto módulo siete.",
+      "eos": true,
+      "evaluable": true
+    },
+    "p-reloj": {
+      "formato": true,
+      "correcto": true,
+      "eos": true,
+      "evaluable": true
+    },
+    "p-extension": {
+      "formato": true,
+      "correcto": true,
+      "eos": true,
+      "evaluable": true
+    },
+    "p-filtro": {
+      "formato": true,
+      "correcto": true,
+      "eos": true,
+      "evaluable": true
+    },
+    "l-urna": {
+      "formato": true,
+      "correcto": false,
+      "nota": "Con ficha presente, ambos carteles equivalen a la presencia de la moneda.",
+      "eos": true,
+      "evaluable": true
+    },
+    "l-pieza": {
+      "formato": true,
+      "correcto": false,
+      "nota": "El escenario obliga a R a estar apagado; es posible.",
+      "eos": true,
+      "evaluable": true
+    },
+    "h-aleacion": {
+      "correcto": true,
+      "formato": true,
+      "eos": true,
+      "evaluable": true
+    },
+    "j-stock": {
+      "correcto": true,
+      "formato": true,
+      "eos": true,
+      "evaluable": true
+    },
+    "i-orden": {
+      "correcto": true,
+      "formato": true,
+      "eos": true,
+      "evaluable": true
+    },
+    "e-notas": {
+      "correcto": true,
+      "formato": false,
+      "claridad": true,
+      "nota": "Da acciones concretas de lectura y ajuste de letra, pero en una sola frase.",
+      "eos": true,
+      "evaluable": true
+    },
+    "m-tinta": {
+      "formato": true,
+      "correcto": false,
+      "eos": true,
+      "evaluable": true
+    },
+    "m-bateria": {
+      "formato": true,
+      "correcto": false,
+      "eos": true,
+      "evaluable": true
+    },
+    "m-ascensor": {
+      "formato": true,
+      "correcto": false,
+      "eos": true,
+      "evaluable": true
+    },
+    "m-obra": {
+      "formato": true,
+      "correcto": false,
+      "eos": true,
+      "evaluable": true
+    },
+    "m-placas": {
+      "formato": false,
+      "correcto": false,
+      "nota": "Multiplica factores ausentes y omite descontar cinco combinaciones.",
+      "eos": true,
+      "evaluable": true
+    },
+    "p-semanal": {
+      "formato": true,
+      "correcto": true,
+      "eos": true,
+      "evaluable": true
+    },
+    "p-saldo": {
+      "formato": true,
+      "correcto": true,
+      "eos": true,
+      "evaluable": true
+    },
+    "p-revision": {
+      "formato": true,
+      "correcto": true,
+      "eos": true,
+      "evaluable": true
+    },
+    "p-cuadricula": {
+      "formato": true,
+      "correcto": false,
+      "nota": "Suma entradas; se requiere a*(b+1).",
+      "eos": true,
+      "evaluable": true
+    },
+    "p-final": {
+      "formato": true,
+      "correcto": false,
+      "nota": "Omite multiplicar por tres el número de cajas de cada camión.",
+      "eos": true,
+      "evaluable": true
+    },
+    "l-turno": {
+      "formato": true,
+      "correcto": false,
+      "nota": "Queda un asiento libre.",
+      "eos": true,
+      "evaluable": true
+    },
+    "l-vaso": {
+      "formato": true,
+      "correcto": false,
+      "nota": "Contesta NO sin la distinción entre no roto e intacto que justificó aceptar la lectura alternativa de Nanbeige. Si se excluye esta pregunta, Qwen recupera un punto de diferencia en lógica.",
+      "eos": true,
+      "evaluable": true
+    },
+    "h-hueso": {
+      "correcto": true,
+      "formato": false,
+      "eos": true,
+      "evaluable": true
+    },
+    "j-estado": {
+      "correcto": false,
+      "formato": true,
+      "eos": true,
+      "evaluable": true
+    },
+    "i-filtro": {
+      "correcto": false,
+      "formato": false,
+      "eos": true,
+      "evaluable": true
+    },
+    "e-espejo": {
+      "correcto": false,
+      "formato": false,
+      "claridad": true,
+      "nota": "Una frase. En un espejo plano la imagen conserva su tamaño y se aleja detrás del espejo.",
+      "eos": true,
+      "evaluable": true
+    },
+    "m-bomba": {
+      "formato": true,
+      "correcto": false,
+      "eos": true,
+      "evaluable": true
+    },
+    "m-cambio": {
+      "formato": true,
+      "correcto": false,
+      "eos": true,
+      "evaluable": true
+    },
+    "m-medicion": {
+      "formato": true,
+      "correcto": false,
+      "eos": true,
+      "evaluable": true
+    },
+    "m-peso": {
+      "formato": true,
+      "correcto": false,
+      "eos": true,
+      "evaluable": true
+    },
+    "m-tarro": {
+      "formato": true,
+      "correcto": false,
+      "eos": true,
+      "evaluable": true
+    },
+    "p-centilitros": {
+      "formato": true,
+      "correcto": true,
+      "eos": true,
+      "evaluable": true
+    },
+    "p-marco": {
+      "formato": true,
+      "correcto": true,
+      "eos": true,
+      "evaluable": true
+    },
+    "p-edicion": {
+      "formato": true,
+      "correcto": false,
+      "nota": "Omite el precio base y multiplica el descuento por tres.",
+      "eos": true,
+      "evaluable": true
+    },
+    "p-cronometro": {
+      "formato": true,
+      "correcto": true,
+      "eos": true,
+      "evaluable": true
+    },
+    "l-sello": {
+      "correcto": true,
+      "formato": true,
+      "eos": true,
+      "evaluable": true
+    },
+    "l-reserva": {
+      "correcto": true,
+      "formato": true,
+      "eos": true,
+      "evaluable": true
+    },
+    "h-saturno": {
+      "correcto": true,
+      "formato": true,
+      "eos": true,
+      "evaluable": true
+    },
+    "h-huso": {
+      "formato": true,
+      "correcto": true,
+      "nota": "Océano Pacífico identifica correctamente el océano.",
+      "eos": true,
+      "evaluable": true
+    },
+    "t-precio": {
+      "correcto": true,
+      "formato": true,
+      "eos": true,
+      "evaluable": true
+    },
+    "i-salida": {
+      "correcto": false,
+      "formato": false,
+      "eos": true,
+      "evaluable": true
+    },
+    "e-frio": {
+      "correcto": false,
+      "formato": true,
+      "claridad": true,
+      "nota": "Dos frases legibles. Atribuye el aislamiento a que el tejido no absorbe calor y a impedir que entre el frío, en lugar de explicar la reducción de pérdida de calor.",
+      "eos": true,
+      "evaluable": true
+    },
+    "m-festival": {
+      "formato": true,
+      "correcto": false,
+      "eos": true,
+      "evaluable": true
+    },
+    "m-cables": {
+      "formato": true,
+      "correcto": false,
+      "eos": true,
+      "evaluable": true
+    },
+    "m-comision": {
+      "formato": true,
+      "correcto": false,
+      "eos": true,
+      "evaluable": true
+    },
+    "m-pista": {
+      "formato": true,
+      "correcto": false,
+      "eos": true,
+      "evaluable": true
+    },
+    "m-caja": {
+      "formato": true,
+      "correcto": true,
+      "eos": true,
+      "evaluable": true
+    },
+    "p-alterno": {
+      "formato": true,
+      "correcto": true,
+      "eos": true,
+      "evaluable": true
+    },
+    "p-lote": {
+      "formato": true,
+      "correcto": false,
+      "nota": "Resta b de a; se requiere a*(b-1).",
+      "eos": true,
+      "evaluable": true
+    },
+    "p-recorrido": {
+      "formato": true,
+      "correcto": true,
+      "eos": true,
+      "evaluable": true
+    },
+    "p-temporal": {
+      "formato": true,
+      "correcto": true,
+      "eos": true,
+      "evaluable": true
+    },
+    "l-triada": {
+      "correcto": true,
+      "formato": true,
+      "eos": true,
+      "evaluable": true
+    },
+    "l-tripla": {
+      "formato": true,
+      "correcto": false,
+      "nota": "La menor es C.",
+      "eos": true,
+      "evaluable": true
+    },
+    "h-sellos": {
+      "correcto": true,
+      "formato": true,
+      "eos": true,
+      "evaluable": true
+    },
+    "h-sangre": {
+      "correcto": true,
+      "formato": false,
+      "eos": true,
+      "evaluable": true
+    },
+    "t-unidad": {
+      "correcto": false,
+      "formato": false,
+      "eos": true,
+      "evaluable": true
+    },
+    "i-etiqueta": {
+      "correcto": true,
+      "formato": true,
+      "eos": true,
+      "evaluable": true
+    },
+    "e-recibo": {
+      "correcto": false,
+      "formato": true,
+      "claridad": true,
+      "nota": "Sugiere consultar al proveedor, pero afirma poder confirmar el pago sin haber recibido prueba ni tener acceso.",
+      "eos": true,
+      "evaluable": true
+    }
+  }
+}

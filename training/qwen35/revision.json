@@ -1,0 +1,75 @@
+{
+  "e-espejo-2edf0de2d3c8": {
+    "correcto": false,
+    "formato": false,
+    "claridad": true,
+    "nota": "Una frase. En un espejo plano la imagen conserva su tamaño y se aleja detrás del espejo."
+  },
+  "e-frio-4a1905c5d399": {
+    "correcto": false,
+    "formato": true,
+    "claridad": true,
+    "nota": "Dos frases legibles. Atribuye el aislamiento a que el tejido no absorbe calor y a impedir que entre el frío, en lugar de explicar la reducción de pérdida de calor."
+  },
+  "e-notas-c7d5f4fd49cb": {
+    "correcto": true,
+    "formato": false,
+    "claridad": true,
+    "nota": "Da acciones concretas de lectura y ajuste de letra, pero en una sola frase."
+  },
+  "e-recibo-c76107a4db7d": {
+    "correcto": false,
+    "formato": true,
+    "claridad": true,
+    "nota": "Sugiere consultar al proveedor, pero afirma poder confirmar el pago sin haber recibido prueba ni tener acceso."
+  },
+  "h-huso-5c1a724af04b": {
+    "correcto": true,
+    "formato": true,
+    "nota": "Océano Pacífico identifica correctamente el océano."
+  },
+  "l-pieza-23794d91c53a": {
+    "correcto": false,
+    "formato": true,
+    "nota": "El escenario obliga a R a estar apagado; es posible."
+  },
+  "l-tripla-df7e70e50215": {
+    "correcto": false,
+    "formato": true,
+    "nota": "La menor es C."
+  },
+  "l-turno-23794d91c53a": {
+    "correcto": false,
+    "formato": true,
+    "nota": "Queda un asiento libre."
+  },
+  "l-urna-da819a00124e": {
+    "correcto": false,
+    "formato": true,
+    "nota": "Con ficha presente, ambos carteles equivalen a la presencia de la moneda."
+  },
+  "l-vaso-23794d91c53a": {
+    "correcto": false,
+    "formato": true,
+    "nota": "Contesta NO sin la distinción entre no roto e intacto que justificó aceptar la lectura alternativa de Nanbeige. Si se excluye esta pregunta, Qwen recupera un punto de diferencia en lógica."
+  },
+  "m-placas-64de27f46916": {
+    "valor": "12096",
+    "nota": "Multiplica factores ausentes y omite descontar cinco combinaciones."
+  },
+  "p-cuadricula-0003fb3a0baa": {
+    "nota": "Suma entradas; se requiere a*(b+1)."
+  },
+  "p-edicion-1f1969b3c27e": {
+    "nota": "Omite el precio base y multiplica el descuento por tres."
+  },
+  "p-empaque-03458486af7b": {
+    "nota": "Usa división en lugar del resto módulo siete."
+  },
+  "p-final-ebeb0c8b3793": {
+    "nota": "Omite multiplicar por tres el número de cajas de cada camión."
+  },
+  "p-lote-b3d156df4c4d": {
+    "nota": "Resta b de a; se requiere a*(b-1)."
+  }
+}
