@@ -47,11 +47,13 @@ def main():
     if any(loading.get(k) for k in ("missing_keys","unexpected_keys","mismatched_keys","error_msgs")):
         raise ValueError(loading)
     network.eval()
-    eos=tokenizer.eos_token_id
+    # El chat termina en im_end, mientras el checkpoint declara endoftext.
+    chat_end=tokenizer.eos_token_id
+    model_end=network.config.text_config.eos_token_id
+    if tokenizer.convert_ids_to_tokens([chat_end,model_end]) != ["<|im_end|>","<|endoftext|>"]:
+        raise ValueError((chat_end,model_end))
+    eos=[chat_end,model_end]
     pad=tokenizer.pad_token_id
-    if model_eos:=getattr(network.config.text_config,"eos_token_id",None):
-        if model_eos!=eos:
-            raise ValueError((model_eos,eos))
     cpu=next((l.split(":",1)[1].strip() for l in Path("/proc/cpuinfo").read_text().splitlines()
               if l.startswith("model name")),platform.processor())
     meta=dict(model=MODEL,revision=REV,weights_sha256=SHA,suite=digest(SUITE),system=SYSTEM,
@@ -73,7 +75,7 @@ def main():
             result=network.generate(**inputs,generation_config=config)
             tokens=result[0,inputs.input_ids.shape[1]:].tolist()
             rows.append(dict(id=case["id"],tokens=len(tokens),prompt_tokens=inputs.input_ids.shape[1],
-                limit=case["max_tokens"],eos=bool(tokens and tokens[-1]==eos),
+                limit=case["max_tokens"],eos=bool(tokens and tokens[-1] in eos),
                 seconds=time.monotonic()-start,answer=tokenizer.decode(tokens,skip_special_tokens=True)))
             save(out,dict(**meta,cases=rows,peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss))
             print(case["id"],len(tokens),rows[-1]["eos"],flush=True)
