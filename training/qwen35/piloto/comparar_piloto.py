@@ -10,7 +10,7 @@ sys.path.insert(0,str(NAN/"definitiva"))
 from puntuar import metric, read, structured, summary
 
 sys.path.insert(0,str(HERE.parent))
-from evaluar import digest
+from evaluar import digest, save
 
 
 def score(case,answer,notes,missing):
@@ -51,7 +51,9 @@ def main():
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("resultados",type=Path)
     cli.add_argument("--revision",type=Path)
-    cli.add_argument("--hoja",action="store_true")
+    mode=cli.add_mutually_exclusive_group()
+    mode.add_argument("--hoja",action="store_true")
+    mode.add_argument("--guardar",action="store_true",help="Guarda automáticamente la hoja y el informe disponible.")
     args=cli.parse_args()
     audit()
     notes=read(NAN/"definitiva/revision.json") | read(HERE.parent/"revision.json")
@@ -106,6 +108,14 @@ def main():
     if args.hoja:
         print(json.dumps(missing,ensure_ascii=False,indent=2,sort_keys=True))
         return
+    if args.guardar:
+        save(args.resultados/"hoja-para-revisar.json",missing)
+        if missing:
+            save(args.resultados/"comparacion-parcial.json",dict(
+                estado="revision_pendiente",pendientes=len(missing),seleccion=selection,
+                configuracion=meta_all,por_pregunta=combined))
+            print(f"Evaluación guardada. {len(missing)} respuestas requieren revisión humana.",flush=True)
+            return
     if missing:
         raise ValueError(f"Faltan {len(missing)} adjudicaciones explícitas. Ejecuta --hoja.")
     comparisons={}
@@ -114,9 +124,14 @@ def main():
         total=summary(all_cases,comparison)
         conclusions=decision(total,per_suite[candidate],comparison,all_cases)
         comparisons[candidate]=dict(por_banco=per_suite[candidate],total=total,**conclusions)
-    print(json.dumps(dict(seleccion=selection,configuracion=meta_all,comparaciones=comparisons,
-                          decision_sobre_mejor_por_validacion=comparisons["mejor"]["recomendacion"],
-                          por_pregunta=combined),ensure_ascii=False,indent=2))
+    report=dict(seleccion=selection,configuracion=meta_all,comparaciones=comparisons,
+                decision_sobre_mejor_por_validacion=comparisons["mejor"]["recomendacion"],
+                por_pregunta=combined)
+    if args.guardar:
+        save(args.resultados/"comparacion.json",report)
+        print(f"Comparación guardada en {args.resultados/'comparacion.json'}",flush=True)
+    else:
+        print(json.dumps(report,ensure_ascii=False,indent=2))
 
 
 if __name__=="__main__":
