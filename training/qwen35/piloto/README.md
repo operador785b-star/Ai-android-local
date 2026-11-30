@@ -20,6 +20,10 @@ En CPU con PyTorch 2.14.1 se verificó una actualización LoRA con pesos sintét
 
 ### Desde Android
 
+Para probar una sola actualización, abre el cuaderno de un paso, selecciona T4 GPU y toca ▶. El resultado aparece al final de la celda y se guarda temporalmente en la sesión. El cuaderno completo conserva el flujo con Drive para entrenar y evaluar más adelante. [Abrir la prueba de un paso](https://colab.research.google.com/github/operador785b-star/Ai-android-local/blob/inferencia-local/training/qwen35/piloto/Colab-Prueba.ipynb).
+
+Para usar el cuaderno completo:
+
 1. Abre el cuaderno en Chrome. Si el menú no aparece, activa **Sitio de escritorio**. En **Entorno de ejecución → Cambiar tipo de entorno de ejecución**, selecciona **GPU T4** en una sesión gratuita disponible y conéctate.
 2. Ejecuta en orden las celdas **Comprobar GPU**, **Preparar dependencias**, **Guardar en Drive** y **Probar una actualización**. Autoriza el acceso a Drive si Colab te lo solicita. La primera carga descarga el modelo oficial de Hugging Face.
 3. Confirma que la GPU indicada sea la T4 y que el informe incluya `"actualizaciones": 1` con pérdidas y gradiente finitos. El informe queda en `Mi unidad/IA-Local/Qwen35-piloto-01-FP16/entrenamiento/`. Las opciones de piloto y evaluación permanecen apagadas para la prueba. [Abrir Colab](https://colab.research.google.com/github/operador785b-star/Ai-android-local/blob/inferencia-local/training/qwen35/piloto/Colab.ipynb).
