@@ -24,7 +24,7 @@ En CPU con PyTorch 2.14.1 se verificó una actualización LoRA con pesos sintét
 2. Ejecuta en orden las celdas **Comprobar GPU**, **Preparar dependencias**, **Guardar en Drive** y **Probar una actualización**. Autoriza el acceso a Drive si Colab te lo solicita. La primera carga descarga el modelo oficial de Hugging Face.
 3. Confirma que la GPU indicada sea la T4 y que el informe incluya `"actualizaciones": 1` con pérdidas y gradiente finitos. El informe queda en `Mi unidad/IA-Local/Qwen35-piloto-01-FP16/entrenamiento/`. Las opciones de piloto y evaluación permanecen apagadas para la prueba. [Abrir Colab](https://colab.research.google.com/github/operador785b-star/Ai-android-local/blob/inferencia-local/training/qwen35/piloto/Colab.ipynb).
 
-La celda **Preparar dependencias** conserva el PyTorch CUDA de Colab e instala las dependencias del piloto desde PyPI con paquetes precompilados. Si falla, copia las últimas líneas visibles de la celda. La sesión guarda la salida completa en `/content/ia-local-qwen-pip.log`.
+Para ejecutar el cuaderno publicado, usa los botones ▶ sin editar las celdas. Si Colab muestra cambios propuestos por Gemini en una copia anterior, pulsa **Cancelar** y abre el enlace del cuaderno publicado. La celda **Preparar dependencias** llama al instalador del repositorio, que reutiliza el PyTorch CUDA de Colab e instala paquetes precompilados desde PyPI. Si falla, las últimas líneas visibles muestran la causa. La sesión guarda la salida completa en `/content/ia-local-qwen-pip.log`.
 
 ## Comparación y promoción
 
