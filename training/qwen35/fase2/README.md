@@ -96,6 +96,21 @@ El calificador ejecuta una función de referencia por lenguaje antes de puntuar.
 
 ### Estado de la comparación
 
-Se comprobaron la identidad y la integridad de los adaptadores privados de los pasos 008, 024 y 038. Qwen oficial cargó en Linux y respondió tres casos de validación en FP16. La ejecución quedó incompleta en ese entorno sin CUDA. Esas tres respuestas no generan una puntuación de validación y no se mezclan con el banco anterior de 89 casos. El estado de selección es pendiente y la reserva sigue sin ejecutarse.
+Se comprobaron la identidad y la integridad de los adaptadores privados de los pasos 008, 024 y 038. El control en Linux ejecutó los cuatro modelos en **9 de los 30 casos de validación**, con CPU, dos hilos y pesos oficiales convertidos de BF16 a FP16 en una copia temporal. Las 36 respuestas alcanzaron un final de secuencia. Se usaron el mismo tokenizer, la plantilla oficial sin pensamiento, decodificación voraz y los límites originales de 320 o 384 tokens. El entorno carecía de CUDA y la validación completa quedó pendiente. Este control no participa en la selección ni se combina con el banco anterior de 89 casos. [Respuestas y puntuaciones](control-parcial-linux.json).
+
+| Capacidad probada | Original | Paso 008 | Paso 024 | Paso 038 |
+| --- | ---: | ---: | ---: | ---: |
+| Matemáticas | 0/3 | 0/3 | 0/3 | 0/3 |
+| Kotlin ejecutable | 0/1 | 1/1 | 1/1 | 0/1 |
+| Lógica con salida literal | 1/1 | 1/1 | 1/1 | 0/1 |
+| Español, contenido | 0/1 | 0/1 | 0/1 | 0/1 |
+| Conocimiento general | 1/1 | 1/1 | 1/1 | 1/1 |
+| JSON, contenido | 0/1 | 0/1 | 0/1 | 0/1 |
+| Instrucción exacta | 1/1 | 1/1 | 1/1 | 1/1 |
+| **Total parcial** | **3/9** | **4/9** | **4/9** | **2/9** |
+
+En `qr-planos-aumento`, los pasos 008 y 024 pasaron cuatro vectores con Kotlin 2.0.20. El original generó Scala y el paso 038 falló por la expresión del área. En `qr-luz-con-horario`, el paso 038 acertó el sentido de la respuesta y perdió el punto por añadir puntuación a la salida literal. En `qr-caja-registro` las cuatro salidas eran JSON sintácticamente válido, con claves diferentes de las esperadas. Las cuatro respuestas en español eran legibles y atribuyeron incorrectamente la reducción de fricción a caminar más despacio.
+
+Los pasos 008 y 024 merecen completar la comparación por la mejora puntual en Kotlin. La muestra actual no demuestra una ganancia matemática ni conservación suficiente de las demás capacidades. La selección sigue pendiente y la reserva continúa sin ejecutarse. Conviene resolver la selección antes de decidir si se usa la receta FP16 de 18 pasos ya preparada.
 
 El cuaderno de selección ejecuta únicamente inferencias con los checkpoints existentes. Guarda respuestas, revisión y selección en la carpeta privada `Qwen35-piloto-01-FP16/seleccion-checkpoints-t4`. Si hay una hoja de revisión pendiente, la reserva espera el archivo `validacion/revision.json`. Si la validación termina sin candidato elegible, la reserva permanece cerrada. Las ejecuciones completas se reutilizan al volver a calificar.
