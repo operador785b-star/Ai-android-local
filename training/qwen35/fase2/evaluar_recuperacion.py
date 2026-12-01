@@ -56,8 +56,8 @@ def generate(args, cases):
 
     variants = checkpoints(args.checkpoint)
     if args.banco == "holdout":
-        label, digest = selection(args.seleccion)
-        if set(variants) != {label} or variants[label][1] != digest:
+        label, expected_adapter = selection(args.seleccion)
+        if set(variants) != {label} or variants[label][1] != expected_adapter:
             raise ValueError("La reserva solo admite el adaptador elegido por validación.")
     args.resultados.mkdir(parents=True, exist_ok=True)
     dtype = cuda_dtype("fp16")
@@ -119,12 +119,15 @@ def check_compilers():
 
 
 def grade(args, cases):
-    check_compilers()
+    adapters = checkpoints(args.checkpoint) if args.checkpoint else {}
     if args.banco == "holdout":
         label, expected_adapter = selection(args.seleccion)
         paths = [args.resultados / f"respuestas-{name}.json" for name in ("original", label)]
     else:
         paths = sorted(args.resultados.glob("respuestas-*.json"))
+        if adapters and {p.stem for p in paths} != {f"respuestas-{name}" for name in ("original", *adapters)}:
+            raise ValueError("Faltan respuestas de alguno de los modelos esperados.")
+    check_compilers()
     notes = json.loads(args.revision.read_text()) if args.revision else {}
     checked, missing = {}, {}
     common = None
@@ -136,6 +139,8 @@ def grade(args, cases):
         data.pop("peak_rss_kib")
         if data["suite"] != HASHES[args.banco] or (adapter is None) != (name == "original"):
             raise ValueError(f"Respuesta fuera del banco: {path.name}")
+        if name in adapters and adapter != adapters[name][1]:
+            raise ValueError(f"Respuesta de otro adaptador: {path.name}")
         profile = data["model"], data["revision"], data["weights_sha256"], data["dtype"], data["sampling"]
         if profile != (MODEL, REV, SHA, "float16", "greedy"):
             raise ValueError(f"Perfil inesperado: {path.name}")
@@ -169,7 +174,8 @@ def grade(args, cases):
                 -sum(x["piloto"] for x in c.values()), alias)
     chosen = min(eligible, key=preference, default=None) if args.banco == "validation" else None
     output = "seleccion.json" if args.banco == "validation" else "informe.json"
-    save(args.resultados / output, dict(suite=HASHES[args.banco], elegido=chosen, variantes=checked))
+    save(args.resultados / output, dict(suite=HASHES[args.banco], perfil=common[0],
+                                        elegido=chosen, original=baseline, variantes=checked))
     print(args.resultados / output)
 
 

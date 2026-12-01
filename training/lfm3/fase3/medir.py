@@ -85,7 +85,12 @@ def safe_expr(expr, names):
     except (ValueError, SyntaxError):
         return False
     allowed = (ast.Expression,ast.BinOp,ast.UnaryOp,ast.Compare,ast.Add,ast.Sub,ast.Mult,ast.Mod,
-               ast.Div,ast.FloorDiv,ast.USub,ast.UAdd,ast.Eq,ast.NotEq,ast.Lt,ast.LtE,ast.Gt,ast.GtE,ast.Name,ast.Load,ast.Constant)
+               ast.Div,ast.FloorDiv,ast.Pow,ast.USub,ast.UAdd,ast.Eq,ast.NotEq,ast.Lt,ast.LtE,ast.Gt,ast.GtE,ast.Name,ast.Load,ast.Constant)
+    for node in ast.walk(tree):
+        if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Pow):
+            if (not isinstance(node.right, ast.Constant) or type(node.right.value) is not int
+                    or not 0 <= node.right.value <= 4 or any(isinstance(child, ast.Pow) for child in ast.walk(node.left))):
+                return False
     return all(isinstance(n, allowed) and (not isinstance(n,ast.Name) or n.id in names)
                and (not isinstance(n,ast.Constant) or type(n.value) is int and abs(n.value)<=10000)
                for n in ast.walk(tree))

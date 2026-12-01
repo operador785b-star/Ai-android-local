@@ -80,12 +80,22 @@ python training/qwen35/fase2/verificar_datos.py --tokenizer /ruta/al/tokenizer-o
 # Comparación de checkpoints existentes en CUDA. Los adaptadores se leen de Drive.
 python training/qwen35/fase2/evaluar_recuperacion.py inferir validation /ruta/validacion-v1 \
   --checkpoint paso-008=/ruta/piloto-01/entrenamiento/paso-008 \
-  --checkpoint paso-024=/ruta/piloto-01/entrenamiento/paso-024
-python training/qwen35/fase2/evaluar_recuperacion.py puntuar validation /ruta/validacion-v1
+  --checkpoint paso-024=/ruta/piloto-01/entrenamiento/paso-024 \
+  --checkpoint paso-038=/ruta/piloto-01/entrenamiento/paso-038
+python training/qwen35/fase2/evaluar_recuperacion.py puntuar validation /ruta/validacion-v1 \
+  --checkpoint paso-008=/ruta/piloto-01/entrenamiento/paso-008 \
+  --checkpoint paso-024=/ruta/piloto-01/entrenamiento/paso-024 \
+  --checkpoint paso-038=/ruta/piloto-01/entrenamiento/paso-038
 
 # Segundo ensayo, solo en una fase posterior, con una carpeta de trabajo distinta.
 python training/qwen35/piloto/entrenar.py /ruta/piloto-02/entrenamiento \
   --precision fp16 --perfil-t4-verificado --recuperacion
 ~~~
 
-El calificador ejecuta una función de referencia por lenguaje antes de puntuar. Si falla, detiene la evaluación para evitar que un problema del ejecutor se cuente como un fallo del modelo. Deja una hoja ciega `hoja.json` si requiere adjudicación, que recibe luego como `--revision`. Para el segundo piloto, la validación de sus propios pasos se guarda en otra carpeta. El evaluador de la reserva exige `--seleccion` y verifica que el adaptador coincida con el elegido por validación. Este trabajo no lanzó inferencias nuevas con checkpoints anteriores ni otro entrenamiento.
+El calificador ejecuta una función de referencia por lenguaje antes de puntuar. Si falla, detiene la evaluación para evitar que un problema del ejecutor se cuente como un fallo del modelo. Deja una hoja ciega `hoja.json` si requiere adjudicación, que recibe luego como `--revision`. El informe conserva el perfil de inferencia y las puntuaciones de las cuatro variantes por pregunta. Para el segundo piloto, la validación de sus propios pasos se guarda en otra carpeta. El evaluador de la reserva exige `--seleccion` y verifica que el adaptador coincida con el elegido por validación.
+
+### Estado de la comparación
+
+Se comprobaron la identidad y la integridad de los adaptadores privados de los pasos 008, 024 y 038. Qwen oficial cargó en Linux y respondió tres casos de validación en FP16. La ejecución quedó incompleta en ese entorno sin CUDA. Esas tres respuestas no generan una puntuación de validación y no se mezclan con el banco anterior de 89 casos. El estado de selección es pendiente y la reserva sigue sin ejecutarse.
+
+El cuaderno de selección ejecuta únicamente inferencias con los checkpoints existentes. Guarda respuestas, revisión y selección en la carpeta privada `Qwen35-piloto-01-FP16/seleccion-checkpoints-t4`. Si hay una hoja de revisión pendiente, la reserva espera el archivo `validacion/revision.json`. Si la validación termina sin candidato elegible, la reserva permanece cerrada. Las ejecuciones completas se reutilizan al volver a calificar.
