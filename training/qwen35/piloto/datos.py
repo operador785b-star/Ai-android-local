@@ -45,12 +45,17 @@ def audit():
     return corpus
 
 
-def sets():
-    evidence = rows(REPLAY) + rows(EXTRA)
+def reserved_paths():
     banks = [NEW, ARCHIVE, NAN/"reserva.jsonl", NAN/"control.jsonl", NAN/"auditoria/casos.jsonl"]
     banks += sorted((ROOT/"evaluation").glob("*.jsonl"))
     lfm = ROOT/"training/lfm3"
     banks += [lfm/p for p in ("holdout.jsonl","transferencia-es.jsonl","fase2/nuevas.jsonl","fase3/reserva.jsonl")]
+    return banks
+
+
+def sets():
+    evidence = rows(REPLAY) + rows(EXTRA)
+    banks = reserved_paths()
     hold = {normalize(r["prompt"]) for path in banks for r in rows(path) if "prompt" in r}
     seen, families = set(), {}
     for row in evidence:

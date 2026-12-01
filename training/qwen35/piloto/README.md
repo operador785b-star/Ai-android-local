@@ -57,7 +57,7 @@ El criterio exige 95 % de pares evaluables por banco y al menos ocho puntos porc
 
 La revisión de llama.cpp utilizada por la app reconoce Qwen3_5ForConditionalGeneration. La fusión del adaptador efectivo, la conversión y la cuantización Q4_K_M se condicionan a evidencia de calidad. La ruta posterior debe verificar logits o salidas antes y después de fusionar, cotejar plantilla y tokens especiales, comprobar la huella del GGUF y probar el JNI. La verificación del Redmi incluirá compatibilidad de importación, memoria y tiempo al primer fragmento. [Conversor fijado](https://github.com/ggml-org/llama.cpp/blob/171527522610996f5f0acf12334e185156ca8f44/conversion/qwen.py).
 
-**Estado.** La prueba de una actualización con pesos oficiales pasó en la T4. El piloto completo, la evaluación independiente y el GGUF personalizado siguen pendientes.
+**Estado.** El piloto de 38 pasos y la evaluación de 89 preguntas terminaron. El adaptador logró 37/89 y el original 39/89. El original sigue siendo la referencia para Android. [Auditoría y preparación de la segunda fase](../fase2/README.md).
 
 ## Comandos de verificación
 

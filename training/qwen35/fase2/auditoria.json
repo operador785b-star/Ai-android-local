@@ -1,0 +1,1879 @@
+{
+  "fuente": {
+    "paso": 38,
+    "precision": "float16",
+    "gpu": "Tesla T4"
+  },
+  "corpus": {
+    "train": {
+      "matematicas": 56,
+      "programacion": 48,
+      "conocimiento": 15,
+      "logica": 15,
+      "estructura": 12,
+      "instrucciones": 4,
+      "espanol": 1
+    },
+    "validation": {
+      "matematicas": 15,
+      "programacion": 9,
+      "conocimiento": 3,
+      "logica": 4,
+      "estructura": 4
+    }
+  },
+  "entrenamiento": {
+    "pasos": 38,
+    "perdida_primeros_cuatro": 1.648084,
+    "perdida_ultimos_cuatro": 0.671273,
+    "escalas": [
+      128.0
+    ],
+    "gradiente_superior_a_uno": 37,
+    "validacion_base": 1.5369975368708175,
+    "validaciones": [
+      {
+        "paso": 4,
+        "perdida": 1.5024835912005001,
+        "segundos": 3.68962156799995
+      },
+      {
+        "paso": 8,
+        "perdida": 1.4364326094357383,
+        "segundos": 3.4950696719999996
+      },
+      {
+        "paso": 12,
+        "perdida": 1.340351758847963,
+        "segundos": 3.114503839000008
+      },
+      {
+        "paso": 16,
+        "perdida": 1.2334154486656188,
+        "segundos": 3.092975796000019
+      },
+      {
+        "paso": 20,
+        "perdida": 1.1207614876872656,
+        "segundos": 3.0829207389999738
+      },
+      {
+        "paso": 24,
+        "perdida": 1.0217045348112945,
+        "segundos": 3.996150827000065
+      },
+      {
+        "paso": 28,
+        "perdida": 0.9452632089521711,
+        "segundos": 3.1500195219999796
+      },
+      {
+        "paso": 32,
+        "perdida": 0.8806158866017859,
+        "segundos": 3.0650971610000397
+      },
+      {
+        "paso": 36,
+        "perdida": 0.8372687064555308,
+        "segundos": 3.129084490999958
+      },
+      {
+        "paso": 38,
+        "perdida": 0.8194966398130189,
+        "segundos": 3.3638427480000246
+      }
+    ],
+    "segundos_pasos": 68.821,
+    "segundos_validacion": 33.179,
+    "segundos_acumulados": 185.625,
+    "vram": {
+      "pico_asignado_bytes": 4977236480,
+      "pico_reservado_bytes": 7111442432
+    }
+  },
+  "total": 89,
+  "ganadas": 5,
+  "perdidas": 7,
+  "aciertos": {
+    "original": 39,
+    "mejor": 37
+  },
+  "punto_final_en_matematicas_logica_instrucciones_historicas": {
+    "original": 0,
+    "mejor": 31
+  },
+  "validaciones_de_codigo_recuperadas": [
+    {
+      "id": "p-centilitros",
+      "modelo": "original",
+      "lenguaje": "kotlin"
+    },
+    {
+      "id": "p-centilitros",
+      "modelo": "mejor",
+      "lenguaje": "kotlin"
+    },
+    {
+      "id": "p-saldo",
+      "modelo": "original",
+      "lenguaje": "kotlin"
+    },
+    {
+      "id": "p-saldo",
+      "modelo": "mejor",
+      "lenguaje": "kotlin"
+    },
+    {
+      "id": "p-reloj",
+      "modelo": "original",
+      "lenguaje": "kotlin"
+    },
+    {
+      "id": "p-reloj",
+      "modelo": "mejor",
+      "lenguaje": "kotlin"
+    },
+    {
+      "id": "p-recorrido",
+      "modelo": "original",
+      "lenguaje": "kotlin"
+    },
+    {
+      "id": "p-recorrido",
+      "modelo": "mejor",
+      "lenguaje": "kotlin"
+    },
+    {
+      "id": "p-cronometro",
+      "modelo": "original",
+      "lenguaje": "kotlin"
+    },
+    {
+      "id": "p-cronometro",
+      "modelo": "mejor",
+      "lenguaje": "kotlin"
+    },
+    {
+      "id": "qw-test-reservaLote",
+      "modelo": "original",
+      "lenguaje": "kotlin"
+    }
+  ],
+  "por_pregunta": [
+    {
+      "id": "m-cuota",
+      "banco": "historico",
+      "capacidad": "matematicas",
+      "original": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 8
+      },
+      "mejor": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 9
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "m-tinta",
+      "banco": "historico",
+      "capacidad": "matematicas",
+      "original": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 5
+      },
+      "mejor": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 6
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "m-bomba",
+      "banco": "historico",
+      "capacidad": "matematicas",
+      "original": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 6
+      },
+      "mejor": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 4
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "m-festival",
+      "banco": "historico",
+      "capacidad": "matematicas",
+      "original": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 3
+      },
+      "mejor": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 4
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "m-optica",
+      "banco": "historico",
+      "capacidad": "matematicas",
+      "original": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 5
+      },
+      "mejor": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 6
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "m-bateria",
+      "banco": "historico",
+      "capacidad": "matematicas",
+      "original": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 4
+      },
+      "mejor": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 4
+      },
+      "delta": 0,
+      "cambio_de_texto": false
+    },
+    {
+      "id": "m-cambio",
+      "banco": "historico",
+      "capacidad": "matematicas",
+      "original": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 6
+      },
+      "mejor": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 7
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "m-cables",
+      "banco": "historico",
+      "capacidad": "matematicas",
+      "original": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 4
+      },
+      "mejor": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 5
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "m-lona",
+      "banco": "historico",
+      "capacidad": "matematicas",
+      "original": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 7
+      },
+      "mejor": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 7
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "m-ascensor",
+      "banco": "historico",
+      "capacidad": "matematicas",
+      "original": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 3
+      },
+      "mejor": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 4
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "m-medicion",
+      "banco": "historico",
+      "capacidad": "matematicas",
+      "original": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 3
+      },
+      "mejor": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 4
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "m-comision",
+      "banco": "historico",
+      "capacidad": "matematicas",
+      "original": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 6
+      },
+      "mejor": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 7
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "m-resto",
+      "banco": "historico",
+      "capacidad": "matematicas",
+      "original": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 5
+      },
+      "mejor": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 6
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "m-obra",
+      "banco": "historico",
+      "capacidad": "matematicas",
+      "original": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 3
+      },
+      "mejor": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 4
+      },
+      "delta": -1,
+      "cambio_de_texto": true,
+      "tipo": "resultado",
+      "nota": "Pasa de 4 a 3 días; ambas respuestas finalizan con una cantidad."
+    },
+    {
+      "id": "m-peso",
+      "banco": "historico",
+      "capacidad": "matematicas",
+      "original": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 5
+      },
+      "mejor": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 6
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "m-pista",
+      "banco": "historico",
+      "capacidad": "matematicas",
+      "original": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 4
+      },
+      "mejor": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 6
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "m-alcance",
+      "banco": "historico",
+      "capacidad": "matematicas",
+      "original": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 4
+      },
+      "mejor": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 6
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "m-placas",
+      "banco": "historico",
+      "capacidad": "matematicas",
+      "original": {
+        "correcto": false,
+        "formato": false,
+        "eos": true,
+        "tokens": 22
+      },
+      "mejor": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 8
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "m-tarro",
+      "banco": "historico",
+      "capacidad": "matematicas",
+      "original": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 4
+      },
+      "mejor": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 5
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "m-caja",
+      "banco": "historico",
+      "capacidad": "matematicas",
+      "original": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 5
+      },
+      "mejor": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 6
+      },
+      "delta": -1,
+      "cambio_de_texto": true,
+      "tipo": "resultado",
+      "nota": "Pasa de 144 a 216 pesos; el valor de referencia es 144."
+    },
+    {
+      "id": "p-salto",
+      "banco": "historico",
+      "capacidad": "programacion",
+      "original": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 15
+      },
+      "mejor": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 13
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "p-semanal",
+      "banco": "historico",
+      "capacidad": "programacion",
+      "original": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 23
+      },
+      "mejor": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 20
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "p-centilitros",
+      "banco": "historico",
+      "capacidad": "programacion",
+      "original": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 26
+      },
+      "mejor": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 24
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "p-alterno",
+      "banco": "historico",
+      "capacidad": "programacion",
+      "original": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 20
+      },
+      "mejor": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 18
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "p-empaque",
+      "banco": "historico",
+      "capacidad": "programacion",
+      "original": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 28
+      },
+      "mejor": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 21
+      },
+      "delta": 1,
+      "cambio_de_texto": true,
+      "tipo": "ejecucion",
+      "nota": "Sustituye una división errónea por el resto módulo siete."
+    },
+    {
+      "id": "p-saldo",
+      "banco": "historico",
+      "capacidad": "programacion",
+      "original": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 23
+      },
+      "mejor": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 21
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "p-marco",
+      "banco": "historico",
+      "capacidad": "programacion",
+      "original": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 20
+      },
+      "mejor": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 18
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "p-lote",
+      "banco": "historico",
+      "capacidad": "programacion",
+      "original": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 16
+      },
+      "mejor": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 16
+      },
+      "delta": 0,
+      "cambio_de_texto": false
+    },
+    {
+      "id": "p-reloj",
+      "banco": "historico",
+      "capacidad": "programacion",
+      "original": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 25
+      },
+      "mejor": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 25
+      },
+      "delta": 0,
+      "cambio_de_texto": false
+    },
+    {
+      "id": "p-revision",
+      "banco": "historico",
+      "capacidad": "programacion",
+      "original": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 17
+      },
+      "mejor": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 15
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "p-edicion",
+      "banco": "historico",
+      "capacidad": "programacion",
+      "original": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 20
+      },
+      "mejor": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 17
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "p-recorrido",
+      "banco": "historico",
+      "capacidad": "programacion",
+      "original": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 32
+      },
+      "mejor": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 27
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "p-extension",
+      "banco": "historico",
+      "capacidad": "programacion",
+      "original": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 22
+      },
+      "mejor": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 20
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "p-cuadricula",
+      "banco": "historico",
+      "capacidad": "programacion",
+      "original": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 18
+      },
+      "mejor": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 18
+      },
+      "delta": 0,
+      "cambio_de_texto": false
+    },
+    {
+      "id": "p-cronometro",
+      "banco": "historico",
+      "capacidad": "programacion",
+      "original": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 28
+      },
+      "mejor": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 23
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "p-temporal",
+      "banco": "historico",
+      "capacidad": "programacion",
+      "original": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 18
+      },
+      "mejor": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 16
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "p-filtro",
+      "banco": "historico",
+      "capacidad": "programacion",
+      "original": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 20
+      },
+      "mejor": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 18
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "p-final",
+      "banco": "historico",
+      "capacidad": "programacion",
+      "original": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 19
+      },
+      "mejor": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 17
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "l-sello",
+      "banco": "historico",
+      "capacidad": "logica",
+      "original": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 2
+      },
+      "mejor": {
+        "correcto": true,
+        "formato": false,
+        "eos": true,
+        "tokens": 3
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "l-triada",
+      "banco": "historico",
+      "capacidad": "logica",
+      "original": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 3
+      },
+      "mejor": {
+        "correcto": true,
+        "formato": false,
+        "eos": true,
+        "tokens": 4
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "l-urna",
+      "banco": "historico",
+      "capacidad": "logica",
+      "original": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 3
+      },
+      "mejor": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 4
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "l-turno",
+      "banco": "historico",
+      "capacidad": "logica",
+      "original": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 2
+      },
+      "mejor": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 3
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "l-reserva",
+      "banco": "historico",
+      "capacidad": "logica",
+      "original": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 2
+      },
+      "mejor": {
+        "correcto": true,
+        "formato": false,
+        "eos": true,
+        "tokens": 3
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "l-tripla",
+      "banco": "historico",
+      "capacidad": "logica",
+      "original": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 2
+      },
+      "mejor": {
+        "correcto": true,
+        "formato": false,
+        "eos": true,
+        "tokens": 3
+      },
+      "delta": 1,
+      "cambio_de_texto": true,
+      "tipo": "razonamiento",
+      "nota": "Cambia B por C, el elemento correcto."
+    },
+    {
+      "id": "l-pieza",
+      "banco": "historico",
+      "capacidad": "logica",
+      "original": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 2
+      },
+      "mejor": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 3
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "l-vaso",
+      "banco": "historico",
+      "capacidad": "logica",
+      "original": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 2
+      },
+      "mejor": {
+        "correcto": true,
+        "formato": false,
+        "eos": true,
+        "tokens": 4
+      },
+      "delta": 1,
+      "cambio_de_texto": true,
+      "tipo": "interpretacion",
+      "nota": "El verificador acepta SÍ; el enunciado admite matices sobre intacto y no roto."
+    },
+    {
+      "id": "h-saturno",
+      "banco": "historico",
+      "capacidad": "conocimiento",
+      "original": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 4
+      },
+      "mejor": {
+        "correcto": true,
+        "formato": false,
+        "eos": true,
+        "tokens": 5
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "h-sellos",
+      "banco": "historico",
+      "capacidad": "conocimiento",
+      "original": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 3
+      },
+      "mejor": {
+        "correcto": true,
+        "formato": false,
+        "eos": true,
+        "tokens": 4
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "h-aleacion",
+      "banco": "historico",
+      "capacidad": "conocimiento",
+      "original": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 2
+      },
+      "mejor": {
+        "correcto": true,
+        "formato": false,
+        "eos": true,
+        "tokens": 3
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "h-hueso",
+      "banco": "historico",
+      "capacidad": "conocimiento",
+      "original": {
+        "correcto": true,
+        "formato": false,
+        "eos": true,
+        "tokens": 4
+      },
+      "mejor": {
+        "correcto": true,
+        "formato": false,
+        "eos": true,
+        "tokens": 5
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "h-huso",
+      "banco": "historico",
+      "capacidad": "conocimiento",
+      "original": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 6
+      },
+      "mejor": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 7
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "h-sangre",
+      "banco": "historico",
+      "capacidad": "conocimiento",
+      "original": {
+        "correcto": true,
+        "formato": false,
+        "eos": true,
+        "tokens": 7
+      },
+      "mejor": {
+        "correcto": true,
+        "formato": false,
+        "eos": true,
+        "tokens": 8
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "j-stock",
+      "banco": "historico",
+      "capacidad": "json",
+      "original": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 26
+      },
+      "mejor": {
+        "correcto": false,
+        "formato": false,
+        "eos": true,
+        "tokens": 19
+      },
+      "delta": -1,
+      "cambio_de_texto": true,
+      "tipo": "formato_y_tipo",
+      "nota": "Emite 005 sin comillas; pierde el tipo cadena y produce JSON inválido."
+    },
+    {
+      "id": "j-estado",
+      "banco": "historico",
+      "capacidad": "json",
+      "original": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 13
+      },
+      "mejor": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 13
+      },
+      "delta": 0,
+      "cambio_de_texto": false
+    },
+    {
+      "id": "t-precio",
+      "banco": "historico",
+      "capacidad": "tablas",
+      "original": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 28
+      },
+      "mejor": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 28
+      },
+      "delta": 0,
+      "cambio_de_texto": false
+    },
+    {
+      "id": "t-unidad",
+      "banco": "historico",
+      "capacidad": "tablas",
+      "original": {
+        "correcto": false,
+        "formato": false,
+        "eos": true,
+        "tokens": 29
+      },
+      "mejor": {
+        "correcto": false,
+        "formato": false,
+        "eos": true,
+        "tokens": 27
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "i-orden",
+      "banco": "historico",
+      "capacidad": "instrucciones",
+      "original": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 4
+      },
+      "mejor": {
+        "correcto": false,
+        "formato": false,
+        "eos": true,
+        "tokens": 5
+      },
+      "delta": -1,
+      "cambio_de_texto": true,
+      "tipo": "formato",
+      "nota": "Añade un punto final a la secuencia solicitada."
+    },
+    {
+      "id": "i-filtro",
+      "banco": "historico",
+      "capacidad": "instrucciones",
+      "original": {
+        "correcto": false,
+        "formato": false,
+        "eos": true,
+        "tokens": 8
+      },
+      "mejor": {
+        "correcto": false,
+        "formato": false,
+        "eos": true,
+        "tokens": 9
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "i-salida",
+      "banco": "historico",
+      "capacidad": "instrucciones",
+      "original": {
+        "correcto": false,
+        "formato": false,
+        "eos": true,
+        "tokens": 6
+      },
+      "mejor": {
+        "correcto": false,
+        "formato": false,
+        "eos": true,
+        "tokens": 7
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "i-etiqueta",
+      "banco": "historico",
+      "capacidad": "instrucciones",
+      "original": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 4
+      },
+      "mejor": {
+        "correcto": false,
+        "formato": false,
+        "eos": true,
+        "tokens": 5
+      },
+      "delta": -1,
+      "cambio_de_texto": true,
+      "tipo": "formato",
+      "nota": "Sustituye el salto de línea por un espacio y añade puntos."
+    },
+    {
+      "id": "e-notas",
+      "banco": "historico",
+      "capacidad": "espanol",
+      "original": {
+        "correcto": true,
+        "formato": false,
+        "eos": true,
+        "tokens": 43
+      },
+      "mejor": {
+        "correcto": true,
+        "formato": false,
+        "eos": true,
+        "tokens": 23
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "e-espejo",
+      "banco": "historico",
+      "capacidad": "espanol",
+      "original": {
+        "correcto": false,
+        "formato": false,
+        "eos": true,
+        "tokens": 26
+      },
+      "mejor": {
+        "correcto": false,
+        "formato": false,
+        "eos": true,
+        "tokens": 26
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "e-frio",
+      "banco": "historico",
+      "capacidad": "espanol",
+      "original": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 54
+      },
+      "mejor": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 43
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "e-recibo",
+      "banco": "historico",
+      "capacidad": "espanol",
+      "original": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 69
+      },
+      "mejor": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 37
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "qw-test-huerto",
+      "banco": "nuevo",
+      "capacidad": "matematicas",
+      "original": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 8
+      },
+      "mejor": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 5
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "qw-test-banco",
+      "banco": "nuevo",
+      "capacidad": "matematicas",
+      "original": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 4
+      },
+      "mejor": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 4
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "qw-test-cosecha",
+      "banco": "nuevo",
+      "capacidad": "matematicas",
+      "original": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 5
+      },
+      "mejor": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 6
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "qw-test-ruta",
+      "banco": "nuevo",
+      "capacidad": "matematicas",
+      "original": {
+        "correcto": false,
+        "formato": false,
+        "eos": true,
+        "tokens": 33
+      },
+      "mejor": {
+        "correcto": false,
+        "formato": false,
+        "eos": true,
+        "tokens": 21
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "qw-test-tarifa",
+      "banco": "nuevo",
+      "capacidad": "matematicas",
+      "original": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 4
+      },
+      "mejor": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 5
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "qw-test-aforo",
+      "banco": "nuevo",
+      "capacidad": "matematicas",
+      "original": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 4
+      },
+      "mejor": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 5
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "qw-test-acelerador",
+      "banco": "nuevo",
+      "capacidad": "matematicas",
+      "original": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 6
+      },
+      "mejor": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 6
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "qw-test-resta-cap",
+      "banco": "nuevo",
+      "capacidad": "matematicas",
+      "original": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 4
+      },
+      "mejor": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 5
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "qw-test-cuotas",
+      "banco": "nuevo",
+      "capacidad": "programacion",
+      "original": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 13
+      },
+      "mejor": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 11
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "qw-test-rechazados",
+      "banco": "nuevo",
+      "capacidad": "programacion",
+      "original": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 14
+      },
+      "mejor": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 12
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "qw-test-distanciaCorreccion",
+      "banco": "nuevo",
+      "capacidad": "programacion",
+      "original": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 25
+      },
+      "mejor": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 22
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "qw-test-tarifaParcial",
+      "banco": "nuevo",
+      "capacidad": "programacion",
+      "original": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 23
+      },
+      "mejor": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 20
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "qw-test-reservaLote",
+      "banco": "nuevo",
+      "capacidad": "programacion",
+      "original": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 25
+      },
+      "mejor": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 21
+      },
+      "delta": -1,
+      "cambio_de_texto": true,
+      "tipo": "ejecucion",
+      "nota": "Multiplica solo b en lugar de multiplicar la suma a + b."
+    },
+    {
+      "id": "qw-test-incrementoNeto",
+      "banco": "nuevo",
+      "capacidad": "programacion",
+      "original": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 28
+      },
+      "mejor": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 21
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "qw-test-nota",
+      "banco": "nuevo",
+      "capacidad": "logica",
+      "original": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 4
+      },
+      "mejor": {
+        "correcto": true,
+        "formato": false,
+        "eos": true,
+        "tokens": 6
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "qw-test-patron",
+      "banco": "nuevo",
+      "capacidad": "logica",
+      "original": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 3
+      },
+      "mejor": {
+        "correcto": true,
+        "formato": false,
+        "eos": true,
+        "tokens": 4
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "qw-test-fichas-orden",
+      "banco": "nuevo",
+      "capacidad": "logica",
+      "original": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 3
+      },
+      "mejor": {
+        "correcto": true,
+        "formato": false,
+        "eos": true,
+        "tokens": 4
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "qw-test-columna",
+      "banco": "nuevo",
+      "capacidad": "conocimiento",
+      "original": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 5
+      },
+      "mejor": {
+        "correcto": true,
+        "formato": false,
+        "eos": true,
+        "tokens": 5
+      },
+      "delta": 1,
+      "cambio_de_texto": true,
+      "tipo": "conocimiento",
+      "nota": "Identifica riñón en lugar de páncreas."
+    },
+    {
+      "id": "qw-test-especie",
+      "banco": "nuevo",
+      "capacidad": "conocimiento",
+      "original": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 3
+      },
+      "mejor": {
+        "correcto": true,
+        "formato": false,
+        "eos": true,
+        "tokens": 4
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "qw-test-tablas-flores",
+      "banco": "nuevo",
+      "capacidad": "tablas",
+      "original": {
+        "correcto": false,
+        "formato": false,
+        "eos": true,
+        "tokens": 34
+      },
+      "mejor": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 32
+      },
+      "delta": 1,
+      "cambio_de_texto": true,
+      "tipo": "formato",
+      "nota": "Conserva los datos de la tabla e iguala la capitalización pedida."
+    },
+    {
+      "id": "qw-test-csv-nota",
+      "banco": "nuevo",
+      "capacidad": "csv",
+      "original": {
+        "correcto": false,
+        "formato": false,
+        "eos": true,
+        "tokens": 14
+      },
+      "mejor": {
+        "correcto": false,
+        "formato": false,
+        "eos": true,
+        "tokens": 12
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "qw-test-json-cerrado",
+      "banco": "nuevo",
+      "capacidad": "json",
+      "original": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 21
+      },
+      "mejor": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 13
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "qw-test-instrucciones-lit",
+      "banco": "nuevo",
+      "capacidad": "instrucciones",
+      "original": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "tokens": 4
+      },
+      "mejor": {
+        "correcto": false,
+        "formato": false,
+        "eos": true,
+        "tokens": 5
+      },
+      "delta": -1,
+      "cambio_de_texto": true,
+      "tipo": "formato",
+      "nota": "Añade un espacio tras la coma y un punto final."
+    },
+    {
+      "id": "qw-test-cromado",
+      "banco": "nuevo",
+      "capacidad": "espanol",
+      "original": {
+        "correcto": false,
+        "formato": false,
+        "eos": true,
+        "tokens": 41
+      },
+      "mejor": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 53
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    },
+    {
+      "id": "qw-test-teclado",
+      "banco": "nuevo",
+      "capacidad": "espanol",
+      "original": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 94
+      },
+      "mejor": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "tokens": 62
+      },
+      "delta": 0,
+      "cambio_de_texto": true
+    }
+  ]
+}

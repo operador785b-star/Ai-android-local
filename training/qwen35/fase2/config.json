@@ -1,0 +1,14 @@
+{
+  "seed": 42,
+  "rank": 8,
+  "alpha": 16,
+  "last_layers": 12,
+  "targets": ["mlp.down_proj", "linear_attn.out_proj", "self_attn.o_proj"],
+  "lr": 0.00002,
+  "group_size": 4,
+  "verify_every": 6,
+  "patience": 2,
+  "min_delta": 0.002,
+  "sequence_limit": 192,
+  "max_steps": 18
+}

@@ -170,6 +170,7 @@ def main():
     parser.add_argument("--precision",choices=("auto","fp16","bf16"),default="bf16")
     parser.add_argument("--perfil-t4-verificado",action="store_true",
                         help="Reutiliza la evidencia publicada de una T4 con PyTorch 2.14.1+cu130.")
+    parser.add_argument("--recuperacion",action="store_true",help="Usa el corpus y la receta de la segunda fase.")
     args=parser.parse_args()
     if args.solo_prueba and args.reanudar:
         parser.error("La prueba de una actualización parte siempre del modelo oficial")
@@ -183,7 +184,22 @@ def main():
         parser.error(str(error))
     torch.cuda.reset_peak_memory_stats(device)
     config_file=HERE/"config.json"
-    config=json.loads(config_file.read_text())
+    original_config=json.loads(config_file.read_text())
+    config=original_config.copy()
+    if args.recuperacion:
+        recovery=HERE.parent/"fase2"
+        sys.path.insert(0,str(recovery))
+        from corpus_recuperacion import FILES, load
+
+        config=json.loads((recovery/"config.json").read_text())
+        corpus=load()
+        dataset={split:corpus[split] for split in ("train","validation")}
+        source_files=FILES.values()
+        print("Datos verificados: 72 entrenamiento · 30 validación · 27 reservados.",flush=True)
+    else:
+        dataset=audit()
+        source_files=(REPLAY,EXTRA)
+        print("Datos verificados: 151 entrenamiento · 35 validación · 64 históricos · 25 reservados.",flush=True)
     if dtype == torch.float16:
         config["sequence_limit"]=FP16_SEQUENCE_LIMIT
     out=args.output
@@ -196,11 +212,9 @@ def main():
     torch.set_num_threads(2)
     configure_cuda_math(dtype)
     torch.backends.cudnn.benchmark=False
-    dataset=audit()
-    print("Datos verificados: 151 entrenamiento · 35 validación · 64 históricos · 25 reservados.",flush=True)
     random.Random(config["seed"]).shuffle(dataset["train"])
     identity=dict(model=MODEL,revision=REV,base_sha256=SHA,config=config,
-                  data={p.name:digest(p) for p in (REPLAY,EXTRA)},dtype=str(dtype).removeprefix("torch."),
+                  data={p.name:digest(p) for p in source_files},dtype=str(dtype).removeprefix("torch."),
                   torch=str(torch.__version__),gpu=torch.cuda.get_device_name(0),
                   train_ids_sha256=hashlib.sha256("\n".join(r["id"] for r in dataset["train"]).encode()).hexdigest())
     proof=out/"prueba-una-actualizacion.json"
@@ -211,7 +225,9 @@ def main():
         return
     verified_t4=(args.perfil_t4_verificado and identity["gpu"]=="Tesla T4"
                  and identity["torch"]=="2.14.1+cu130"
-                 and digest(config_file)=="b76f7c1e15942d6825fbfab3345d6256b35b9004c0daa8460cb6c99c18f2fa51")
+                 and digest(config_file)=="b76f7c1e15942d6825fbfab3345d6256b35b9004c0daa8460cb6c99c18f2fa51"
+                 and all(config[key]==original_config[key] for key in ("rank","alpha","last_layers","targets","group_size"))
+                 and config["sequence_limit"]==FP16_SEQUENCE_LIMIT)
     if dtype == torch.float16 and not (args.solo_prueba or verified or verified_t4):
         parser.error("Este entorno FP16 difiere de la T4 verificada y carece de informe compatible. "
                      "Usa --solo-prueba para validar esta configuración.")
