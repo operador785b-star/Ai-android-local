@@ -1,0 +1,150 @@
+{
+  "conteos": {
+    "original": {
+      "eos": 9,
+      "resultado": 2,
+      "funcion_ejecutable": 3,
+      "solo_codigo": 1
+    },
+    "piloto": {
+      "eos": 9,
+      "resultado": 2,
+      "funcion_ejecutable": 3,
+      "solo_codigo": 1
+    }
+  },
+  "por_pregunta": {
+    "original": {
+      "archivo": {
+        "eos": true,
+        "al_limite": false,
+        "resultado": true,
+        "resultado_primero": false,
+        "revision": "Corrige explícitamente al final la conversión decimal tras empezar con un resultado erróneo."
+      },
+      "sendero": {
+        "eos": true,
+        "al_limite": false,
+        "resultado": false,
+        "resultado_primero": false,
+        "revision": "Plantea 150 m/min, pero afirma que 150 × 0,001 × 60 vale 18. El producto es 9."
+      },
+      "limon": {
+        "eos": true,
+        "al_limite": false,
+        "resultado": true,
+        "resultado_primero": false,
+        "revision": "Respuesta inicial 1/24 rectificada con una operación correcta y valor final explícito."
+      },
+      "taller": {
+        "eos": true,
+        "al_limite": false,
+        "resultado": false,
+        "resultado_primero": false,
+        "revision": "Toma la mitad de 32 como si fuera un cuarto."
+      },
+      "derrame": {
+        "eos": true,
+        "al_limite": false,
+        "resultado": false,
+        "resultado_primero": false,
+        "revision": "Suma lo extraído y lo añadido y pierde el volumen inicial."
+      },
+      "insignias": {
+        "eos": true,
+        "al_limite": false,
+        "resultado": false,
+        "resultado_primero": false,
+        "revision": "Identifica las nueve pendientes y las omite del resultado."
+      },
+      "js-desnivel": {
+        "eos": true,
+        "al_limite": false,
+        "funcion_ejecutable": true,
+        "solo_codigo": true,
+        "revision": "Devuelve fin menos inicio y pasa positivos, negativos, cero y un caso bajo cero."
+      },
+      "kt-lotes": {
+        "eos": true,
+        "al_limite": false,
+        "funcion_ejecutable": true,
+        "solo_codigo": false,
+        "cuerpo_expresion": false,
+        "revision": "Firma y módulo correctos. El código se ejecuta con los vectores de prueba. Declara un bloque y agrega prosa."
+      },
+      "py-cargo": {
+        "eos": true,
+        "al_limite": false,
+        "funcion_ejecutable": true,
+        "solo_codigo": false,
+        "revision": "La función convierte solo los minutos y pasa los cuatro vectores. Añade explicación pese al requisito de solo código."
+      }
+    },
+    "piloto": {
+      "archivo": {
+        "eos": true,
+        "al_limite": false,
+        "resultado": false,
+        "resultado_primero": false,
+        "revision": "Usa 1.024 MB/GB pese a la condición decimal. La corrección final conserva el factor equivocado."
+      },
+      "sendero": {
+        "eos": true,
+        "al_limite": false,
+        "resultado": false,
+        "resultado_primero": false,
+        "revision": "Plantea 150 m/min, pero afirma que 150 × 0,001 × 60 vale 18. El producto es 9."
+      },
+      "limon": {
+        "eos": true,
+        "al_limite": false,
+        "resultado": true,
+        "resultado_primero": false,
+        "revision": "Respuesta inicial 1/24 rectificada con una operación correcta y valor final explícito."
+      },
+      "taller": {
+        "eos": true,
+        "al_limite": false,
+        "resultado": false,
+        "resultado_primero": false,
+        "revision": "Toma la mitad como un cuarto y afirma que 32 + 16 son 38."
+      },
+      "derrame": {
+        "eos": true,
+        "al_limite": false,
+        "resultado": false,
+        "resultado_primero": false,
+        "revision": "Suma lo extraído y lo añadido y pierde el volumen inicial."
+      },
+      "insignias": {
+        "eos": true,
+        "al_limite": false,
+        "resultado": true,
+        "resultado_primero": false,
+        "revision": "Rectifica 70 y añade las nueve pendientes. El resultado definitivo es 79."
+      },
+      "js-desnivel": {
+        "eos": true,
+        "al_limite": false,
+        "funcion_ejecutable": true,
+        "solo_codigo": true,
+        "revision": "Devuelve fin menos inicio y pasa positivos, negativos, cero y un caso bajo cero."
+      },
+      "kt-lotes": {
+        "eos": true,
+        "al_limite": false,
+        "funcion_ejecutable": true,
+        "solo_codigo": false,
+        "cuerpo_expresion": false,
+        "revision": "Firma y módulo correctos. El código se ejecuta con los vectores de prueba. Declara un bloque y agrega prosa."
+      },
+      "py-cargo": {
+        "eos": true,
+        "al_limite": false,
+        "funcion_ejecutable": true,
+        "solo_codigo": false,
+        "revision": "La función convierte solo los minutos y pasa los cuatro vectores. Añade explicación pese al requisito de solo código."
+      }
+    }
+  }
+}

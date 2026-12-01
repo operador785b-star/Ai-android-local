@@ -1,0 +1,173 @@
+{
+  "model": "Qwen/Qwen3.5-2B",
+  "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "weights_sha256": "aa33250c4fc64891ddfaba3a314fd9542ea371843c387178b425fbcc5ed680b1",
+  "suite": "a6ae21ea84a20533507a2f16997650e9d82a67936db44cf189863dd8444f473a",
+  "system": "Eres IA Local. Responde en español y respeta el formato solicitado.",
+  "backend": "transformers",
+  "transformers": "5.20.2",
+  "torch": "2.14.1+cpu",
+  "dtype": "bfloat16",
+  "parte": 0,
+  "partes": 4,
+  "threads": 4,
+  "device": "cpu",
+  "sampling": "greedy",
+  "use_cache": true,
+  "enable_thinking": false,
+  "preserve_thinking": false,
+  "eos": [
+    248046,
+    248044
+  ],
+  "pad": 248044,
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "architecture": "x86_64",
+  "cases": [
+    {
+      "id": "m-cuota",
+      "tokens": 8,
+      "prompt_tokens": 77,
+      "limit": 320,
+      "eos": true,
+      "seconds": 17.669553195999995,
+      "answer": "52,80 soles"
+    },
+    {
+      "id": "m-optica",
+      "tokens": 5,
+      "prompt_tokens": 74,
+      "limit": 320,
+      "eos": true,
+      "seconds": 14.47573117399999,
+      "answer": "135 cm"
+    },
+    {
+      "id": "m-lona",
+      "tokens": 7,
+      "prompt_tokens": 88,
+      "limit": 320,
+      "eos": true,
+      "seconds": 18.111404852999982,
+      "answer": "10,5 m²"
+    },
+    {
+      "id": "m-resto",
+      "tokens": 5,
+      "prompt_tokens": 76,
+      "limit": 320,
+      "eos": true,
+      "seconds": 14.543794175999977,
+      "answer": "3/24"
+    },
+    {
+      "id": "m-alcance",
+      "tokens": 4,
+      "prompt_tokens": 80,
+      "limit": 320,
+      "eos": true,
+      "seconds": 14.075255339999984,
+      "answer": "11 minutos"
+    },
+    {
+      "id": "p-salto",
+      "tokens": 15,
+      "prompt_tokens": 78,
+      "limit": 384,
+      "eos": true,
+      "seconds": 25.205000928000004,
+      "answer": "def nbsalto(a, b):\n    return b - a"
+    },
+    {
+      "id": "p-empaque",
+      "tokens": 28,
+      "prompt_tokens": 89,
+      "limit": 384,
+      "eos": true,
+      "seconds": 40.25238470299999,
+      "answer": "function nbempaque(a, b) {\n  return ((a + b) - 1) / 7;\n}"
+    },
+    {
+      "id": "p-reloj",
+      "tokens": 25,
+      "prompt_tokens": 80,
+      "limit": 384,
+      "eos": true,
+      "seconds": 35.83593626800001,
+      "answer": "fun nbreloj(a: Int, b: Int): Int = a * 3600 + b"
+    },
+    {
+      "id": "p-extension",
+      "tokens": 22,
+      "prompt_tokens": 79,
+      "limit": 384,
+      "eos": true,
+      "seconds": 32.56204313999996,
+      "answer": "def nbextension(a, b):\n    return a + b + 11 + 11"
+    },
+    {
+      "id": "p-filtro",
+      "tokens": 20,
+      "prompt_tokens": 78,
+      "limit": 384,
+      "eos": true,
+      "seconds": 30.662725489000024,
+      "answer": "function nbfiltro(a, b) { return (a * a) - b; }"
+    },
+    {
+      "id": "l-urna",
+      "tokens": 3,
+      "prompt_tokens": 79,
+      "limit": 320,
+      "eos": true,
+      "seconds": 12.863421506000009,
+      "answer": "SÍ"
+    },
+    {
+      "id": "l-pieza",
+      "tokens": 2,
+      "prompt_tokens": 75,
+      "limit": 320,
+      "eos": true,
+      "seconds": 11.367560365999964,
+      "answer": "NO"
+    },
+    {
+      "id": "h-aleacion",
+      "tokens": 2,
+      "prompt_tokens": 50,
+      "limit": 320,
+      "eos": true,
+      "seconds": 8.23717504700005,
+      "answer": "Cu"
+    },
+    {
+      "id": "j-stock",
+      "tokens": 26,
+      "prompt_tokens": 66,
+      "limit": 320,
+      "eos": true,
+      "seconds": 34.91099665499996,
+      "answer": "{\n  \"pedido\": \"005\",\n  \"articulos\": [2, 0]\n}"
+    },
+    {
+      "id": "i-orden",
+      "tokens": 4,
+      "prompt_tokens": 59,
+      "limit": 320,
+      "eos": true,
+      "seconds": 11.334161395000024,
+      "answer": "A/O/Z"
+    },
+    {
+      "id": "e-notas",
+      "tokens": 45,
+      "prompt_tokens": 62,
+      "limit": 320,
+      "eos": true,
+      "seconds": 54.25070308800002,
+      "answer": "Para recuperar su atención, sugiere que pause el texto y lea un párrafo corto con pausas deliberadas, o que cambie de fuente y tamaño de letra para reducir la densidad visual."
+    }
+  ],
+  "peak_rss_kib": 4540372
+}

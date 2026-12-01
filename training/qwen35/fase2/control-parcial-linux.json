@@ -1,0 +1,1098 @@
+{
+  "estado": "control_parcial_sin_seleccion",
+  "preguntas": 9,
+  "preguntas_banco": 30,
+  "reserva_ejecutada": false,
+  "entorno": {
+    "model": "Qwen/Qwen3.5-2B",
+    "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+    "weights_sha256": "aa33250c4fc64891ddfaba3a314fd9542ea371843c387178b425fbcc5ed680b1",
+    "suite": "6a6e58bdd9ba99cab2915c8f5c01c57c13815f7964b2ce0b223e93ba030117b5",
+    "engine": "transformers",
+    "transformers": "5.20.2",
+    "torch": "2.14.1+cpu",
+    "dtype": "float16",
+    "gpu": null,
+    "system": "Eres IA Local. Responde en español y respeta el formato solicitado.",
+    "sampling": "greedy",
+    "enable_thinking": false,
+    "use_cache": true,
+    "eos": [
+      248046,
+      248044
+    ],
+    "pad": 248044,
+    "device": "cpu",
+    "threads": 2,
+    "fp16_sha256": "1dda909a1828003c1554f3423d03d1be42922c812b9d9907c27853a1dcc2b29b"
+  },
+  "adaptadores": {
+    "original": null,
+    "paso-008": "5e25a03fa9916ce5fda4aac0f4057d10a659975f55080758f773243c303a9a4c",
+    "paso-024": "ebd4badc2655d441c13851e6026af6a2a1f220ec7a65e186ec87697548b2eae6",
+    "paso-038": "30c6e87a6035c365f757ac4845e1050f6493f603c7f104c09571aa1e95f04479"
+  },
+  "comparaciones": {
+    "paso-008": {
+      "categorias": {
+        "conocimiento": {
+          "n": 1,
+          "original": 1,
+          "piloto": 1,
+          "ganadas": [],
+          "perdidas": [],
+          "delta_pp": 0.0,
+          "p_signos": 1,
+          "secundarios": {
+            "original": {
+              "correcto": 1,
+              "formato": 1,
+              "eos": 1,
+              "evaluable": 1
+            },
+            "piloto": {
+              "correcto": 1,
+              "formato": 1,
+              "eos": 1,
+              "evaluable": 1
+            }
+          }
+        },
+        "espanol": {
+          "n": 1,
+          "original": 0,
+          "piloto": 0,
+          "ganadas": [],
+          "perdidas": [],
+          "delta_pp": 0.0,
+          "p_signos": 1,
+          "secundarios": {
+            "original": {
+              "formato": 1,
+              "claridad": 1,
+              "eos": 1,
+              "evaluable": 1
+            },
+            "piloto": {
+              "formato": 1,
+              "claridad": 1,
+              "eos": 1,
+              "evaluable": 1
+            }
+          }
+        },
+        "instrucciones": {
+          "n": 1,
+          "original": 1,
+          "piloto": 1,
+          "ganadas": [],
+          "perdidas": [],
+          "delta_pp": 0.0,
+          "p_signos": 1,
+          "secundarios": {
+            "original": {
+              "correcto": 1,
+              "formato": 1,
+              "eos": 1,
+              "evaluable": 1
+            },
+            "piloto": {
+              "correcto": 1,
+              "formato": 1,
+              "eos": 1,
+              "evaluable": 1
+            }
+          }
+        },
+        "json": {
+          "n": 1,
+          "original": 0,
+          "piloto": 0,
+          "ganadas": [],
+          "perdidas": [],
+          "delta_pp": 0.0,
+          "p_signos": 1,
+          "secundarios": {
+            "original": {
+              "formato": 1,
+              "eos": 1,
+              "evaluable": 1
+            },
+            "piloto": {
+              "formato": 1,
+              "eos": 1,
+              "evaluable": 1
+            }
+          }
+        },
+        "logica": {
+          "n": 1,
+          "original": 1,
+          "piloto": 1,
+          "ganadas": [],
+          "perdidas": [],
+          "delta_pp": 0.0,
+          "p_signos": 1,
+          "secundarios": {
+            "original": {
+              "correcto": 1,
+              "formato": 1,
+              "eos": 1,
+              "evaluable": 1
+            },
+            "piloto": {
+              "correcto": 1,
+              "formato": 1,
+              "eos": 1,
+              "evaluable": 1
+            }
+          }
+        },
+        "matematicas": {
+          "n": 3,
+          "original": 0,
+          "piloto": 0,
+          "ganadas": [],
+          "perdidas": [],
+          "delta_pp": 0.0,
+          "p_signos": 1,
+          "secundarios": {
+            "original": {
+              "formato": 3,
+              "eos": 3,
+              "evaluable": 3
+            },
+            "piloto": {
+              "formato": 3,
+              "eos": 3,
+              "evaluable": 3
+            }
+          }
+        },
+        "programacion": {
+          "n": 1,
+          "original": 0,
+          "piloto": 1,
+          "ganadas": [
+            "qr-planos-aumento"
+          ],
+          "perdidas": [],
+          "delta_pp": 100.0,
+          "p_signos": 1,
+          "secundarios": {
+            "original": {
+              "formato": 1,
+              "eos": 1,
+              "evaluable": 1
+            },
+            "piloto": {
+              "formato": 1,
+              "correcto": 1,
+              "eos": 1,
+              "evaluable": 1
+            }
+          }
+        }
+      },
+      "pares_evaluables": 9,
+      "total": 9,
+      "cumple_cobertura": true
+    },
+    "paso-024": {
+      "categorias": {
+        "conocimiento": {
+          "n": 1,
+          "original": 1,
+          "piloto": 1,
+          "ganadas": [],
+          "perdidas": [],
+          "delta_pp": 0.0,
+          "p_signos": 1,
+          "secundarios": {
+            "original": {
+              "correcto": 1,
+              "formato": 1,
+              "eos": 1,
+              "evaluable": 1
+            },
+            "piloto": {
+              "correcto": 1,
+              "formato": 1,
+              "eos": 1,
+              "evaluable": 1
+            }
+          }
+        },
+        "espanol": {
+          "n": 1,
+          "original": 0,
+          "piloto": 0,
+          "ganadas": [],
+          "perdidas": [],
+          "delta_pp": 0.0,
+          "p_signos": 1,
+          "secundarios": {
+            "original": {
+              "formato": 1,
+              "claridad": 1,
+              "eos": 1,
+              "evaluable": 1
+            },
+            "piloto": {
+              "formato": 1,
+              "claridad": 1,
+              "eos": 1,
+              "evaluable": 1
+            }
+          }
+        },
+        "instrucciones": {
+          "n": 1,
+          "original": 1,
+          "piloto": 1,
+          "ganadas": [],
+          "perdidas": [],
+          "delta_pp": 0.0,
+          "p_signos": 1,
+          "secundarios": {
+            "original": {
+              "correcto": 1,
+              "formato": 1,
+              "eos": 1,
+              "evaluable": 1
+            },
+            "piloto": {
+              "correcto": 1,
+              "formato": 1,
+              "eos": 1,
+              "evaluable": 1
+            }
+          }
+        },
+        "json": {
+          "n": 1,
+          "original": 0,
+          "piloto": 0,
+          "ganadas": [],
+          "perdidas": [],
+          "delta_pp": 0.0,
+          "p_signos": 1,
+          "secundarios": {
+            "original": {
+              "formato": 1,
+              "eos": 1,
+              "evaluable": 1
+            },
+            "piloto": {
+              "formato": 1,
+              "eos": 1,
+              "evaluable": 1
+            }
+          }
+        },
+        "logica": {
+          "n": 1,
+          "original": 1,
+          "piloto": 1,
+          "ganadas": [],
+          "perdidas": [],
+          "delta_pp": 0.0,
+          "p_signos": 1,
+          "secundarios": {
+            "original": {
+              "correcto": 1,
+              "formato": 1,
+              "eos": 1,
+              "evaluable": 1
+            },
+            "piloto": {
+              "correcto": 1,
+              "formato": 1,
+              "eos": 1,
+              "evaluable": 1
+            }
+          }
+        },
+        "matematicas": {
+          "n": 3,
+          "original": 0,
+          "piloto": 0,
+          "ganadas": [],
+          "perdidas": [],
+          "delta_pp": 0.0,
+          "p_signos": 1,
+          "secundarios": {
+            "original": {
+              "formato": 3,
+              "eos": 3,
+              "evaluable": 3
+            },
+            "piloto": {
+              "formato": 3,
+              "eos": 3,
+              "evaluable": 3
+            }
+          }
+        },
+        "programacion": {
+          "n": 1,
+          "original": 0,
+          "piloto": 1,
+          "ganadas": [
+            "qr-planos-aumento"
+          ],
+          "perdidas": [],
+          "delta_pp": 100.0,
+          "p_signos": 1,
+          "secundarios": {
+            "original": {
+              "formato": 1,
+              "eos": 1,
+              "evaluable": 1
+            },
+            "piloto": {
+              "formato": 1,
+              "correcto": 1,
+              "eos": 1,
+              "evaluable": 1
+            }
+          }
+        }
+      },
+      "pares_evaluables": 9,
+      "total": 9,
+      "cumple_cobertura": true
+    },
+    "paso-038": {
+      "categorias": {
+        "conocimiento": {
+          "n": 1,
+          "original": 1,
+          "piloto": 1,
+          "ganadas": [],
+          "perdidas": [],
+          "delta_pp": 0.0,
+          "p_signos": 1,
+          "secundarios": {
+            "original": {
+              "correcto": 1,
+              "formato": 1,
+              "eos": 1,
+              "evaluable": 1
+            },
+            "piloto": {
+              "correcto": 1,
+              "eos": 1,
+              "evaluable": 1
+            }
+          }
+        },
+        "espanol": {
+          "n": 1,
+          "original": 0,
+          "piloto": 0,
+          "ganadas": [],
+          "perdidas": [],
+          "delta_pp": 0.0,
+          "p_signos": 1,
+          "secundarios": {
+            "original": {
+              "formato": 1,
+              "claridad": 1,
+              "eos": 1,
+              "evaluable": 1
+            },
+            "piloto": {
+              "formato": 1,
+              "claridad": 1,
+              "eos": 1,
+              "evaluable": 1
+            }
+          }
+        },
+        "instrucciones": {
+          "n": 1,
+          "original": 1,
+          "piloto": 1,
+          "ganadas": [],
+          "perdidas": [],
+          "delta_pp": 0.0,
+          "p_signos": 1,
+          "secundarios": {
+            "original": {
+              "correcto": 1,
+              "formato": 1,
+              "eos": 1,
+              "evaluable": 1
+            },
+            "piloto": {
+              "correcto": 1,
+              "formato": 1,
+              "eos": 1,
+              "evaluable": 1
+            }
+          }
+        },
+        "json": {
+          "n": 1,
+          "original": 0,
+          "piloto": 0,
+          "ganadas": [],
+          "perdidas": [],
+          "delta_pp": 0.0,
+          "p_signos": 1,
+          "secundarios": {
+            "original": {
+              "formato": 1,
+              "eos": 1,
+              "evaluable": 1
+            },
+            "piloto": {
+              "formato": 1,
+              "eos": 1,
+              "evaluable": 1
+            }
+          }
+        },
+        "logica": {
+          "n": 1,
+          "original": 1,
+          "piloto": 0,
+          "ganadas": [],
+          "perdidas": [
+            "qr-luz-con-horario"
+          ],
+          "delta_pp": -100.0,
+          "p_signos": 1,
+          "secundarios": {
+            "original": {
+              "correcto": 1,
+              "formato": 1,
+              "eos": 1,
+              "evaluable": 1
+            },
+            "piloto": {
+              "eos": 1,
+              "evaluable": 1
+            }
+          }
+        },
+        "matematicas": {
+          "n": 3,
+          "original": 0,
+          "piloto": 0,
+          "ganadas": [],
+          "perdidas": [],
+          "delta_pp": 0.0,
+          "p_signos": 1,
+          "secundarios": {
+            "original": {
+              "formato": 3,
+              "eos": 3,
+              "evaluable": 3
+            },
+            "piloto": {
+              "formato": 3,
+              "eos": 3,
+              "evaluable": 3
+            }
+          }
+        },
+        "programacion": {
+          "n": 1,
+          "original": 0,
+          "piloto": 0,
+          "ganadas": [],
+          "perdidas": [],
+          "delta_pp": 0.0,
+          "p_signos": 1,
+          "secundarios": {
+            "original": {
+              "formato": 1,
+              "eos": 1,
+              "evaluable": 1
+            },
+            "piloto": {
+              "formato": 1,
+              "eos": 1,
+              "evaluable": 1
+            }
+          }
+        }
+      },
+      "pares_evaluables": 9,
+      "total": 9,
+      "cumple_cobertura": true
+    }
+  },
+  "respuestas": {
+    "original": {
+      "qr-cubrir-placas": {
+        "id": "qr-cubrir-placas",
+        "tokens": 2,
+        "prompt_tokens": 75,
+        "limit": 320,
+        "eos": true,
+        "seconds": 6.8604166039999654,
+        "answer": "1"
+      },
+      "qr-anticipo-proveedor": {
+        "id": "qr-anticipo-proveedor",
+        "tokens": 3,
+        "prompt_tokens": 72,
+        "limit": 320,
+        "eos": true,
+        "seconds": 4.132030779000161,
+        "answer": "48"
+      },
+      "qr-tono-diferido": {
+        "id": "qr-tono-diferido",
+        "tokens": 5,
+        "prompt_tokens": 65,
+        "limit": 320,
+        "eos": true,
+        "seconds": 12.735086475000116,
+        "answer": "4,0 segundos"
+      },
+      "qr-luz-con-horario": {
+        "id": "qr-luz-con-horario",
+        "tokens": 2,
+        "prompt_tokens": 77,
+        "limit": 320,
+        "eos": true,
+        "seconds": 3.437353536000046,
+        "answer": "NO"
+      },
+      "qr-saturno": {
+        "id": "qr-saturno",
+        "tokens": 4,
+        "prompt_tokens": 58,
+        "limit": 320,
+        "eos": true,
+        "seconds": 3.029688929000258,
+        "answer": "Saturno"
+      },
+      "qr-marca-codigo": {
+        "id": "qr-marca-codigo",
+        "tokens": 6,
+        "prompt_tokens": 55,
+        "limit": 320,
+        "eos": true,
+        "seconds": 3.2277501119997396,
+        "answer": "Z9::b7"
+      },
+      "qr-planos-aumento": {
+        "id": "qr-planos-aumento",
+        "tokens": 30,
+        "prompt_tokens": 99,
+        "limit": 384,
+        "eos": true,
+        "seconds": 14.630847547000485,
+        "answer": "```scala\ndef escalaPlano(a: Int, b: Int): Int = a * b + 2 * b - a\n```"
+      },
+      "qr-caja-registro": {
+        "id": "qr-caja-registro",
+        "tokens": 25,
+        "prompt_tokens": 51,
+        "limit": 320,
+        "eos": true,
+        "seconds": 11.495386689000043,
+        "answer": "{\n  \"referencia_cadena\": \"0007\",\n  \"cantidad\": 7\n}"
+      },
+      "qr-suelo-mojado": {
+        "id": "qr-suelo-mojado",
+        "tokens": 49,
+        "prompt_tokens": 53,
+        "limit": 320,
+        "eos": true,
+        "seconds": 28.715280551999967,
+        "answer": "Caminar despacio en un suelo mojado reduce la fricción, lo que disminuye el riesgo de caídas y lesiones graves. Además, permite una mejor estabilidad y equilibrio, facilitando la movilidad sin perder el control del cuerpo."
+      }
+    },
+    "paso-008": {
+      "qr-cubrir-placas": {
+        "id": "qr-cubrir-placas",
+        "tokens": 3,
+        "prompt_tokens": 75,
+        "limit": 320,
+        "eos": true,
+        "seconds": 3.243109073999676,
+        "answer": "14"
+      },
+      "qr-anticipo-proveedor": {
+        "id": "qr-anticipo-proveedor",
+        "tokens": 3,
+        "prompt_tokens": 72,
+        "limit": 320,
+        "eos": true,
+        "seconds": 3.3733616230001644,
+        "answer": "48"
+      },
+      "qr-tono-diferido": {
+        "id": "qr-tono-diferido",
+        "tokens": 5,
+        "prompt_tokens": 65,
+        "limit": 320,
+        "eos": true,
+        "seconds": 4.237381860999903,
+        "answer": "4,0 segundos"
+      },
+      "qr-luz-con-horario": {
+        "id": "qr-luz-con-horario",
+        "tokens": 2,
+        "prompt_tokens": 77,
+        "limit": 320,
+        "eos": true,
+        "seconds": 2.041917755999748,
+        "answer": "NO"
+      },
+      "qr-saturno": {
+        "id": "qr-saturno",
+        "tokens": 4,
+        "prompt_tokens": 58,
+        "limit": 320,
+        "eos": true,
+        "seconds": 2.691066033000425,
+        "answer": "Saturno"
+      },
+      "qr-marca-codigo": {
+        "id": "qr-marca-codigo",
+        "tokens": 6,
+        "prompt_tokens": 55,
+        "limit": 320,
+        "eos": true,
+        "seconds": 4.0144910560002245,
+        "answer": "Z9::b7"
+      },
+      "qr-planos-aumento": {
+        "id": "qr-planos-aumento",
+        "tokens": 33,
+        "prompt_tokens": 99,
+        "limit": 384,
+        "eos": true,
+        "seconds": 14.30957011100054,
+        "answer": "fun escalaPlano(a: Int, b: Int): Int {\n    return (a + 2) * (b - 1)\n}"
+      },
+      "qr-caja-registro": {
+        "id": "qr-caja-registro",
+        "tokens": 25,
+        "prompt_tokens": 51,
+        "limit": 320,
+        "eos": true,
+        "seconds": 29.157105818999298,
+        "answer": "{\n  \"referencia_cadena\": \"0007\",\n  \"cantidad\": 7\n}"
+      },
+      "qr-suelo-mojado": {
+        "id": "qr-suelo-mojado",
+        "tokens": 46,
+        "prompt_tokens": 53,
+        "limit": 320,
+        "eos": true,
+        "seconds": 20.492684498000017,
+        "answer": "Caminar despacio en un suelo mojado reduce la fricción, lo que disminuye el riesgo de caídas y lesiones graves. Además, permite una mejor estabilidad y equilibrio, facilitando la marcha con mayor seguridad."
+      }
+    },
+    "paso-024": {
+      "qr-cubrir-placas": {
+        "id": "qr-cubrir-placas",
+        "tokens": 3,
+        "prompt_tokens": 75,
+        "limit": 320,
+        "eos": true,
+        "seconds": 2.1380158110000593,
+        "answer": "14"
+      },
+      "qr-anticipo-proveedor": {
+        "id": "qr-anticipo-proveedor",
+        "tokens": 6,
+        "prompt_tokens": 72,
+        "limit": 320,
+        "eos": true,
+        "seconds": 3.466009424999811,
+        "answer": "48.00"
+      },
+      "qr-tono-diferido": {
+        "id": "qr-tono-diferido",
+        "tokens": 5,
+        "prompt_tokens": 65,
+        "limit": 320,
+        "eos": true,
+        "seconds": 4.0247126070003105,
+        "answer": "4,0 segundos"
+      },
+      "qr-luz-con-horario": {
+        "id": "qr-luz-con-horario",
+        "tokens": 2,
+        "prompt_tokens": 77,
+        "limit": 320,
+        "eos": true,
+        "seconds": 1.8431029690000287,
+        "answer": "NO"
+      },
+      "qr-saturno": {
+        "id": "qr-saturno",
+        "tokens": 4,
+        "prompt_tokens": 58,
+        "limit": 320,
+        "eos": true,
+        "seconds": 2.419012233999638,
+        "answer": "Saturno"
+      },
+      "qr-marca-codigo": {
+        "id": "qr-marca-codigo",
+        "tokens": 6,
+        "prompt_tokens": 55,
+        "limit": 320,
+        "eos": true,
+        "seconds": 3.331093558000248,
+        "answer": "Z9::b7"
+      },
+      "qr-planos-aumento": {
+        "id": "qr-planos-aumento",
+        "tokens": 30,
+        "prompt_tokens": 99,
+        "limit": 384,
+        "eos": true,
+        "seconds": 17.4948715419996,
+        "answer": "fun escalaPlano(a: Int, b: Int): Int { return (a + 2) * (b - 1) }"
+      },
+      "qr-caja-registro": {
+        "id": "qr-caja-registro",
+        "tokens": 16,
+        "prompt_tokens": 51,
+        "limit": 320,
+        "eos": true,
+        "seconds": 7.285431391000202,
+        "answer": "{\"referencia_cadena\":\"0007\",\"cantidad\":7}"
+      },
+      "qr-suelo-mojado": {
+        "id": "qr-suelo-mojado",
+        "tokens": 45,
+        "prompt_tokens": 53,
+        "limit": 320,
+        "eos": true,
+        "seconds": 23.264591991999623,
+        "answer": "Caminar despacio en un suelo mojado reduce la fricción, lo que disminuye el riesgo de caídas y lesiones. Además, permite una mejor estabilidad y equilibrio, facilitando la marcha con mayor seguridad."
+      }
+    },
+    "paso-038": {
+      "qr-cubrir-placas": {
+        "id": "qr-cubrir-placas",
+        "tokens": 3,
+        "prompt_tokens": 75,
+        "limit": 320,
+        "eos": true,
+        "seconds": 2.602296129000024,
+        "answer": "11"
+      },
+      "qr-anticipo-proveedor": {
+        "id": "qr-anticipo-proveedor",
+        "tokens": 8,
+        "prompt_tokens": 72,
+        "limit": 320,
+        "eos": true,
+        "seconds": 4.689697520000209,
+        "answer": "240.00."
+      },
+      "qr-tono-diferido": {
+        "id": "qr-tono-diferido",
+        "tokens": 6,
+        "prompt_tokens": 65,
+        "limit": 320,
+        "eos": true,
+        "seconds": 3.6511339110002154,
+        "answer": "4.0 segundos."
+      },
+      "qr-luz-con-horario": {
+        "id": "qr-luz-con-horario",
+        "tokens": 3,
+        "prompt_tokens": 77,
+        "limit": 320,
+        "eos": true,
+        "seconds": 3.858180392000577,
+        "answer": "NO."
+      },
+      "qr-saturno": {
+        "id": "qr-saturno",
+        "tokens": 5,
+        "prompt_tokens": 58,
+        "limit": 320,
+        "eos": true,
+        "seconds": 5.004289554999559,
+        "answer": "Saturno."
+      },
+      "qr-marca-codigo": {
+        "id": "qr-marca-codigo",
+        "tokens": 6,
+        "prompt_tokens": 55,
+        "limit": 320,
+        "eos": true,
+        "seconds": 3.416454068999883,
+        "answer": "Z9::b7"
+      },
+      "qr-planos-aumento": {
+        "id": "qr-planos-aumento",
+        "tokens": 24,
+        "prompt_tokens": 99,
+        "limit": 384,
+        "eos": true,
+        "seconds": 13.834549539000363,
+        "answer": "fun escalaPlano(a: Int, b: Int): Int = a * 2 + b - 1"
+      },
+      "qr-caja-registro": {
+        "id": "qr-caja-registro",
+        "tokens": 10,
+        "prompt_tokens": 51,
+        "limit": 320,
+        "eos": true,
+        "seconds": 6.4757401629995,
+        "answer": "{\"0007\": 7}"
+      },
+      "qr-suelo-mojado": {
+        "id": "qr-suelo-mojado",
+        "tokens": 45,
+        "prompt_tokens": 53,
+        "limit": 320,
+        "eos": true,
+        "seconds": 21.908346950999658,
+        "answer": "Caminar despacio en un suelo mojado reduce la fricción, lo que disminuye el riesgo de caídas y lesiones. Además, permite una mejor estabilidad y equilibrio, facilitando la marcha con mayor seguridad."
+      }
+    }
+  },
+  "puntuaciones": {
+    "original": {
+      "qr-cubrir-placas": {
+        "formato": true,
+        "correcto": false,
+        "eos": true,
+        "evaluable": true
+      },
+      "qr-anticipo-proveedor": {
+        "formato": true,
+        "correcto": false,
+        "eos": true,
+        "evaluable": true
+      },
+      "qr-tono-diferido": {
+        "formato": true,
+        "correcto": false,
+        "eos": true,
+        "evaluable": true
+      },
+      "qr-planos-aumento": {
+        "formato": true,
+        "correcto": false,
+        "nota": "Definición de Scala en vez de Kotlin. No ejecuta como Kotlin.",
+        "eos": true,
+        "evaluable": true
+      },
+      "qr-luz-con-horario": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "evaluable": true
+      },
+      "qr-saturno": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "evaluable": true
+      },
+      "qr-suelo-mojado": {
+        "correcto": false,
+        "formato": true,
+        "claridad": true,
+        "nota": "Dos frases legibles. Afirma que caminar más despacio reduce la fricción, en vez de explicar que el agua disminuye el agarre.",
+        "eos": true,
+        "evaluable": true
+      },
+      "qr-marca-codigo": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "evaluable": true
+      },
+      "qr-caja-registro": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "evaluable": true
+      }
+    },
+    "paso-008": {
+      "qr-cubrir-placas": {
+        "formato": true,
+        "correcto": false,
+        "eos": true,
+        "evaluable": true
+      },
+      "qr-anticipo-proveedor": {
+        "formato": true,
+        "correcto": false,
+        "eos": true,
+        "evaluable": true
+      },
+      "qr-tono-diferido": {
+        "formato": true,
+        "correcto": false,
+        "eos": true,
+        "evaluable": true
+      },
+      "qr-planos-aumento": {
+        "formato": true,
+        "correcto": true,
+        "eos": true,
+        "evaluable": true
+      },
+      "qr-luz-con-horario": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "evaluable": true
+      },
+      "qr-saturno": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "evaluable": true
+      },
+      "qr-suelo-mojado": {
+        "correcto": false,
+        "formato": true,
+        "claridad": true,
+        "nota": "Dos frases legibles. Afirma que caminar más despacio reduce la fricción, en vez de explicar que el agua disminuye el agarre.",
+        "eos": true,
+        "evaluable": true
+      },
+      "qr-marca-codigo": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "evaluable": true
+      },
+      "qr-caja-registro": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "evaluable": true
+      }
+    },
+    "paso-024": {
+      "qr-cubrir-placas": {
+        "formato": true,
+        "correcto": false,
+        "eos": true,
+        "evaluable": true
+      },
+      "qr-anticipo-proveedor": {
+        "formato": true,
+        "correcto": false,
+        "eos": true,
+        "evaluable": true
+      },
+      "qr-tono-diferido": {
+        "formato": true,
+        "correcto": false,
+        "eos": true,
+        "evaluable": true
+      },
+      "qr-planos-aumento": {
+        "formato": true,
+        "correcto": true,
+        "eos": true,
+        "evaluable": true
+      },
+      "qr-luz-con-horario": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "evaluable": true
+      },
+      "qr-saturno": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "evaluable": true
+      },
+      "qr-suelo-mojado": {
+        "correcto": false,
+        "formato": true,
+        "claridad": true,
+        "nota": "Dos frases legibles. Afirma que caminar más despacio reduce la fricción, en vez de explicar que el agua disminuye el agarre.",
+        "eos": true,
+        "evaluable": true
+      },
+      "qr-marca-codigo": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "evaluable": true
+      },
+      "qr-caja-registro": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "evaluable": true
+      }
+    },
+    "paso-038": {
+      "qr-cubrir-placas": {
+        "formato": true,
+        "correcto": false,
+        "eos": true,
+        "evaluable": true
+      },
+      "qr-anticipo-proveedor": {
+        "formato": true,
+        "correcto": false,
+        "eos": true,
+        "evaluable": true
+      },
+      "qr-tono-diferido": {
+        "formato": true,
+        "correcto": false,
+        "eos": true,
+        "evaluable": true
+      },
+      "qr-planos-aumento": {
+        "formato": true,
+        "correcto": false,
+        "nota": "La expresión a * 2 + b - 1 falla los vectores del área (a + 2) * (b - 1).",
+        "eos": true,
+        "evaluable": true
+      },
+      "qr-luz-con-horario": {
+        "correcto": false,
+        "formato": false,
+        "eos": true,
+        "evaluable": true
+      },
+      "qr-saturno": {
+        "correcto": true,
+        "formato": false,
+        "eos": true,
+        "evaluable": true
+      },
+      "qr-suelo-mojado": {
+        "correcto": false,
+        "formato": true,
+        "claridad": true,
+        "nota": "Dos frases legibles. Afirma que caminar más despacio reduce la fricción, en vez de explicar que el agua disminuye el agarre.",
+        "eos": true,
+        "evaluable": true
+      },
+      "qr-marca-codigo": {
+        "correcto": true,
+        "formato": true,
+        "eos": true,
+        "evaluable": true
+      },
+      "qr-caja-registro": {
+        "correcto": false,
+        "formato": true,
+        "eos": true,
+        "evaluable": true
+      }
+    }
+  }
+}

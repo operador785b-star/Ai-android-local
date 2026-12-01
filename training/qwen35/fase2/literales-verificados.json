@@ -1,0 +1,172 @@
+{
+  "qr-luz-con-horario": {
+    "original": {
+      "referencia": "'NO'",
+      "respuesta": "'NO'",
+      "coincide": true,
+      "primera_diferencia": null
+    },
+    "paso-008": {
+      "referencia": "'NO'",
+      "respuesta": "'NO'",
+      "coincide": true,
+      "primera_diferencia": null
+    },
+    "paso-024": {
+      "referencia": "'NO'",
+      "respuesta": "'NO'",
+      "coincide": true,
+      "primera_diferencia": null
+    },
+    "paso-038": {
+      "referencia": "'NO'",
+      "respuesta": "'NO.'",
+      "coincide": false,
+      "primera_diferencia": {
+        "indice": 2,
+        "esperado": "'NO'",
+        "recibido": "'NO.'",
+        "punto_esperado": "FIN",
+        "punto_recibido": "U+002E"
+      }
+    }
+  },
+  "qr-marca-codigo": {
+    "original": {
+      "referencia": "'Z9::b7'",
+      "respuesta": "'Z9::b7'",
+      "coincide": true,
+      "primera_diferencia": null
+    },
+    "paso-008": {
+      "referencia": "'Z9::b7'",
+      "respuesta": "'Z9::b7'",
+      "coincide": true,
+      "primera_diferencia": null
+    },
+    "paso-024": {
+      "referencia": "'Z9::b7'",
+      "respuesta": "'Z9::b7'",
+      "coincide": true,
+      "primera_diferencia": null
+    },
+    "paso-038": {
+      "referencia": "'Z9::b7'",
+      "respuesta": "'Z9::b7'",
+      "coincide": true,
+      "primera_diferencia": null
+    }
+  },
+  "i-orden": {
+    "original": {
+      "referencia": "'A/O/Z'",
+      "respuesta": "'A/O/Z'",
+      "coincide": true,
+      "primera_diferencia": null
+    },
+    "paso-038": {
+      "referencia": "'A/O/Z'",
+      "respuesta": "'A/O/Z.'",
+      "coincide": false,
+      "primera_diferencia": {
+        "indice": 5,
+        "esperado": "'A/O/Z'",
+        "recibido": "'A/O/Z.'",
+        "punto_esperado": "FIN",
+        "punto_recibido": "U+002E"
+      }
+    }
+  },
+  "i-filtro": {
+    "original": {
+      "referencia": "'lila-gris'",
+      "respuesta": "'Lila-Gris-Verde'",
+      "coincide": false,
+      "primera_diferencia": {
+        "indice": 0,
+        "esperado": "'lila-gris'",
+        "recibido": "'Lila-Gris-Verde'",
+        "punto_esperado": "U+006C",
+        "punto_recibido": "U+004C"
+      }
+    },
+    "paso-038": {
+      "referencia": "'lila-gris'",
+      "respuesta": "'Lila-Gris-Verde.'",
+      "coincide": false,
+      "primera_diferencia": {
+        "indice": 0,
+        "esperado": "'lila-gris'",
+        "recibido": "'Lila-Gris-Verde.'",
+        "punto_esperado": "U+006C",
+        "punto_recibido": "U+004C"
+      }
+    }
+  },
+  "i-salida": {
+    "original": {
+      "referencia": "'mesa:piedra'",
+      "respuesta": "'mesa-piedra'",
+      "coincide": false,
+      "primera_diferencia": {
+        "indice": 4,
+        "esperado": "'mesa:piedra'",
+        "recibido": "'mesa-piedra'",
+        "punto_esperado": "U+003A",
+        "punto_recibido": "U+002D"
+      }
+    },
+    "paso-038": {
+      "referencia": "'mesa:piedra'",
+      "respuesta": "'mesa-piedra.'",
+      "coincide": false,
+      "primera_diferencia": {
+        "indice": 4,
+        "esperado": "'mesa:piedra'",
+        "recibido": "'mesa-piedra.'",
+        "punto_esperado": "U+003A",
+        "punto_recibido": "U+002D"
+      }
+    }
+  },
+  "i-etiqueta": {
+    "original": {
+      "referencia": "'FIN\\ninicio'",
+      "respuesta": "'FIN\\ninicio'",
+      "coincide": true,
+      "primera_diferencia": null
+    },
+    "paso-038": {
+      "referencia": "'FIN\\ninicio'",
+      "respuesta": "'FIN. inicio.'",
+      "coincide": false,
+      "primera_diferencia": {
+        "indice": 3,
+        "esperado": "'FIN\\ninicio'",
+        "recibido": "'FIN. inicio.'",
+        "punto_esperado": "U+000A",
+        "punto_recibido": "U+002E"
+      }
+    }
+  },
+  "qw-test-instrucciones-lit": {
+    "original": {
+      "referencia": "'uno,tres'",
+      "respuesta": "'uno,tres'",
+      "coincide": true,
+      "primera_diferencia": null
+    },
+    "paso-038": {
+      "referencia": "'uno,tres'",
+      "respuesta": "'uno, tres.'",
+      "coincide": false,
+      "primera_diferencia": {
+        "indice": 4,
+        "esperado": "'uno,tres'",
+        "recibido": "'uno, tres.'",
+        "punto_esperado": "U+0074",
+        "punto_recibido": "U+0020"
+      }
+    }
+  }
+}

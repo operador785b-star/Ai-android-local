@@ -1,0 +1,39 @@
+name: Qwen3.5-2B · banco independiente
+on:
+  workflow_dispatch:
+  push:
+    branches: [inferencia-local]
+    paths: [training/qwen35/lanzamiento.json]
+permissions:
+  contents: read
+jobs:
+  cpu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: [0,1,2,3]
+    env:
+      PARTE: ${{ matrix.parte }}
+      HF_HUB_DISABLE_XET: '1'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar el entorno CPU
+        run: |
+          echo "HF_HOME=$RUNNER_TEMP/hub" >> "$GITHUB_ENV"
+          pip install 'torch==2.14.1+cpu' --index-url https://download.pytorch.org/whl/cpu
+          pip install -r training/lfm3/requirements-conversion.txt accelerate==1.15.0 huggingface-hub==2.3.0 safetensors==0.8.0 jinja2==3.1.6 peft==0.21.2
+          pip check
+      - name: Inferir solamente con Qwen3.5-2B
+        run: python training/qwen35/evaluar.py "$RUNNER_TEMP/informe/qwen.json" --parte "$PARTE" --partes 4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qwen35-original-${{ matrix.parte }}
+          path: ${{ runner.temp }}/informe
+          retention-days: 30

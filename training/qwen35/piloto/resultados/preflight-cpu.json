@@ -1,0 +1,59 @@
+{
+  "dispositivo": "cpu",
+  "pesos": "sintéticos en prueba de gradientes",
+  "configuracion_oficial": {
+    "lineal": 18,
+    "completa": 6,
+    "modulos_lora": 24,
+    "parametros_lora": 1179648,
+    "proyecciones": [
+      "model.language_model.layers.12.linear_attn.out_proj",
+      "model.language_model.layers.12.mlp.down_proj",
+      "model.language_model.layers.13.linear_attn.out_proj",
+      "model.language_model.layers.13.mlp.down_proj",
+      "model.language_model.layers.14.linear_attn.out_proj",
+      "model.language_model.layers.14.mlp.down_proj",
+      "model.language_model.layers.15.mlp.down_proj",
+      "model.language_model.layers.15.self_attn.o_proj",
+      "model.language_model.layers.16.linear_attn.out_proj",
+      "model.language_model.layers.16.mlp.down_proj",
+      "model.language_model.layers.17.linear_attn.out_proj",
+      "model.language_model.layers.17.mlp.down_proj",
+      "model.language_model.layers.18.linear_attn.out_proj",
+      "model.language_model.layers.18.mlp.down_proj",
+      "model.language_model.layers.19.mlp.down_proj",
+      "model.language_model.layers.19.self_attn.o_proj",
+      "model.language_model.layers.20.linear_attn.out_proj",
+      "model.language_model.layers.20.mlp.down_proj",
+      "model.language_model.layers.21.linear_attn.out_proj",
+      "model.language_model.layers.21.mlp.down_proj",
+      "model.language_model.layers.22.linear_attn.out_proj",
+      "model.language_model.layers.22.mlp.down_proj",
+      "model.language_model.layers.23.mlp.down_proj",
+      "model.language_model.layers.23.self_attn.o_proj"
+    ]
+  },
+  "longitudes": {
+    "train": {
+      "filas": 151,
+      "max_tokens": 166,
+      "min_supervision": 4
+    },
+    "validation": {
+      "filas": 35,
+      "max_tokens": 120,
+      "min_supervision": 9
+    }
+  },
+  "prueba": {
+    "pasos": 1,
+    "gradiente_previo": 0.737504243850708,
+    "gradiente": 0.5753472447395325,
+    "perdida": 4.906635046005249,
+    "validacion_restaurada": 4.9063379764556885,
+    "pesos_base_congelados": true,
+    "restauracion_exacta": true,
+    "fusion_verificada": true,
+    "cache_generacion": true
+  }
+}

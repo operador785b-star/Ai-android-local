@@ -1,0 +1,28 @@
+{
+  "base": {
+    "matematicas": 0,
+    "logica": 0,
+    "conocimiento": 0,
+    "instrucciones": 1,
+    "json": 0,
+    "csv": 0,
+    "markdown": 2,
+    "programacion": 3,
+    "incertidumbre": 2,
+    "espanol": 2
+  },
+  "candidate": {
+    "matematicas": 0,
+    "logica": 0,
+    "conocimiento": 0,
+    "instrucciones": 1,
+    "json": 0,
+    "csv": 0,
+    "markdown": 2,
+    "programacion": 3,
+    "incertidumbre": 2,
+    "espanol": 2
+  },
+  "advances_to_manual_review": false,
+  "regressions": []
+}

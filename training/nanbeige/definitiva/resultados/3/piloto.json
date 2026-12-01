@@ -1,0 +1,96 @@
+{
+  "revision": "b82e54bd609793562a75cbf9337970a93369eab5",
+  "suite": "a6ae21ea84a20533507a2f16997650e9d82a67936db44cf189863dd8444f473a",
+  "system": "Eres IA Local. Responde en español y respeta el formato solicitado.",
+  "backend": "transformers",
+  "transformers": "4.45.1",
+  "torch": "2.14.1+cpu",
+  "peft": "0.13.2",
+  "dtype": "bfloat16",
+  "parte": 3,
+  "partes": 8,
+  "threads": 4,
+  "device": "cpu",
+  "sampling": "greedy",
+  "use_cache": true,
+  "enable_thinking": false,
+  "preserve_thinking": false,
+  "eos": 166101,
+  "pad": 0,
+  "cases": [
+    {
+      "id": "m-festival",
+      "tokens": 3,
+      "prompt_tokens": 91,
+      "limit": 320,
+      "eos": true,
+      "seconds": 57.817414478000046,
+      "answer": "25"
+    },
+    {
+      "id": "m-comision",
+      "tokens": 12,
+      "prompt_tokens": 84,
+      "limit": 320,
+      "eos": true,
+      "seconds": 59.570266017999984,
+      "answer": "La comisión total es 118 soles."
+    },
+    {
+      "id": "m-caja",
+      "tokens": 18,
+      "prompt_tokens": 85,
+      "limit": 320,
+      "eos": true,
+      "seconds": 64.61151936199985,
+      "answer": "36 pesos / 0.8 = 45 pesos reunidos"
+    },
+    {
+      "id": "p-lote",
+      "tokens": 276,
+      "prompt_tokens": 104,
+      "limit": 384,
+      "eos": true,
+      "seconds": 278.013181412,
+      "answer": "```javascript\nfunction nblite(a, b) { return a.filter(x => x !== b).length; }\n```\n\n**Explicación:**\n- `a` representa el array de paneles de una caja.\n- `b` es el panel a rechazar (al menos uno, `b >= 1`).\n- `a.filter(x => x !== b)` elimina el panel especificado (`b`) de cada caja.\n- `.length` devuelve el **número de paneles utilizables** restantes.\n- La expresión aritmética de retorno es única: `a.filter(x => x !== b).length`.\n\n⚠️ **Nota importante:** La función retorna el *número* de paneles utilizables (un valor numérico), no el array de paneles mismos. Si el requerimiento busca devolver el array de paneles restantes en una única expresión aritmética, eso es técnicamente incompatible con el concepto de \"expresión aritmética de retorno\" (la aritmética opera sobre valores numéricos). La solución proporcionada cumple estrictamente con la restricción solicitada."
+    },
+    {
+      "id": "p-temporal",
+      "tokens": 161,
+      "prompt_tokens": 106,
+      "limit": 384,
+      "eos": true,
+      "seconds": 185.9922993570001,
+      "answer": "```python\ndef nbtemporal(a, b):\n    return 2 * (a - b) + 2\n```\n\n**Explicación:**\n- **Diferencia entre `a` y `b`**: `a - b`\n- **Ajuste de 2 unidades**: `+ 2` agregado al resultado de la diferencia\n- **Formato solicitado**: Única expresión aritmética en el retorno, sin estructuras adicionales.\n\nLa fórmula corregida combina ambos requisitos en una sola expresión: multiplica la diferencia por 2 y suma el ajuste constante de 2 unidades. 🔄✨"
+    },
+    {
+      "id": "l-tripla",
+      "tokens": 157,
+      "prompt_tokens": 63,
+      "limit": 320,
+      "eos": true,
+      "seconds": 153.04451597399998,
+      "answer": "Para resolver la pregunta, analizamos las relaciones dadas:\n\n1. **\"La clave A es mayor que B\"**: Esto implica que **A > B**.\n2. **\"C es menor que B\"**: Esto implica que **C < B**.\n\nAhora, comparamos todas las letras:\n- Como **C < B** y **A > B**, entonces **C < B < A**.\n\nPor lo tanto, la orden de las letras de menor a mayor es: **C < B < A**.\n\n✅ **La menor letra es C.**\n\n---\n\n**Respuesta final:**  \n**C** es la menor. 🔑"
+    },
+    {
+      "id": "h-sangre",
+      "tokens": 7,
+      "prompt_tokens": 65,
+      "limit": 320,
+      "eos": true,
+      "seconds": 44.158376637999936,
+      "answer": "Glóbulos rojos"
+    },
+    {
+      "id": "i-etiqueta",
+      "tokens": 4,
+      "prompt_tokens": 60,
+      "limit": 320,
+      "eos": true,
+      "seconds": 38.843683703999886,
+      "answer": "FIN\ninicio"
+    }
+  ],
+  "adapter_sha256": "495bc04d4646cb88987c7edc2c51a747c650d426e859b2123923ea7603a3896a",
+  "peak_rss_kib": 8170332
+}

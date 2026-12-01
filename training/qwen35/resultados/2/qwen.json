@@ -1,0 +1,173 @@
+{
+  "model": "Qwen/Qwen3.5-2B",
+  "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "weights_sha256": "aa33250c4fc64891ddfaba3a314fd9542ea371843c387178b425fbcc5ed680b1",
+  "suite": "a6ae21ea84a20533507a2f16997650e9d82a67936db44cf189863dd8444f473a",
+  "system": "Eres IA Local. Responde en español y respeta el formato solicitado.",
+  "backend": "transformers",
+  "transformers": "5.20.2",
+  "torch": "2.14.1+cpu",
+  "dtype": "bfloat16",
+  "parte": 2,
+  "partes": 4,
+  "threads": 4,
+  "device": "cpu",
+  "sampling": "greedy",
+  "use_cache": true,
+  "enable_thinking": false,
+  "preserve_thinking": false,
+  "eos": [
+    248046,
+    248044
+  ],
+  "pad": 248044,
+  "cpu": "Intel(R) Xeon(R) 6975P-C",
+  "architecture": "x86_64",
+  "cases": [
+    {
+      "id": "m-bomba",
+      "tokens": 6,
+      "prompt_tokens": 82,
+      "limit": 320,
+      "eos": true,
+      "seconds": 1.6633700279999886,
+      "answer": "31 litros por minuto"
+    },
+    {
+      "id": "m-cambio",
+      "tokens": 6,
+      "prompt_tokens": 76,
+      "limit": 320,
+      "eos": true,
+      "seconds": 1.4855520039999988,
+      "answer": "350 soles"
+    },
+    {
+      "id": "m-medicion",
+      "tokens": 3,
+      "prompt_tokens": 86,
+      "limit": 320,
+      "eos": true,
+      "seconds": 0.8893672619999933,
+      "answer": "13"
+    },
+    {
+      "id": "m-peso",
+      "tokens": 5,
+      "prompt_tokens": 76,
+      "limit": 320,
+      "eos": true,
+      "seconds": 1.294614640000006,
+      "answer": "150 g"
+    },
+    {
+      "id": "m-tarro",
+      "tokens": 4,
+      "prompt_tokens": 79,
+      "limit": 320,
+      "eos": true,
+      "seconds": 1.0816240989999955,
+      "answer": "125"
+    },
+    {
+      "id": "p-centilitros",
+      "tokens": 24,
+      "prompt_tokens": 85,
+      "limit": 384,
+      "eos": true,
+      "seconds": 5.527643339999997,
+      "answer": "fun nbcentilitros(a: Int, b: Int): Int = a * 100 + b"
+    },
+    {
+      "id": "p-marco",
+      "tokens": 20,
+      "prompt_tokens": 79,
+      "limit": 384,
+      "eos": true,
+      "seconds": 4.639165649999995,
+      "answer": "def nbmarco(a, b):\n    return 2 * (a + b)"
+    },
+    {
+      "id": "p-edicion",
+      "tokens": 20,
+      "prompt_tokens": 88,
+      "limit": 384,
+      "eos": true,
+      "seconds": 4.571826427999994,
+      "answer": "function nbedicion(a, b) {\n  return -3 * b;\n}"
+    },
+    {
+      "id": "p-cronometro",
+      "tokens": 28,
+      "prompt_tokens": 83,
+      "limit": 384,
+      "eos": true,
+      "seconds": 6.321491874999992,
+      "answer": "fun nbcronometro(a: Int, b: Int): Int {\n    return a * 60 * b\n}"
+    },
+    {
+      "id": "l-sello",
+      "tokens": 2,
+      "prompt_tokens": 72,
+      "limit": 320,
+      "eos": true,
+      "seconds": 0.6539575320000068,
+      "answer": "NO"
+    },
+    {
+      "id": "l-reserva",
+      "tokens": 2,
+      "prompt_tokens": 67,
+      "limit": 320,
+      "eos": true,
+      "seconds": 0.6641008309999847,
+      "answer": "NO"
+    },
+    {
+      "id": "h-saturno",
+      "tokens": 4,
+      "prompt_tokens": 51,
+      "limit": 320,
+      "eos": true,
+      "seconds": 1.00870689300001,
+      "answer": "Júpiter"
+    },
+    {
+      "id": "h-huso",
+      "tokens": 6,
+      "prompt_tokens": 52,
+      "limit": 320,
+      "eos": true,
+      "seconds": 1.3862497340000175,
+      "answer": "Océano Pacífico"
+    },
+    {
+      "id": "t-precio",
+      "tokens": 28,
+      "prompt_tokens": 60,
+      "limit": 320,
+      "eos": true,
+      "seconds": 6.073068086999996,
+      "answer": "| fruta | precio |\n| :--- | :--- |\n| mango | 4 |\n| pera | 7 |"
+    },
+    {
+      "id": "i-salida",
+      "tokens": 6,
+      "prompt_tokens": 64,
+      "limit": 320,
+      "eos": true,
+      "seconds": 1.62461549599999,
+      "answer": "mesa-piedra"
+    },
+    {
+      "id": "e-frio",
+      "tokens": 57,
+      "prompt_tokens": 52,
+      "limit": 320,
+      "eos": true,
+      "seconds": 12.160657813,
+      "answer": "Un abrigo seco ayuda porque su tejido no absorbe el calor corporal, manteniendo la temperatura interna estable. Además, al no estar húmedo, evita que el frío penetre en la piel y genere el efecto de enfriamiento que causan los materiales mojados."
+    }
+  ],
+  "peak_rss_kib": 4733108
+}

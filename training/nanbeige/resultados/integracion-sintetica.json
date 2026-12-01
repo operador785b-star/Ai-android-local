@@ -1,0 +1,11 @@
+{
+  "architecture": "NanbeigeForCausalLM",
+  "loops": 2,
+  "training_rows": 23,
+  "validation_rows": 6,
+  "max_tokens": 120,
+  "grad_norm": 0.013213214464485645,
+  "adapter_restore": "exact",
+  "merged": "BF16 tolerance 0.02",
+  "synthetic": true
+}

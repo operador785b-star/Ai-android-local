@@ -1,0 +1,166 @@
+{
+  "historico": {
+    "original": {
+      "programacion-28": {
+        "criterio_original": true,
+        "ejecuta": true
+      },
+      "programacion-29": {
+        "criterio_original": false,
+        "ejecuta": false
+      },
+      "programacion-30": {
+        "criterio_original": true,
+        "ejecuta": true
+      },
+      "programacion-31": {
+        "criterio_original": true,
+        "ejecuta": true
+      }
+    },
+    "paso6": {
+      "programacion-28": {
+        "criterio_original": true,
+        "ejecuta": true
+      },
+      "programacion-29": {
+        "criterio_original": false,
+        "ejecuta": false
+      },
+      "programacion-30": {
+        "criterio_original": true,
+        "ejecuta": true
+      },
+      "programacion-31": {
+        "criterio_original": true,
+        "ejecuta": true
+      }
+    },
+    "paso12": {
+      "programacion-28": {
+        "criterio_original": true,
+        "ejecuta": true
+      },
+      "programacion-29": {
+        "criterio_original": false,
+        "ejecuta": false
+      },
+      "programacion-30": {
+        "criterio_original": true,
+        "ejecuta": true
+      },
+      "programacion-31": {
+        "criterio_original": true,
+        "ejecuta": true
+      }
+    },
+    "B": {
+      "programacion-28": {
+        "criterio_original": true,
+        "ejecuta": true
+      },
+      "programacion-29": {
+        "criterio_original": false,
+        "ejecuta": false
+      },
+      "programacion-30": {
+        "criterio_original": true,
+        "ejecuta": true
+      },
+      "programacion-31": {
+        "criterio_original": true,
+        "ejecuta": true
+      }
+    },
+    "A": {
+      "programacion-28": {
+        "criterio_original": true,
+        "ejecuta": true
+      },
+      "programacion-29": {
+        "criterio_original": false,
+        "ejecuta": false
+      },
+      "programacion-30": {
+        "criterio_original": true,
+        "ejecuta": true
+      },
+      "programacion-31": {
+        "criterio_original": true,
+        "ejecuta": true
+      }
+    }
+  },
+  "nuevas": {
+    "original": {
+      "py-coste": {
+        "criterio_original": false,
+        "ejecuta": true
+      },
+      "kt-siglo": {
+        "criterio_original": false,
+        "ejecuta": true
+      },
+      "js-cambio": {
+        "criterio_original": false,
+        "ejecuta": false
+      }
+    },
+    "paso6": {
+      "py-coste": {
+        "criterio_original": true,
+        "ejecuta": true
+      },
+      "kt-siglo": {
+        "criterio_original": true,
+        "ejecuta": true
+      },
+      "js-cambio": {
+        "criterio_original": false,
+        "ejecuta": false
+      }
+    },
+    "paso12": {
+      "py-coste": {
+        "criterio_original": true,
+        "ejecuta": true
+      },
+      "kt-siglo": {
+        "criterio_original": true,
+        "ejecuta": true
+      },
+      "js-cambio": {
+        "criterio_original": false,
+        "ejecuta": false
+      }
+    },
+    "B": {
+      "py-coste": {
+        "criterio_original": false,
+        "ejecuta": true
+      },
+      "kt-siglo": {
+        "criterio_original": true,
+        "ejecuta": true
+      },
+      "js-cambio": {
+        "criterio_original": false,
+        "ejecuta": false
+      }
+    },
+    "A": {
+      "py-coste": {
+        "criterio_original": true,
+        "ejecuta": true
+      },
+      "kt-siglo": {
+        "criterio_original": true,
+        "ejecuta": true
+      },
+      "js-cambio": {
+        "criterio_original": false,
+        "ejecuta": false
+      }
+    }
+  }
+}

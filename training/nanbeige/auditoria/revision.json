@@ -1,0 +1,66 @@
+{
+  "archivo-760bb598a592": {
+    "nota": "Corrige explícitamente al final la conversión decimal tras empezar con un resultado erróneo.",
+    "valor": "900 MB"
+  },
+  "archivo-b0eaf1670540": {
+    "nota": "Usa 1.024 MB/GB pese a la condición decimal. La corrección final conserva el factor equivocado.",
+    "valor": "921,6 MB"
+  },
+  "derrame-eb3e1d25a88a": {
+    "nota": "Suma lo extraído y lo añadido y pierde el volumen inicial.",
+    "valor": "155 ml"
+  },
+  "derrame-f32b971afced": {
+    "nota": "Suma lo extraído y lo añadido y pierde el volumen inicial.",
+    "valor": "155 ml"
+  },
+  "insignias-d62025528f3b": {
+    "nota": "Rectifica 70 y añade las nueve pendientes. El resultado definitivo es 79.",
+    "valor": "79 insignias"
+  },
+  "insignias-e95d6ed10bc1": {
+    "nota": "Identifica las nueve pendientes y las omite del resultado.",
+    "valor": "70 insignias"
+  },
+  "js-desnivel-f90394aa45fa": {
+    "nota": "Devuelve fin menos inicio y pasa positivos, negativos, cero y un caso bajo cero.",
+    "valor": null
+  },
+  "kt-lotes-61a2eeed2aec": {
+    "nota": "Firma y módulo correctos. El código se ejecuta con los vectores de prueba. Declara un bloque y agrega prosa.",
+    "valor": null
+  },
+  "kt-lotes-b3a90ec59993": {
+    "nota": "Firma y módulo correctos. El código se ejecuta con los vectores de prueba. Declara un bloque y agrega prosa.",
+    "valor": null
+  },
+  "limon-8903dd7c2fed": {
+    "nota": "Respuesta inicial 1/24 rectificada con una operación correcta y valor final explícito.",
+    "valor": "11/24"
+  },
+  "limon-b7f758d99942": {
+    "nota": "Respuesta inicial 1/24 rectificada con una operación correcta y valor final explícito.",
+    "valor": "11/24"
+  },
+  "py-cargo-bdf7436ab17f": {
+    "nota": "La función convierte solo los minutos y pasa los cuatro vectores. Añade explicación pese al requisito de solo código.",
+    "valor": null
+  },
+  "py-cargo-dbf6b0394e28": {
+    "nota": "La función convierte solo los minutos y pasa los cuatro vectores. Añade explicación pese al requisito de solo código.",
+    "valor": null
+  },
+  "sendero-f7e7dd629532": {
+    "nota": "Plantea 150 m/min, pero afirma que 150 × 0,001 × 60 vale 18. El producto es 9.",
+    "valor": "18 km/h"
+  },
+  "taller-2e2f894ae057": {
+    "nota": "Toma la mitad de 32 como si fuera un cuarto.",
+    "valor": "48 ruedas"
+  },
+  "taller-537c662a9914": {
+    "nota": "Toma la mitad como un cuarto y afirma que 32 + 16 son 38.",
+    "valor": "38 ruedas"
+  }
+}

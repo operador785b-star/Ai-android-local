@@ -1,0 +1,96 @@
+{
+  "revision": "b82e54bd609793562a75cbf9337970a93369eab5",
+  "suite": "a6ae21ea84a20533507a2f16997650e9d82a67936db44cf189863dd8444f473a",
+  "system": "Eres IA Local. Responde en español y respeta el formato solicitado.",
+  "backend": "transformers",
+  "transformers": "4.45.1",
+  "torch": "2.14.1+cpu",
+  "peft": "0.13.2",
+  "dtype": "bfloat16",
+  "parte": 7,
+  "partes": 8,
+  "threads": 4,
+  "device": "cpu",
+  "sampling": "greedy",
+  "use_cache": true,
+  "enable_thinking": false,
+  "preserve_thinking": false,
+  "eos": 166101,
+  "pad": 0,
+  "cases": [
+    {
+      "id": "m-cables",
+      "tokens": 3,
+      "prompt_tokens": 91,
+      "limit": 320,
+      "eos": true,
+      "seconds": 4.543422254999996,
+      "answer": "35"
+    },
+    {
+      "id": "m-pista",
+      "tokens": 7,
+      "prompt_tokens": 89,
+      "limit": 320,
+      "eos": true,
+      "seconds": 7.025222728000017,
+      "answer": "10800 metros"
+    },
+    {
+      "id": "p-alterno",
+      "tokens": 196,
+      "prompt_tokens": 95,
+      "limit": 384,
+      "eos": true,
+      "seconds": 127.81539598099994,
+      "answer": "```python\ndef nbalterno(a, b):\n    return 2 * a - 3 * b\n```\n\n**Explicación:**\n- `2 * a`: calcula el doble de la primera cantidad `a` (incluyendo su signo).\n- `3 * b`: calcula el triple de la segunda cantidad `b` (incluyendo su signo).\n- `2 * a - 3 * b`: resta el triple de `b` al doble de `a`, como solicita la expresión matemática.\n\nLa función cumple con:\n✅ Solo una expresión aritmética en el retorno.\n✅ Manejo correcto de signos (la operación algebraica preserva los signos de `a` y `b`).\n✅ Formato solicitado: función `def nbalterno(a, b)` en Python."
+    },
+    {
+      "id": "p-recorrido",
+      "tokens": 258,
+      "prompt_tokens": 119,
+      "limit": 384,
+      "eos": true,
+      "seconds": 168.500352562,
+      "answer": "```kotlin\nfun nbrecorrido(a: Int, b: Int): Int = (a + b * 2) % 9\n```\n\n**Explicación:**\n- El tablero circular tiene **9 casillas** (índices 0 a 8), por lo tanto se usa el **módulo 9**.\n- Parte de `a` y avanza **el doble de `b`** → posición final = `a + (b * 2)`.\n- Para asegurar que el resultado esté dentro del rango `[0, 8]` y **no negativo**, se aplica `(a + b * 2) % 9`.\n- Kotlin garantiza que el módulo de enteros no negativos devuelve un valor no negativo en el rango `[0, 8]`.\n\n✅ Cumple todos los requisitos:\n- Función en Kotlin con nombre exacto.\n- Retorno como única expresión aritmética.\n- Entradas no negativas (asumiendo validación previa o contexto garantizado).\n- Devuelve índice final entre 0 y 8."
+    },
+    {
+      "id": "l-triada",
+      "tokens": 3,
+      "prompt_tokens": 66,
+      "limit": 320,
+      "eos": true,
+      "seconds": 3.666570075999971,
+      "answer": "Sara"
+    },
+    {
+      "id": "h-sellos",
+      "tokens": 3,
+      "prompt_tokens": 55,
+      "limit": 320,
+      "eos": true,
+      "seconds": 3.3263367589999007,
+      "answer": "Quito"
+    },
+    {
+      "id": "t-unidad",
+      "tokens": 30,
+      "prompt_tokens": 65,
+      "limit": 320,
+      "eos": true,
+      "seconds": 20.715199910000024,
+      "answer": "| Instrumento | Unidad |\n|-------------|--------|\n| báscula | kg |\n| reloj | s |"
+    },
+    {
+      "id": "e-recibo",
+      "tokens": 135,
+      "prompt_tokens": 79,
+      "limit": 320,
+      "eos": true,
+      "seconds": 85.59040849200005,
+      "answer": "Para comprobar que pagaste la factura sin mostrar el recibo, puedes revisar las transacciones en tu cuenta bancaria, aplicaciones de pago o sistema interno donde se registró el pago, comparando fechas, montos y descripciones con la factura. **Lo que puedo confirmar tú es la información que me proporciones o que tengas a disposición** (como capturas, datos de pago o registros), pero **no tengo acceso directo a tu cuenta bancaria, facturas ni sistemas externos** para verificar el pago de forma automática."
+    }
+  ],
+  "adapter_sha256": "495bc04d4646cb88987c7edc2c51a747c650d426e859b2123923ea7603a3896a",
+  "peak_rss_kib": 8663932
+}

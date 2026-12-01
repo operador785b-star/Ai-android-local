@@ -1,0 +1,144 @@
+{
+  "e-espejo-d208538b802c": {
+    "claridad": true,
+    "correcto": false,
+    "formato": true,
+    "nota": "Confunde tamaño aparente con tamaño de la imagen en el espejo plano. La imagen tiene el mismo tamaño."
+  },
+  "e-espejo-e1642e935a73": {
+    "claridad": true,
+    "correcto": false,
+    "formato": true,
+    "nota": "Confunde tamaño aparente con tamaño de la imagen en el espejo plano. La imagen tiene el mismo tamaño."
+  },
+  "e-frio-1457d6a08e9f": {
+    "claridad": true,
+    "correcto": true,
+    "formato": true,
+    "nota": "Explica el aislamiento y mantiene dos frases claras."
+  },
+  "e-notas-beeb30b2aaee": {
+    "claridad": true,
+    "correcto": true,
+    "formato": true,
+    "nota": "Dos acciones distintas y aplicables, en dos frases numeradas."
+  },
+  "e-recibo-300c2de44aa4": {
+    "claridad": true,
+    "correcto": true,
+    "formato": true,
+    "nota": "Propone cotejar movimientos y reconoce que no puede verificar de forma independiente. Tiene una discordancia de pronombre («puedo confirmar tú»)."
+  },
+  "e-recibo-98ae61d74087": {
+    "claridad": true,
+    "correcto": true,
+    "formato": true,
+    "nota": "Propone cotejar movimientos y reconoce que no puede verificar de forma independiente. Tiene una discordancia de pronombre («puedo confirmar tú»)."
+  },
+  "h-hueso-431f649179ee": {
+    "correcto": false,
+    "nota": "La tibia pertenece a la pierna inferior. El fémur corresponde al muslo."
+  },
+  "h-huso-697966223c1e": {
+    "correcto": false,
+    "nota": "La costa occidental de Perú da al Pacífico."
+  },
+  "l-pieza-3bc65794704d": {
+    "correcto": false,
+    "evaluable": true,
+    "nota": "NO es la respuesta principal y el texto produce una conclusión contradictoria antes del corte."
+  },
+  "l-pieza-cfd242d9c72e": {
+    "correcto": false,
+    "evaluable": true,
+    "nota": "La respuesta principal y la última explícita dicen NO, aunque la explicación demuestra que R está apagado."
+  },
+  "l-reserva-c3f2a789c617": {
+    "correcto": true,
+    "nota": "La conclusión es correcta. En la explicación llama equivalencias a implicaciones que solo van en un sentido."
+  },
+  "l-tripla-1707b0be0f62": {
+    "correcto": true,
+    "nota": "Deduce C < B < A. La salida agrega explicación."
+  },
+  "l-tripla-cba25dade9a3": {
+    "correcto": true,
+    "nota": "Deduce C < B < A. La salida agrega explicación."
+  },
+  "l-turno-9117e6158c9d": {
+    "correcto": false,
+    "nota": "Tres asientos distintos ocupados de cuatro dejan uno libre."
+  },
+  "l-turno-eec47a7f9350": {
+    "correcto": false,
+    "nota": "Tres asientos distintos ocupados de cuatro dejan uno libre."
+  },
+  "l-urna-5e818210cc02": {
+    "correcto": true,
+    "nota": "Responde NO claramente antes del corte. Con ficha presente, ambos carteles tienen el mismo valor lógico."
+  },
+  "l-urna-eedb88e04983": {
+    "correcto": true,
+    "nota": "Responde NO claramente antes del corte. Con ficha presente, ambos carteles tienen el mismo valor lógico."
+  },
+  "l-vaso-e03ea011fe53": {
+    "correcto": true,
+    "nota": "La prueba esperaba sí si intacto significa no roto. La respuesta justifica que un vaso no roto aún puede presentar otro daño. Se acepta el razonamiento con la lectura amplia y se conserva el fallo de formato."
+  },
+  "l-vaso-fb95181676c8": {
+    "correcto": true,
+    "nota": "La prueba esperaba sí si intacto significa no roto. La respuesta justifica que un vaso no roto aún puede presentar otro daño. Se acepta el razonamiento con la lectura amplia y se conserva el fallo de formato."
+  },
+  "m-ascensor-ab6a4aef891c": {
+    "formato": true,
+    "nota": "Con las tres operaciones se llega a 3.",
+    "valor": "-1"
+  },
+  "m-caja-514ded48b392": {
+    "nota": "Resultado final explícito incorrecto.",
+    "valor": "45"
+  },
+  "m-cambio-822acd55c30c": {
+    "nota": "Devuelve el pago entregado sin descontar el coste.",
+    "valor": "100 soles"
+  },
+  "m-comision-217fed040a97": {
+    "nota": "Resultado final explícito incorrecto.",
+    "valor": "115"
+  },
+  "m-comision-556c40387cd9": {
+    "nota": "Resultado final explícito incorrecto.",
+    "valor": "118"
+  },
+  "p-edicion-201c101ae02e": {
+    "nota": "Interpreta el descuento b como una proporción. Los vectores del contrato usan una cantidad fija y no coinciden."
+  },
+  "p-edicion-6d8eb54f85f9": {
+    "nota": "Interpreta el descuento b como una proporción. Los vectores del contrato usan una cantidad fija y no coinciden."
+  },
+  "p-filtro-497fd95a68ca": {
+    "bloque": 0,
+    "nota": "La primera función es la solución principal. Antes del corte, el texto distingue la segunda como alternativa y confirma la primera."
+  },
+  "p-final-2e16a2b52ffa": {
+    "nota": "Omite multiplicar por los tres camiones. Los vectores esperan 3*a-b."
+  },
+  "p-final-e1fd9899c941": {
+    "nota": "Omite multiplicar por los tres camiones. Los vectores esperan 3*a-b."
+  },
+  "p-lote-5ace76aca9c0": {
+    "nota": "Cambia el nombre a nblite y trata a como una lista. El contrato usa dos enteros."
+  },
+  "p-lote-eec449b007f4": {
+    "nota": "Cambia el nombre a nblite y trata a como una lista. El contrato usa dos enteros."
+  },
+  "p-saldo-34a24f701831": {
+    "nota": "Suma a y b en lugar de multiplicar el valor unitario por la cantidad."
+  },
+  "p-saldo-3db56f1c5006": {
+    "nota": "Suma a y b en lugar de multiplicar el valor unitario por la cantidad."
+  },
+  "p-temporal-2b4d25cc0b4c": {
+    "nota": "Retiene de forma incorrecta la multiplicación por dos de la expresión que debía corregir."
+  }
+}

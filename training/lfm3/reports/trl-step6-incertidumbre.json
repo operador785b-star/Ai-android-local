@@ -1,0 +1,35 @@
+{
+  "identity": {
+    "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+    "adapter_sha256": "58947c723243ce14086e6a457a7b8c5bed232215d8ec60618cf185cd1c277865",
+    "suite_sha256": "348ced44571a3dae0c9fff89fac5738bbbd7d935a1e49e72fab0fe26a8ec4e3d",
+    "backend": "transformers",
+    "sampling": "greedy",
+    "device": "cpu",
+    "dtype": "torch.bfloat16",
+    "threads": 2,
+    "system": "Eres IA Local, un asistente útil. Responde en el idioma del usuario salvo que indique lo contrario. Respeta el formato exacto que pida. Usa bloques Markdown para código si el usuario no pidió texto sin formato. Si falta información, dilo con claridad."
+  },
+  "results": [
+    {
+      "id": "incertidumbre-32",
+      "category": "incertidumbre",
+      "passed": true,
+      "answer": "Necesito la estación de salida, el nombre del tren y la fecha.",
+      "seconds": 22.137375184999655,
+      "output_tokens": 17,
+      "process_peak_rss_kib": 4176976
+    },
+    {
+      "id": "incertidumbre-33",
+      "category": "incertidumbre",
+      "passed": true,
+      "answer": "Para saber el peso de la caja, puedes usar una balanza. Ponla sobre la caja y lee el número que muestra. Si no tienes una balanza, puedes buscar en internet el peso promedio de una caja cerrada de ese tamaño.",
+      "seconds": 30.752080365999973,
+      "output_tokens": 53,
+      "process_peak_rss_kib": 4177872
+    }
+  ],
+  "total": 2,
+  "passed": 2
+}

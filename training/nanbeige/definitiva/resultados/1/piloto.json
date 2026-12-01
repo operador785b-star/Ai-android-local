@@ -1,0 +1,96 @@
+{
+  "revision": "b82e54bd609793562a75cbf9337970a93369eab5",
+  "suite": "a6ae21ea84a20533507a2f16997650e9d82a67936db44cf189863dd8444f473a",
+  "system": "Eres IA Local. Responde en español y respeta el formato solicitado.",
+  "backend": "transformers",
+  "transformers": "4.45.1",
+  "torch": "2.14.1+cpu",
+  "peft": "0.13.2",
+  "dtype": "bfloat16",
+  "parte": 1,
+  "partes": 8,
+  "threads": 4,
+  "device": "cpu",
+  "sampling": "greedy",
+  "use_cache": true,
+  "enable_thinking": false,
+  "preserve_thinking": false,
+  "eos": 166101,
+  "pad": 0,
+  "cases": [
+    {
+      "id": "m-tinta",
+      "tokens": 5,
+      "prompt_tokens": 94,
+      "limit": 320,
+      "eos": true,
+      "seconds": 4.99819856900001,
+      "answer": "120 ml"
+    },
+    {
+      "id": "m-ascensor",
+      "tokens": 5,
+      "prompt_tokens": 89,
+      "limit": 320,
+      "eos": true,
+      "seconds": 4.868388692999929,
+      "answer": "Piso −1"
+    },
+    {
+      "id": "m-placas",
+      "tokens": 4,
+      "prompt_tokens": 94,
+      "limit": 320,
+      "eos": true,
+      "seconds": 4.042071623999959,
+      "answer": "119"
+    },
+    {
+      "id": "p-saldo",
+      "tokens": 199,
+      "prompt_tokens": 111,
+      "limit": 384,
+      "eos": true,
+      "seconds": 172.54209695100008,
+      "answer": "```kotlin\nfun nbsaldo(a: Int, b: Int): Int = a + b - 5\n```\n\n**Explicación:**\n- `a + b`: Suma los valores de las fichas `a` y `b`.\n- `- 5`: Descontar **cinco unidades fijas una sola vez** (no por cada ficha).\n- La expresión aritmética única (`a + b - 5`) garantiza el total con signo según el resultado matemático.\n\n✅ Cumple con:\n- Solo la función `fun nbsaldo(a: Int, b: Int): Int`.\n- Única expresión aritmética de retorno.\n- Descontación fija de 5 una sola vez.\n- Devuelve el total con signo (el resultado natural de la expresión aritméica)."
+    },
+    {
+      "id": "p-cuadricula",
+      "tokens": 361,
+      "prompt_tokens": 98,
+      "limit": 384,
+      "eos": true,
+      "seconds": 313.961507603,
+      "answer": "```javascript\nfunction nbcuadricula(a, b) { return a * b + b; }\n```\n\n**Explicación:**\n- **Contexto:** Hay `a` celdas por fila y `b` filas → cantidad inicial = `a * b`.\n- **Acción:** Se agrega **una fila completa** (todas las celdas de una fila = `a` celdas).\n- **Resultado final:** `(a * b) + a`.\n\n⚠️ **Corrección importante:** En tu descripción dice *\"se agrega una fila completa\"*. Una fila completa tiene **`a` celdas** (porque hay `a` celdas por fila), no `b`. Por tanto, la expresión correcta es:\n\n```javascript\nfunction nbcuadricula(a, b) { return a * b + a; }\n```\n\n✅ **Versión final solicitada (solo una expresión aritmética de retorno):**\n```javascript\nfunction nbcuadricula(a, b) { return a * b + a; }\n```\n\n*Nota: Si por alguna razón tu intención era interpretar \"se agrega una fila completa\" como agregar `b` celdas (lo cual sería inconsistente con el contexto de \"celdas por fila\"), la expresión sería `a * b + b`. Pero según la lógica matemática estándar de este tipo de problemas, **`a * b + a` es la respuesta correcta**.* 😊"
+    },
+    {
+      "id": "l-turno",
+      "tokens": 204,
+      "prompt_tokens": 90,
+      "limit": 320,
+      "eos": true,
+      "seconds": 176.983589683,
+      "answer": "**NO.**\n\n**Explicación:**  \nHay **tres invitados sentados** y **un cuarto invitado que espera**, totalizando **cuatro personas**. Existen **cuatro asientos**. Si cada invitado debe ocupar un asiento **distinto**, entonces necesitas exactamente cuatro asientos para acomodar a las cuatro personas sin superar el número disponible.\n\nSin embargo, la pregunta solicita si el cuarto puede sentarse **sin mover a nadie**. Como ya hay tres invitados ocupando tres asientos distintos, el cuarto invitado **no tiene asiento libre disponible** (todos ya están ocupados). Por lo tanto, **no puede sentarse sin mover a uno de los tres ya sentados**, cumpliendo así la condición de que \"cada invitado debe ocupar un asiento distinto\".\n\n✅ **Respuesta final: NO.**"
+    },
+    {
+      "id": "h-hueso",
+      "tokens": 3,
+      "prompt_tokens": 62,
+      "limit": 320,
+      "eos": true,
+      "seconds": 2.953847906999954,
+      "answer": "Tibia"
+    },
+    {
+      "id": "i-filtro",
+      "tokens": 142,
+      "prompt_tokens": 68,
+      "limit": 320,
+      "eos": true,
+      "seconds": 123.04818829499982,
+      "answer": "De lila, gris, verde conserva solo los nombres de cuatro letras. Únelos con guion y en orden original.\n\n**Respuesta:**\n`lila` `gris` `verde`\n\n*(Nota: \"verde conserva\" contiene dos palabras; al filtrar únicamente nombres de exactamente cuatro letras en el orden original de la lista proporcionada, se obtienen las tres palabras coincidentes. Si \"verde conserva\" se considerara como una única expresión no válida por extensión, la respuesta mantiene las tres palabras de cuatro letras en orden original.)*"
+    }
+  ],
+  "adapter_sha256": "495bc04d4646cb88987c7edc2c51a747c650d426e859b2123923ea7603a3896a",
+  "peak_rss_kib": 9370868
+}

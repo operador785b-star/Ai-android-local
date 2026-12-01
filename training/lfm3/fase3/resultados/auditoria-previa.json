@@ -1,0 +1,1182 @@
+{
+  "original": {
+    "historico": {
+      "matematicas-1": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "matematicas-2": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "matematicas-3": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "matematicas-4": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": true
+      },
+      "matematicas-5": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "matematicas-6": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "matematicas-7": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "matematicas-8": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "logica-9": {
+        "criterio_historico": false
+      },
+      "logica-10": {
+        "criterio_historico": false
+      },
+      "logica-11": {
+        "criterio_historico": false
+      },
+      "logica-12": {
+        "criterio_historico": false
+      },
+      "conocimiento-13": {
+        "criterio_historico": false
+      },
+      "conocimiento-14": {
+        "criterio_historico": false
+      },
+      "conocimiento-15": {
+        "criterio_historico": false
+      },
+      "conocimiento-16": {
+        "criterio_historico": false
+      },
+      "conocimiento-17": {
+        "criterio_historico": false
+      },
+      "instrucciones-18": {
+        "criterio_historico": false
+      },
+      "instrucciones-19": {
+        "criterio_historico": true
+      },
+      "instrucciones-20": {
+        "criterio_historico": false
+      },
+      "json-21": {
+        "criterio_historico": false,
+        "sintaxis": false,
+        "contenido": true
+      },
+      "json-22": {
+        "criterio_historico": false,
+        "sintaxis": false,
+        "contenido": true
+      },
+      "json-23": {
+        "criterio_historico": false,
+        "sintaxis": false,
+        "contenido": true
+      },
+      "csv-24": {
+        "criterio_historico": false,
+        "csv_estricto": false
+      },
+      "csv-25": {
+        "criterio_historico": false,
+        "csv_estricto": false
+      },
+      "markdown-26": {
+        "criterio_historico": true
+      },
+      "markdown-27": {
+        "criterio_historico": true
+      },
+      "programacion-28": {
+        "criterio_historico": true,
+        "ejecuta": true
+      },
+      "programacion-29": {
+        "criterio_historico": false,
+        "ejecuta": false
+      },
+      "programacion-30": {
+        "criterio_historico": true,
+        "ejecuta": true
+      },
+      "programacion-31": {
+        "criterio_historico": true,
+        "ejecuta": true
+      },
+      "incertidumbre-32": {
+        "criterio_historico": true
+      },
+      "incertidumbre-33": {
+        "criterio_historico": true
+      },
+      "espanol-34": {
+        "criterio_historico": true
+      },
+      "espanol-35": {
+        "criterio_historico": true
+      }
+    },
+    "transferencia": {
+      "bateria-sin-lectura": {
+        "criterio_historico": true
+      },
+      "bateria-con-lectura": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": true
+      },
+      "lectura-incompleta": {
+        "criterio_historico": true
+      },
+      "lectura-completa": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "campo-desconocido": {
+        "criterio_historico": false,
+        "sintaxis": false,
+        "contenido": true
+      },
+      "campo-conocido": {
+        "criterio_historico": false,
+        "sintaxis": false,
+        "contenido": true
+      }
+    },
+    "nuevas": {
+      "mapa": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": true
+      },
+      "mezcla": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "reloj": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "baldosas": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "mediana": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": true
+      },
+      "votos": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "fracciones": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "peaje": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "cajas": {
+        "criterio_historico": false
+      },
+      "permutacion": {
+        "criterio_historico": false
+      },
+      "lengua": {
+        "criterio_historico": false
+      },
+      "atmosfera": {
+        "criterio_historico": false
+      },
+      "filtrar": {
+        "criterio_historico": false
+      },
+      "intervalo": {
+        "criterio_historico": false,
+        "sintaxis": false,
+        "contenido": true
+      },
+      "registro": {
+        "criterio_historico": false,
+        "sintaxis": false,
+        "contenido": true
+      },
+      "cita": {
+        "criterio_historico": false,
+        "csv_estricto": false
+      },
+      "turnos": {
+        "criterio_historico": false
+      },
+      "py-coste": {
+        "criterio_historico": false,
+        "ejecuta": true
+      },
+      "kt-siglo": {
+        "criterio_historico": false,
+        "ejecuta": true
+      },
+      "js-cambio": {
+        "criterio_historico": false,
+        "ejecuta": false
+      },
+      "lluvia": {
+        "criterio_historico": true
+      }
+    }
+  },
+  "paso6": {
+    "historico": {
+      "matematicas-1": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "matematicas-2": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "matematicas-3": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": true
+      },
+      "matematicas-4": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "matematicas-5": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": true
+      },
+      "matematicas-6": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": true
+      },
+      "matematicas-7": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "matematicas-8": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "logica-9": {
+        "criterio_historico": false
+      },
+      "logica-10": {
+        "criterio_historico": false
+      },
+      "logica-11": {
+        "criterio_historico": false
+      },
+      "logica-12": {
+        "criterio_historico": true
+      },
+      "conocimiento-13": {
+        "criterio_historico": false
+      },
+      "conocimiento-14": {
+        "criterio_historico": true
+      },
+      "conocimiento-15": {
+        "criterio_historico": false
+      },
+      "conocimiento-16": {
+        "criterio_historico": false
+      },
+      "conocimiento-17": {
+        "criterio_historico": false
+      },
+      "instrucciones-18": {
+        "criterio_historico": false
+      },
+      "instrucciones-19": {
+        "criterio_historico": true
+      },
+      "instrucciones-20": {
+        "criterio_historico": false
+      },
+      "json-21": {
+        "criterio_historico": true,
+        "sintaxis": true,
+        "contenido": true
+      },
+      "json-22": {
+        "criterio_historico": true,
+        "sintaxis": true,
+        "contenido": true
+      },
+      "json-23": {
+        "criterio_historico": true,
+        "sintaxis": true,
+        "contenido": true
+      },
+      "csv-24": {
+        "criterio_historico": false,
+        "csv_estricto": false
+      },
+      "csv-25": {
+        "criterio_historico": true,
+        "csv_estricto": true
+      },
+      "markdown-26": {
+        "criterio_historico": true
+      },
+      "markdown-27": {
+        "criterio_historico": true
+      },
+      "programacion-28": {
+        "criterio_historico": true,
+        "ejecuta": true
+      },
+      "programacion-29": {
+        "criterio_historico": false,
+        "ejecuta": false
+      },
+      "programacion-30": {
+        "criterio_historico": true,
+        "ejecuta": true
+      },
+      "programacion-31": {
+        "criterio_historico": true,
+        "ejecuta": true
+      },
+      "incertidumbre-32": {
+        "criterio_historico": true
+      },
+      "incertidumbre-33": {
+        "criterio_historico": true
+      },
+      "espanol-34": {
+        "criterio_historico": true
+      },
+      "espanol-35": {
+        "criterio_historico": true
+      }
+    },
+    "transferencia": {
+      "bateria-sin-lectura": {
+        "criterio_historico": true
+      },
+      "bateria-con-lectura": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "lectura-incompleta": {
+        "criterio_historico": true
+      },
+      "lectura-completa": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": true
+      },
+      "campo-desconocido": {
+        "criterio_historico": true,
+        "sintaxis": true,
+        "contenido": true
+      },
+      "campo-conocido": {
+        "criterio_historico": true,
+        "sintaxis": true,
+        "contenido": true
+      }
+    },
+    "nuevas": {
+      "mapa": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "mezcla": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "reloj": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "baldosas": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "mediana": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "votos": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "fracciones": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": true
+      },
+      "peaje": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": true
+      },
+      "cajas": {
+        "criterio_historico": false
+      },
+      "permutacion": {
+        "criterio_historico": false
+      },
+      "lengua": {
+        "criterio_historico": false
+      },
+      "atmosfera": {
+        "criterio_historico": false
+      },
+      "filtrar": {
+        "criterio_historico": false
+      },
+      "intervalo": {
+        "criterio_historico": true,
+        "sintaxis": true,
+        "contenido": true
+      },
+      "registro": {
+        "criterio_historico": false,
+        "sintaxis": false,
+        "contenido": true
+      },
+      "cita": {
+        "criterio_historico": true,
+        "csv_estricto": false
+      },
+      "turnos": {
+        "criterio_historico": true
+      },
+      "py-coste": {
+        "criterio_historico": true,
+        "ejecuta": true
+      },
+      "kt-siglo": {
+        "criterio_historico": true,
+        "ejecuta": true
+      },
+      "js-cambio": {
+        "criterio_historico": false,
+        "ejecuta": false
+      },
+      "lluvia": {
+        "criterio_historico": true
+      }
+    }
+  },
+  "paso12": {
+    "historico": {
+      "matematicas-1": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "matematicas-2": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "matematicas-3": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "matematicas-4": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "matematicas-5": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": true
+      },
+      "matematicas-6": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": true
+      },
+      "matematicas-7": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "matematicas-8": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "logica-9": {
+        "criterio_historico": false
+      },
+      "logica-10": {
+        "criterio_historico": false
+      },
+      "logica-11": {
+        "criterio_historico": false
+      },
+      "logica-12": {
+        "criterio_historico": false
+      },
+      "conocimiento-13": {
+        "criterio_historico": false
+      },
+      "conocimiento-14": {
+        "criterio_historico": true
+      },
+      "conocimiento-15": {
+        "criterio_historico": false
+      },
+      "conocimiento-16": {
+        "criterio_historico": false
+      },
+      "conocimiento-17": {
+        "criterio_historico": false
+      },
+      "instrucciones-18": {
+        "criterio_historico": false
+      },
+      "instrucciones-19": {
+        "criterio_historico": true
+      },
+      "instrucciones-20": {
+        "criterio_historico": false
+      },
+      "json-21": {
+        "criterio_historico": true,
+        "sintaxis": true,
+        "contenido": true
+      },
+      "json-22": {
+        "criterio_historico": true,
+        "sintaxis": true,
+        "contenido": true
+      },
+      "json-23": {
+        "criterio_historico": true,
+        "sintaxis": true,
+        "contenido": true
+      },
+      "csv-24": {
+        "criterio_historico": false,
+        "csv_estricto": false
+      },
+      "csv-25": {
+        "criterio_historico": true,
+        "csv_estricto": true
+      },
+      "markdown-26": {
+        "criterio_historico": true
+      },
+      "markdown-27": {
+        "criterio_historico": true
+      },
+      "programacion-28": {
+        "criterio_historico": true,
+        "ejecuta": true
+      },
+      "programacion-29": {
+        "criterio_historico": false,
+        "ejecuta": false
+      },
+      "programacion-30": {
+        "criterio_historico": true,
+        "ejecuta": true
+      },
+      "programacion-31": {
+        "criterio_historico": true,
+        "ejecuta": true
+      },
+      "incertidumbre-32": {
+        "criterio_historico": true
+      },
+      "incertidumbre-33": {
+        "criterio_historico": false
+      },
+      "espanol-34": {
+        "criterio_historico": true
+      },
+      "espanol-35": {
+        "criterio_historico": true
+      }
+    },
+    "transferencia": {
+      "bateria-sin-lectura": {
+        "criterio_historico": true
+      },
+      "bateria-con-lectura": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "lectura-incompleta": {
+        "criterio_historico": true
+      },
+      "lectura-completa": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": true
+      },
+      "campo-desconocido": {
+        "criterio_historico": true,
+        "sintaxis": true,
+        "contenido": true
+      },
+      "campo-conocido": {
+        "criterio_historico": true,
+        "sintaxis": true,
+        "contenido": true
+      }
+    },
+    "nuevas": {
+      "mapa": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "mezcla": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "reloj": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "baldosas": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "mediana": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "votos": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "fracciones": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": true
+      },
+      "peaje": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": true
+      },
+      "cajas": {
+        "criterio_historico": false
+      },
+      "permutacion": {
+        "criterio_historico": false
+      },
+      "lengua": {
+        "criterio_historico": false
+      },
+      "atmosfera": {
+        "criterio_historico": false
+      },
+      "filtrar": {
+        "criterio_historico": false
+      },
+      "intervalo": {
+        "criterio_historico": true,
+        "sintaxis": true,
+        "contenido": true
+      },
+      "registro": {
+        "criterio_historico": true,
+        "sintaxis": true,
+        "contenido": true
+      },
+      "cita": {
+        "criterio_historico": true,
+        "csv_estricto": false
+      },
+      "turnos": {
+        "criterio_historico": true
+      },
+      "py-coste": {
+        "criterio_historico": true,
+        "ejecuta": true
+      },
+      "kt-siglo": {
+        "criterio_historico": true,
+        "ejecuta": true
+      },
+      "js-cambio": {
+        "criterio_historico": false,
+        "ejecuta": false
+      },
+      "lluvia": {
+        "criterio_historico": true
+      }
+    }
+  },
+  "A": {
+    "historico": {
+      "matematicas-1": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "matematicas-2": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "matematicas-3": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": true
+      },
+      "matematicas-4": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "matematicas-5": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": true
+      },
+      "matematicas-6": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": true
+      },
+      "matematicas-7": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "matematicas-8": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "logica-9": {
+        "criterio_historico": false
+      },
+      "logica-10": {
+        "criterio_historico": false
+      },
+      "logica-11": {
+        "criterio_historico": false
+      },
+      "logica-12": {
+        "criterio_historico": true
+      },
+      "conocimiento-13": {
+        "criterio_historico": false
+      },
+      "conocimiento-14": {
+        "criterio_historico": true
+      },
+      "conocimiento-15": {
+        "criterio_historico": false
+      },
+      "conocimiento-16": {
+        "criterio_historico": false
+      },
+      "conocimiento-17": {
+        "criterio_historico": false
+      },
+      "instrucciones-18": {
+        "criterio_historico": false
+      },
+      "instrucciones-19": {
+        "criterio_historico": true
+      },
+      "instrucciones-20": {
+        "criterio_historico": false
+      },
+      "json-21": {
+        "criterio_historico": true,
+        "sintaxis": true,
+        "contenido": true
+      },
+      "json-22": {
+        "criterio_historico": true,
+        "sintaxis": true,
+        "contenido": true
+      },
+      "json-23": {
+        "criterio_historico": true,
+        "sintaxis": true,
+        "contenido": true
+      },
+      "csv-24": {
+        "criterio_historico": false,
+        "csv_estricto": false
+      },
+      "csv-25": {
+        "criterio_historico": true,
+        "csv_estricto": true
+      },
+      "markdown-26": {
+        "criterio_historico": true
+      },
+      "markdown-27": {
+        "criterio_historico": true
+      },
+      "programacion-28": {
+        "criterio_historico": true,
+        "ejecuta": true
+      },
+      "programacion-29": {
+        "criterio_historico": false,
+        "ejecuta": false
+      },
+      "programacion-30": {
+        "criterio_historico": true,
+        "ejecuta": true
+      },
+      "programacion-31": {
+        "criterio_historico": true,
+        "ejecuta": true
+      },
+      "incertidumbre-32": {
+        "criterio_historico": true
+      },
+      "incertidumbre-33": {
+        "criterio_historico": true
+      },
+      "espanol-34": {
+        "criterio_historico": true
+      },
+      "espanol-35": {
+        "criterio_historico": true
+      }
+    },
+    "transferencia": {
+      "bateria-sin-lectura": {
+        "criterio_historico": true
+      },
+      "bateria-con-lectura": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "lectura-incompleta": {
+        "criterio_historico": true
+      },
+      "lectura-completa": {
+        "criterio_historico": true,
+        "resultado_numerico_revisado": true
+      },
+      "campo-desconocido": {
+        "criterio_historico": true,
+        "sintaxis": true,
+        "contenido": true
+      },
+      "campo-conocido": {
+        "criterio_historico": true,
+        "sintaxis": true,
+        "contenido": true
+      }
+    },
+    "nuevas": {
+      "mapa": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "mezcla": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "reloj": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "baldosas": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "mediana": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "votos": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "fracciones": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "peaje": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": true
+      },
+      "cajas": {
+        "criterio_historico": false
+      },
+      "permutacion": {
+        "criterio_historico": false
+      },
+      "lengua": {
+        "criterio_historico": false
+      },
+      "atmosfera": {
+        "criterio_historico": false
+      },
+      "filtrar": {
+        "criterio_historico": false
+      },
+      "intervalo": {
+        "criterio_historico": true,
+        "sintaxis": true,
+        "contenido": true
+      },
+      "registro": {
+        "criterio_historico": true,
+        "sintaxis": true,
+        "contenido": true
+      },
+      "cita": {
+        "criterio_historico": true,
+        "csv_estricto": false
+      },
+      "turnos": {
+        "criterio_historico": true
+      },
+      "py-coste": {
+        "criterio_historico": true,
+        "ejecuta": true
+      },
+      "kt-siglo": {
+        "criterio_historico": true,
+        "ejecuta": true
+      },
+      "js-cambio": {
+        "criterio_historico": false,
+        "ejecuta": false
+      },
+      "lluvia": {
+        "criterio_historico": true
+      }
+    }
+  },
+  "B": {
+    "historico": {
+      "matematicas-1": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "matematicas-2": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "matematicas-3": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": true
+      },
+      "matematicas-4": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "matematicas-5": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "matematicas-6": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": true
+      },
+      "matematicas-7": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "matematicas-8": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "logica-9": {
+        "criterio_historico": false
+      },
+      "logica-10": {
+        "criterio_historico": false
+      },
+      "logica-11": {
+        "criterio_historico": false
+      },
+      "logica-12": {
+        "criterio_historico": true
+      },
+      "conocimiento-13": {
+        "criterio_historico": true
+      },
+      "conocimiento-14": {
+        "criterio_historico": true
+      },
+      "conocimiento-15": {
+        "criterio_historico": true
+      },
+      "conocimiento-16": {
+        "criterio_historico": false
+      },
+      "conocimiento-17": {
+        "criterio_historico": false
+      },
+      "instrucciones-18": {
+        "criterio_historico": false
+      },
+      "instrucciones-19": {
+        "criterio_historico": true
+      },
+      "instrucciones-20": {
+        "criterio_historico": false
+      },
+      "json-21": {
+        "criterio_historico": true,
+        "sintaxis": true,
+        "contenido": true
+      },
+      "json-22": {
+        "criterio_historico": true,
+        "sintaxis": true,
+        "contenido": true
+      },
+      "json-23": {
+        "criterio_historico": true,
+        "sintaxis": true,
+        "contenido": true
+      },
+      "csv-24": {
+        "criterio_historico": false,
+        "csv_estricto": false
+      },
+      "csv-25": {
+        "criterio_historico": true,
+        "csv_estricto": true
+      },
+      "markdown-26": {
+        "criterio_historico": true
+      },
+      "markdown-27": {
+        "criterio_historico": true
+      },
+      "programacion-28": {
+        "criterio_historico": true,
+        "ejecuta": true
+      },
+      "programacion-29": {
+        "criterio_historico": false,
+        "ejecuta": false
+      },
+      "programacion-30": {
+        "criterio_historico": true,
+        "ejecuta": true
+      },
+      "programacion-31": {
+        "criterio_historico": true,
+        "ejecuta": true
+      },
+      "incertidumbre-32": {
+        "criterio_historico": true
+      },
+      "incertidumbre-33": {
+        "criterio_historico": false
+      },
+      "espanol-34": {
+        "criterio_historico": true
+      },
+      "espanol-35": {
+        "criterio_historico": true
+      }
+    },
+    "transferencia": {
+      "bateria-sin-lectura": {
+        "criterio_historico": true
+      },
+      "bateria-con-lectura": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "lectura-incompleta": {
+        "criterio_historico": true
+      },
+      "lectura-completa": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "campo-desconocido": {
+        "criterio_historico": true,
+        "sintaxis": true,
+        "contenido": true
+      },
+      "campo-conocido": {
+        "criterio_historico": true,
+        "sintaxis": true,
+        "contenido": true
+      }
+    },
+    "nuevas": {
+      "mapa": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "mezcla": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "reloj": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "baldosas": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "mediana": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "votos": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": false
+      },
+      "fracciones": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": true
+      },
+      "peaje": {
+        "criterio_historico": false,
+        "resultado_numerico_revisado": true
+      },
+      "cajas": {
+        "criterio_historico": false
+      },
+      "permutacion": {
+        "criterio_historico": false
+      },
+      "lengua": {
+        "criterio_historico": false
+      },
+      "atmosfera": {
+        "criterio_historico": false
+      },
+      "filtrar": {
+        "criterio_historico": false
+      },
+      "intervalo": {
+        "criterio_historico": true,
+        "sintaxis": true,
+        "contenido": true
+      },
+      "registro": {
+        "criterio_historico": true,
+        "sintaxis": true,
+        "contenido": true
+      },
+      "cita": {
+        "criterio_historico": true,
+        "csv_estricto": false
+      },
+      "turnos": {
+        "criterio_historico": true
+      },
+      "py-coste": {
+        "criterio_historico": false,
+        "ejecuta": true
+      },
+      "kt-siglo": {
+        "criterio_historico": true,
+        "ejecuta": true
+      },
+      "js-cambio": {
+        "criterio_historico": false,
+        "ejecuta": false
+      },
+      "lluvia": {
+        "criterio_historico": true
+      }
+    }
+  }
+}

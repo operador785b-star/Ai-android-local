@@ -1,0 +1,79 @@
+{
+  "conteos": {
+    "baseline": {
+      "matematicas.resultado": [
+        1,
+        6
+      ],
+      "programacion.ejecuta": [
+        0,
+        2
+      ]
+    },
+    "pilot": {
+      "matematicas.resultado": [
+        1,
+        6
+      ],
+      "programacion.ejecuta": [
+        0,
+        2
+      ]
+    }
+  },
+  "diferencias": [],
+  "por_pregunta": {
+    "baseline": {
+      "archivo": {
+        "resultado": false
+      },
+      "sendero": {
+        "resultado": false
+      },
+      "limon": {
+        "resultado": false
+      },
+      "taller": {
+        "resultado": false
+      },
+      "derrame": {
+        "resultado": true
+      },
+      "insignias": {
+        "resultado": false
+      },
+      "js-desnivel": {
+        "ejecuta": false
+      },
+      "kt-lotes": {
+        "ejecuta": false
+      }
+    },
+    "pilot": {
+      "archivo": {
+        "resultado": false
+      },
+      "sendero": {
+        "resultado": false
+      },
+      "limon": {
+        "resultado": false
+      },
+      "taller": {
+        "resultado": false
+      },
+      "derrame": {
+        "resultado": true
+      },
+      "insignias": {
+        "resultado": false
+      },
+      "js-desnivel": {
+        "ejecuta": false
+      },
+      "kt-lotes": {
+        "ejecuta": false
+      }
+    }
+  }
+}

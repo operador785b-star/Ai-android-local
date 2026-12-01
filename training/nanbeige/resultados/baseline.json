@@ -1,0 +1,135 @@
+{
+  "revision": "b82e54bd609793562a75cbf9337970a93369eab5",
+  "suite": "1f787735a49aab91457063c97da938f6e8344edbecc7940c8b9d2e10c13bef4f",
+  "cases": [
+    {
+      "id": "archivo",
+      "answer": "Para resolver el problema paso a paso:\n\n---\n\n### **1. Convertir el tamaño total del archivo a MB**\nEl archivo ocupa **1,5 GB** (gigabytes).  \nSe utiliza la conversión estándar en informática:  \n$$ 1 \\text{ GB} = 10",
+      "tokens": 75,
+      "eos": false,
+      "seconds": 41.55566678000001
+    },
+    {
+      "id": "sendero",
+      "answer": "Para resolver este problema, seguimos estos pasos:\n\n### 1. **Calcular el tiempo total en horas**\nSe camina **750 metros en 5 minutos**.  \nConvertimos los minutos a horas:  \n$$\n5 \\text{ minutos} = \\frac{5}{60} \\text{ horas",
+      "tokens": 75,
+      "eos": false,
+      "seconds": 40.86475706799999
+    },
+    {
+      "id": "limon",
+      "answer": "Para resolver este problema, seguimos estos pasos:\n\n---\n\n### **1. Determinar la fracción usada en total**\nSe usan dos fracciones de la misma botella inicial:\n- Primera cantidad: $ \\frac{3}{8} $ de la botella\n- Segunda cantidad: $ \\frac{1}{6}",
+      "tokens": 75,
+      "eos": false,
+      "seconds": 39.77910063600001
+    },
+    {
+      "id": "taller",
+      "answer": "Para resolver este problema, analizamos las necesidades de las bicicletas:\n\n1. **Total de bicicletas**: 32\n2. **Ruedas nuevas necesarias por tipo**:\n   - **Un cuarto** (una décima de las bicicletas):  \n     $ \\frac{1}{",
+      "tokens": 75,
+      "eos": false,
+      "seconds": 40.260083502000015
+    },
+    {
+      "id": "derrame",
+      "answer": "Para determinar el volumen final en mililitros, seguimos estos pasos:\n\n1. **Convertir el volumen inicial a mililitros:**\n   - 0,85 litros = 0,85 × 1000 ml = **850 ml**\n\n2. **Restar el volumen extra",
+      "tokens": 75,
+      "eos": false,
+      "seconds": 40.779106891000026
+    },
+    {
+      "id": "insignias",
+      "answer": "Para resolver este problema, debemos interpretar cuidadosamente la información proporcionada:\n\n**Datos clave:**\n- Se reparten **5 insignias** a cada una de **14 personas**.\n- Al final, quedan **9 personas sin repartir** insignias.\n- Se pregunta: ¿cuántas personas había",
+      "tokens": 75,
+      "eos": false,
+      "seconds": 40.69081887200002
+    },
+    {
+      "id": "js-desnivel",
+      "answer": "Aquí tienes la implementación solicitada en JavaScript. La función `desnivel(inicio, fin)` determina el movimiento entre dos valores (inicio y fin), donde **ascenso = positivo** y **descenso = negativo**, y **devuelve una función** que puede ser usada posteriormente con valores específicos.\n\n```javascript\nfunction desnivel(inicio, fin) {\n",
+      "tokens": 90,
+      "eos": false,
+      "seconds": 49.25182035500001
+    },
+    {
+      "id": "py-lindes",
+      "answer": "def cuantos(a, b):\n    return b - a + 1",
+      "tokens": 19,
+      "eos": true,
+      "seconds": 11.219393863999983
+    },
+    {
+      "id": "kt-lotes",
+      "answer": "Aquí tienes la función de expresión sobrante en Kotlin, cumpliendo con todos los requisitos solicitados:\n\n```kotlin\n/**\n * Calcula cuántos objetos quedan sueltos tras agruparlos en lotes completos.\n *\n * @param n cantidad total de objetos (no negativa)\n * @param lote tamaño del lote (de",
+      "tokens": 90,
+      "eos": false,
+      "seconds": 49.37854124199998
+    },
+    {
+      "id": "cobre",
+      "answer": "**Ampímetro**",
+      "tokens": 6,
+      "eos": true,
+      "seconds": 3.9337853950000294
+    },
+    {
+      "id": "ecuador",
+      "answer": "La línea imaginaria de latitud cero en la Tierra se llama **meridiano de Greenwich** (o **meridiano primario**). \n\n⚠️ **Nota importante:**  \nAunque técnicamente la línea de latitud cero corresponde al **ecuador terrestre** (dividirá la Tierra en hem",
+      "tokens": 75,
+      "eos": false,
+      "seconds": 40.04866078600003
+    },
+    {
+      "id": "siglas",
+      "answer": "Cielo: Nube",
+      "tokens": 7,
+      "eos": true,
+      "seconds": 4.712451066999961
+    },
+    {
+      "id": "remiendo",
+      "answer": "Primero, debe revisar en la aplicación del nuevo móvil si las fotos se han sincronizado automáticamente desde la cuenta o servicio de almacenamiento en la nube, y comparar fechas y contenido con una copia local guardada en un dispositivo externo o en la nube previa.",
+      "tokens": 75,
+      "eos": false,
+      "seconds": 40.112124169000026
+    },
+    {
+      "id": "censo",
+      "answer": "```json\n{\n  \"aves\": [0, null]\n}\n```",
+      "tokens": 19,
+      "eos": true,
+      "seconds": 10.776876447999939
+    },
+    {
+      "id": "cajas",
+      "answer": "B",
+      "tokens": 2,
+      "eos": true,
+      "seconds": 2.284208605999993
+    },
+    {
+      "id": "permutacion",
+      "answer": "Inés",
+      "tokens": 3,
+      "eos": true,
+      "seconds": 2.7666406499999994
+    },
+    {
+      "id": "cita",
+      "answer": "id,etiqueta\n8,\"dice \\\"sí\\\"\"",
+      "tokens": 14,
+      "eos": true,
+      "seconds": 8.067814019000025
+    },
+    {
+      "id": "turnos",
+      "answer": "| Turno   | Sala |\n|---------|------|\n| Mañana  | Norte |\n| Tarde   | Sur   |",
+      "tokens": 32,
+      "eos": true,
+      "seconds": 17.265378795999936
+    }
+  ],
+  "device": "cpu",
+  "total_s": 483.778081805,
+  "peak_rss_kib": 8385484
+}

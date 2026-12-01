@@ -1,0 +1,7 @@
+{
+  "run": "lfm3-sft-piloto-01",
+  "checkpoint_zip_sha256": "7b5cddefba87aa4aeb700abf0a15dab7ecc6eaf797b12702d337e73e56b3c214",
+  "adapter_sha256": "d80dae56db33744e3901d49c74c9bbb01a3bc48769bd2b9752176e559cb10a53",
+  "status": "evaluacion_independiente_previa_a_exportacion",
+  "suite_sha256": "7504c05827ec6f20649cd0db974a2ac1f692a98b5c0745bbd983b1d6dec07460"
+}

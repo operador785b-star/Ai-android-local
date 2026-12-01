@@ -1,0 +1,173 @@
+{
+  "model": "Qwen/Qwen3.5-2B",
+  "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "weights_sha256": "aa33250c4fc64891ddfaba3a314fd9542ea371843c387178b425fbcc5ed680b1",
+  "suite": "a6ae21ea84a20533507a2f16997650e9d82a67936db44cf189863dd8444f473a",
+  "system": "Eres IA Local. Responde en español y respeta el formato solicitado.",
+  "backend": "transformers",
+  "transformers": "5.20.2",
+  "torch": "2.14.1+cpu",
+  "dtype": "bfloat16",
+  "parte": 3,
+  "partes": 4,
+  "threads": 4,
+  "device": "cpu",
+  "sampling": "greedy",
+  "use_cache": true,
+  "enable_thinking": false,
+  "preserve_thinking": false,
+  "eos": [
+    248046,
+    248044
+  ],
+  "pad": 248044,
+  "cpu": "Intel(R) Xeon(R) 6975P-C",
+  "architecture": "x86_64",
+  "cases": [
+    {
+      "id": "m-festival",
+      "tokens": 3,
+      "prompt_tokens": 77,
+      "limit": 320,
+      "eos": true,
+      "seconds": 0.9731859729999996,
+      "answer": "15"
+    },
+    {
+      "id": "m-cables",
+      "tokens": 4,
+      "prompt_tokens": 81,
+      "limit": 320,
+      "eos": true,
+      "seconds": 1.2017238779999957,
+      "answer": "15 cm"
+    },
+    {
+      "id": "m-comision",
+      "tokens": 6,
+      "prompt_tokens": 76,
+      "limit": 320,
+      "eos": true,
+      "seconds": 1.4622940670000162,
+      "answer": "100 soles"
+    },
+    {
+      "id": "m-pista",
+      "tokens": 4,
+      "prompt_tokens": 76,
+      "limit": 320,
+      "eos": true,
+      "seconds": 1.0390251430000035,
+      "answer": "960"
+    },
+    {
+      "id": "m-caja",
+      "tokens": 5,
+      "prompt_tokens": 74,
+      "limit": 320,
+      "eos": true,
+      "seconds": 1.2592325449999748,
+      "answer": "144 pesos"
+    },
+    {
+      "id": "p-alterno",
+      "tokens": 22,
+      "prompt_tokens": 81,
+      "limit": 384,
+      "eos": true,
+      "seconds": 4.791044358000022,
+      "answer": "def nbalterno(a, b):\n    return 2 * a - 3 * b"
+    },
+    {
+      "id": "p-lote",
+      "tokens": 16,
+      "prompt_tokens": 90,
+      "limit": 384,
+      "eos": true,
+      "seconds": 3.5551669889999857,
+      "answer": "function nblote(a, b) { return a - b; }"
+    },
+    {
+      "id": "p-recorrido",
+      "tokens": 32,
+      "prompt_tokens": 104,
+      "limit": 384,
+      "eos": true,
+      "seconds": 6.8433925190000195,
+      "answer": "fun nbrecorrido(a: Int, b: Int): Int {\n    return (a + 2 * b) % 9\n}"
+    },
+    {
+      "id": "p-temporal",
+      "tokens": 18,
+      "prompt_tokens": 87,
+      "limit": 384,
+      "eos": true,
+      "seconds": 4.003453482999987,
+      "answer": "def nbtemporal(a, b):\n    return a - b + 2"
+    },
+    {
+      "id": "l-triada",
+      "tokens": 3,
+      "prompt_tokens": 58,
+      "limit": 320,
+      "eos": true,
+      "seconds": 0.7854524400000003,
+      "answer": "Sara"
+    },
+    {
+      "id": "l-tripla",
+      "tokens": 2,
+      "prompt_tokens": 56,
+      "limit": 320,
+      "eos": true,
+      "seconds": 0.5598573679999959,
+      "answer": "B"
+    },
+    {
+      "id": "h-sellos",
+      "tokens": 3,
+      "prompt_tokens": 48,
+      "limit": 320,
+      "eos": true,
+      "seconds": 0.7802213619999918,
+      "answer": "Quito"
+    },
+    {
+      "id": "h-sangre",
+      "tokens": 7,
+      "prompt_tokens": 55,
+      "limit": 320,
+      "eos": true,
+      "seconds": 1.625384069000006,
+      "answer": "Glóbulos rojos"
+    },
+    {
+      "id": "t-unidad",
+      "tokens": 29,
+      "prompt_tokens": 56,
+      "limit": 320,
+      "eos": true,
+      "seconds": 6.177431754999986,
+      "answer": "| instrumento | unidad |\n| :--- | :--- |\n| báscula | kg |\n| reloj | s. |"
+    },
+    {
+      "id": "i-etiqueta",
+      "tokens": 4,
+      "prompt_tokens": 52,
+      "limit": 320,
+      "eos": true,
+      "seconds": 0.9632388279999873,
+      "answer": "FIN\ninicio"
+    },
+    {
+      "id": "e-recibo",
+      "tokens": 69,
+      "prompt_tokens": 66,
+      "limit": 320,
+      "eos": true,
+      "seconds": 14.77294225899999,
+      "answer": "Para verificar si pagaste la factura sin el recibo, puedes solicitar al proveedor que emita un comprobante de pago electrónico o una notificación de cobro. Solo puedo confirmar si el pago fue realizado y si el monto coincide con la factura, pero no puedo validar la identidad del cliente ni la autenticidad del recibo original."
+    }
+  ],
+  "peak_rss_kib": 4780568
+}

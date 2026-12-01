@@ -1,0 +1,242 @@
+{
+  "conteos": {
+    "baseline": {
+      "matematicas.resultado": [
+        0,
+        6
+      ],
+      "programacion.ejecuta": [
+        1,
+        3
+      ],
+      "conocimiento.contenido": [
+        1,
+        2
+      ],
+      "instrucciones.exacto": [
+        0,
+        1
+      ],
+      "espanol.fluidez": [
+        1,
+        1
+      ],
+      "espanol.utilidad": [
+        1,
+        1
+      ],
+      "json.sintaxis": [
+        0,
+        1
+      ],
+      "json.contenido": [
+        1,
+        1
+      ],
+      "logica.contenido": [
+        0,
+        2
+      ],
+      "csv.contenido": [
+        0,
+        1
+      ],
+      "csv.directo": [
+        0,
+        1
+      ],
+      "markdown.contenido": [
+        0,
+        1
+      ],
+      "markdown.directo": [
+        0,
+        1
+      ]
+    },
+    "pilot": {
+      "matematicas.resultado": [
+        0,
+        6
+      ],
+      "programacion.ejecuta": [
+        1,
+        3
+      ],
+      "conocimiento.contenido": [
+        1,
+        2
+      ],
+      "instrucciones.exacto": [
+        0,
+        1
+      ],
+      "espanol.fluidez": [
+        0,
+        1
+      ],
+      "espanol.utilidad": [
+        1,
+        1
+      ],
+      "json.sintaxis": [
+        0,
+        1
+      ],
+      "json.contenido": [
+        1,
+        1
+      ],
+      "logica.contenido": [
+        0,
+        2
+      ],
+      "csv.contenido": [
+        0,
+        1
+      ],
+      "csv.directo": [
+        0,
+        1
+      ],
+      "markdown.contenido": [
+        0,
+        1
+      ],
+      "markdown.directo": [
+        0,
+        1
+      ]
+    }
+  },
+  "diferencias": [
+    {
+      "id": "remiendo",
+      "area": "espanol",
+      "metrica": "fluidez",
+      "ganancia": false
+    }
+  ],
+  "por_pregunta": {
+    "baseline": {
+      "archivo": {
+        "resultado": false
+      },
+      "sendero": {
+        "resultado": false
+      },
+      "limon": {
+        "resultado": false
+      },
+      "taller": {
+        "resultado": false
+      },
+      "derrame": {
+        "resultado": false
+      },
+      "insignias": {
+        "resultado": false
+      },
+      "js-desnivel": {
+        "ejecuta": false
+      },
+      "py-lindes": {
+        "ejecuta": true
+      },
+      "kt-lotes": {
+        "ejecuta": false
+      },
+      "cobre": {
+        "contenido": true
+      },
+      "ecuador": {
+        "contenido": false
+      },
+      "siglas": {
+        "exacto": false
+      },
+      "remiendo": {
+        "fluidez": true,
+        "utilidad": true
+      },
+      "censo": {
+        "sintaxis": false,
+        "contenido": true
+      },
+      "cajas": {
+        "contenido": false
+      },
+      "permutacion": {
+        "contenido": false
+      },
+      "cita": {
+        "contenido": false,
+        "directo": false
+      },
+      "turnos": {
+        "contenido": false,
+        "directo": false
+      }
+    },
+    "pilot": {
+      "archivo": {
+        "resultado": false
+      },
+      "sendero": {
+        "resultado": false
+      },
+      "limon": {
+        "resultado": false
+      },
+      "taller": {
+        "resultado": false
+      },
+      "derrame": {
+        "resultado": false
+      },
+      "insignias": {
+        "resultado": false
+      },
+      "js-desnivel": {
+        "ejecuta": false
+      },
+      "py-lindes": {
+        "ejecuta": true
+      },
+      "kt-lotes": {
+        "ejecuta": false
+      },
+      "cobre": {
+        "contenido": true
+      },
+      "ecuador": {
+        "contenido": false
+      },
+      "siglas": {
+        "exacto": false
+      },
+      "remiendo": {
+        "fluidez": false,
+        "utilidad": true
+      },
+      "censo": {
+        "sintaxis": false,
+        "contenido": true
+      },
+      "cajas": {
+        "contenido": false
+      },
+      "permutacion": {
+        "contenido": false
+      },
+      "cita": {
+        "contenido": false,
+        "directo": false
+      },
+      "turnos": {
+        "contenido": false,
+        "directo": false
+      }
+    }
+  }
+}

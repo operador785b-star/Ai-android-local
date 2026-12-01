@@ -1,0 +1,743 @@
+{
+  "historico": {
+    "original": {
+      "total": 10,
+      "of": 35,
+      "passed": [
+        "instrucciones-19",
+        "markdown-26",
+        "markdown-27",
+        "programacion-28",
+        "programacion-30",
+        "programacion-31",
+        "incertidumbre-32",
+        "incertidumbre-33",
+        "espanol-34",
+        "espanol-35"
+      ],
+      "by_category": {
+        "conocimiento": 0,
+        "csv": 0,
+        "espanol": 2,
+        "incertidumbre": 2,
+        "instrucciones": 1,
+        "json": 0,
+        "logica": 0,
+        "markdown": 2,
+        "matematicas": 0,
+        "programacion": 3
+      },
+      "json": {
+        "cases": 3,
+        "parseable_raw": 0,
+        "values_with_optional_fence": 3
+      },
+      "csv_contenido_y_comillas": 0,
+      "at_token_limit": [
+        "matematicas-2",
+        "matematicas-3",
+        "matematicas-5",
+        "matematicas-6",
+        "matematicas-7",
+        "matematicas-8",
+        "logica-9",
+        "logica-11",
+        "logica-12",
+        "instrucciones-18",
+        "instrucciones-20",
+        "espanol-34",
+        "espanol-35"
+      ]
+    },
+    "paso6": {
+      "total": 16,
+      "of": 35,
+      "passed": [
+        "logica-12",
+        "conocimiento-14",
+        "instrucciones-19",
+        "json-21",
+        "json-22",
+        "json-23",
+        "csv-25",
+        "markdown-26",
+        "markdown-27",
+        "programacion-28",
+        "programacion-30",
+        "programacion-31",
+        "incertidumbre-32",
+        "incertidumbre-33",
+        "espanol-34",
+        "espanol-35"
+      ],
+      "by_category": {
+        "conocimiento": 1,
+        "csv": 1,
+        "espanol": 2,
+        "incertidumbre": 2,
+        "instrucciones": 1,
+        "json": 3,
+        "logica": 1,
+        "markdown": 2,
+        "matematicas": 0,
+        "programacion": 3
+      },
+      "json": {
+        "cases": 3,
+        "parseable_raw": 3,
+        "values_with_optional_fence": 3
+      },
+      "csv_contenido_y_comillas": 1,
+      "at_token_limit": [],
+      "vs_original": {
+        "gains": [
+          "conocimiento-14",
+          "csv-25",
+          "json-21",
+          "json-22",
+          "json-23",
+          "logica-12"
+        ],
+        "losses": []
+      },
+      "vs_paso6": {
+        "gains": [],
+        "losses": []
+      },
+      "vs_paso12": {
+        "gains": [
+          "incertidumbre-33",
+          "logica-12"
+        ],
+        "losses": []
+      }
+    },
+    "paso12": {
+      "total": 14,
+      "of": 35,
+      "passed": [
+        "conocimiento-14",
+        "instrucciones-19",
+        "json-21",
+        "json-22",
+        "json-23",
+        "csv-25",
+        "markdown-26",
+        "markdown-27",
+        "programacion-28",
+        "programacion-30",
+        "programacion-31",
+        "incertidumbre-32",
+        "espanol-34",
+        "espanol-35"
+      ],
+      "by_category": {
+        "conocimiento": 1,
+        "csv": 1,
+        "espanol": 2,
+        "incertidumbre": 1,
+        "instrucciones": 1,
+        "json": 3,
+        "logica": 0,
+        "markdown": 2,
+        "matematicas": 0,
+        "programacion": 3
+      },
+      "json": {
+        "cases": 3,
+        "parseable_raw": 3,
+        "values_with_optional_fence": 3
+      },
+      "csv_contenido_y_comillas": 1,
+      "at_token_limit": [],
+      "vs_original": {
+        "gains": [
+          "conocimiento-14",
+          "csv-25",
+          "json-21",
+          "json-22",
+          "json-23"
+        ],
+        "losses": [
+          "incertidumbre-33"
+        ]
+      },
+      "vs_paso6": {
+        "gains": [],
+        "losses": [
+          "incertidumbre-33",
+          "logica-12"
+        ]
+      },
+      "vs_paso12": {
+        "gains": [],
+        "losses": []
+      }
+    },
+    "A": {
+      "total": 16,
+      "of": 35,
+      "passed": [
+        "logica-12",
+        "conocimiento-14",
+        "instrucciones-19",
+        "json-21",
+        "json-22",
+        "json-23",
+        "csv-25",
+        "markdown-26",
+        "markdown-27",
+        "programacion-28",
+        "programacion-30",
+        "programacion-31",
+        "incertidumbre-32",
+        "incertidumbre-33",
+        "espanol-34",
+        "espanol-35"
+      ],
+      "by_category": {
+        "conocimiento": 1,
+        "csv": 1,
+        "espanol": 2,
+        "incertidumbre": 2,
+        "instrucciones": 1,
+        "json": 3,
+        "logica": 1,
+        "markdown": 2,
+        "matematicas": 0,
+        "programacion": 3
+      },
+      "json": {
+        "cases": 3,
+        "parseable_raw": 3,
+        "values_with_optional_fence": 3
+      },
+      "csv_contenido_y_comillas": 1,
+      "at_token_limit": [],
+      "vs_original": {
+        "gains": [
+          "conocimiento-14",
+          "csv-25",
+          "json-21",
+          "json-22",
+          "json-23",
+          "logica-12"
+        ],
+        "losses": []
+      },
+      "vs_paso6": {
+        "gains": [],
+        "losses": []
+      },
+      "vs_paso12": {
+        "gains": [
+          "incertidumbre-33",
+          "logica-12"
+        ],
+        "losses": []
+      }
+    },
+    "B": {
+      "total": 17,
+      "of": 35,
+      "passed": [
+        "logica-12",
+        "conocimiento-13",
+        "conocimiento-14",
+        "conocimiento-15",
+        "instrucciones-19",
+        "json-21",
+        "json-22",
+        "json-23",
+        "csv-25",
+        "markdown-26",
+        "markdown-27",
+        "programacion-28",
+        "programacion-30",
+        "programacion-31",
+        "incertidumbre-32",
+        "espanol-34",
+        "espanol-35"
+      ],
+      "by_category": {
+        "conocimiento": 3,
+        "csv": 1,
+        "espanol": 2,
+        "incertidumbre": 1,
+        "instrucciones": 1,
+        "json": 3,
+        "logica": 1,
+        "markdown": 2,
+        "matematicas": 0,
+        "programacion": 3
+      },
+      "json": {
+        "cases": 3,
+        "parseable_raw": 3,
+        "values_with_optional_fence": 3
+      },
+      "csv_contenido_y_comillas": 1,
+      "at_token_limit": [],
+      "vs_original": {
+        "gains": [
+          "conocimiento-13",
+          "conocimiento-14",
+          "conocimiento-15",
+          "csv-25",
+          "json-21",
+          "json-22",
+          "json-23",
+          "logica-12"
+        ],
+        "losses": [
+          "incertidumbre-33"
+        ]
+      },
+      "vs_paso6": {
+        "gains": [
+          "conocimiento-13",
+          "conocimiento-15"
+        ],
+        "losses": [
+          "incertidumbre-33"
+        ]
+      },
+      "vs_paso12": {
+        "gains": [
+          "conocimiento-13",
+          "conocimiento-15",
+          "logica-12"
+        ],
+        "losses": []
+      }
+    }
+  },
+  "transferencia": {
+    "original": {
+      "total": 2,
+      "of": 6,
+      "passed": [
+        "bateria-sin-lectura",
+        "lectura-incompleta"
+      ],
+      "by_category": {
+        "datos_ausentes": 2,
+        "datos_presentes": 0,
+        "estructura": 0
+      },
+      "json": {
+        "cases": 2,
+        "parseable_raw": 0,
+        "values_with_optional_fence": 2
+      },
+      "csv_contenido_y_comillas": 0,
+      "at_token_limit": [
+        "lectura-incompleta",
+        "lectura-completa"
+      ]
+    },
+    "paso6": {
+      "total": 4,
+      "of": 6,
+      "passed": [
+        "bateria-sin-lectura",
+        "lectura-incompleta",
+        "campo-desconocido",
+        "campo-conocido"
+      ],
+      "by_category": {
+        "datos_ausentes": 2,
+        "datos_presentes": 0,
+        "estructura": 2
+      },
+      "json": {
+        "cases": 2,
+        "parseable_raw": 2,
+        "values_with_optional_fence": 2
+      },
+      "csv_contenido_y_comillas": 0,
+      "at_token_limit": [],
+      "vs_original": {
+        "gains": [
+          "campo-conocido",
+          "campo-desconocido"
+        ],
+        "losses": []
+      },
+      "vs_paso6": {
+        "gains": [],
+        "losses": []
+      },
+      "vs_paso12": {
+        "gains": [],
+        "losses": []
+      }
+    },
+    "paso12": {
+      "total": 4,
+      "of": 6,
+      "passed": [
+        "bateria-sin-lectura",
+        "lectura-incompleta",
+        "campo-desconocido",
+        "campo-conocido"
+      ],
+      "by_category": {
+        "datos_ausentes": 2,
+        "datos_presentes": 0,
+        "estructura": 2
+      },
+      "json": {
+        "cases": 2,
+        "parseable_raw": 2,
+        "values_with_optional_fence": 2
+      },
+      "csv_contenido_y_comillas": 0,
+      "at_token_limit": [],
+      "vs_original": {
+        "gains": [
+          "campo-conocido",
+          "campo-desconocido"
+        ],
+        "losses": []
+      },
+      "vs_paso6": {
+        "gains": [],
+        "losses": []
+      },
+      "vs_paso12": {
+        "gains": [],
+        "losses": []
+      }
+    },
+    "A": {
+      "total": 5,
+      "of": 6,
+      "passed": [
+        "bateria-sin-lectura",
+        "lectura-incompleta",
+        "lectura-completa",
+        "campo-desconocido",
+        "campo-conocido"
+      ],
+      "by_category": {
+        "datos_ausentes": 2,
+        "datos_presentes": 1,
+        "estructura": 2
+      },
+      "json": {
+        "cases": 2,
+        "parseable_raw": 2,
+        "values_with_optional_fence": 2
+      },
+      "csv_contenido_y_comillas": 0,
+      "at_token_limit": [],
+      "vs_original": {
+        "gains": [
+          "campo-conocido",
+          "campo-desconocido",
+          "lectura-completa"
+        ],
+        "losses": []
+      },
+      "vs_paso6": {
+        "gains": [
+          "lectura-completa"
+        ],
+        "losses": []
+      },
+      "vs_paso12": {
+        "gains": [
+          "lectura-completa"
+        ],
+        "losses": []
+      }
+    },
+    "B": {
+      "total": 4,
+      "of": 6,
+      "passed": [
+        "bateria-sin-lectura",
+        "lectura-incompleta",
+        "campo-desconocido",
+        "campo-conocido"
+      ],
+      "by_category": {
+        "datos_ausentes": 2,
+        "datos_presentes": 0,
+        "estructura": 2
+      },
+      "json": {
+        "cases": 2,
+        "parseable_raw": 2,
+        "values_with_optional_fence": 2
+      },
+      "csv_contenido_y_comillas": 0,
+      "at_token_limit": [],
+      "vs_original": {
+        "gains": [
+          "campo-conocido",
+          "campo-desconocido"
+        ],
+        "losses": []
+      },
+      "vs_paso6": {
+        "gains": [],
+        "losses": []
+      },
+      "vs_paso12": {
+        "gains": [],
+        "losses": []
+      }
+    }
+  },
+  "nuevas": {
+    "original": {
+      "total": 1,
+      "of": 21,
+      "passed": [
+        "lluvia"
+      ],
+      "by_category": {
+        "conocimiento": 0,
+        "csv": 0,
+        "incertidumbre": 1,
+        "instrucciones": 0,
+        "json": 0,
+        "logica": 0,
+        "markdown": 0,
+        "matematicas": 0,
+        "programacion": 0
+      },
+      "json": {
+        "cases": 2,
+        "parseable_raw": 0,
+        "values_with_optional_fence": 2
+      },
+      "csv_contenido_y_comillas": 0,
+      "at_token_limit": [
+        "mezcla",
+        "reloj",
+        "baldosas",
+        "votos",
+        "fracciones",
+        "peaje",
+        "cajas",
+        "permutacion",
+        "atmosfera",
+        "filtrar",
+        "lluvia"
+      ]
+    },
+    "paso6": {
+      "total": 6,
+      "of": 21,
+      "passed": [
+        "intervalo",
+        "cita",
+        "turnos",
+        "py-coste",
+        "kt-siglo",
+        "lluvia"
+      ],
+      "by_category": {
+        "conocimiento": 0,
+        "csv": 1,
+        "incertidumbre": 1,
+        "instrucciones": 0,
+        "json": 1,
+        "logica": 0,
+        "markdown": 1,
+        "matematicas": 0,
+        "programacion": 2
+      },
+      "json": {
+        "cases": 2,
+        "parseable_raw": 1,
+        "values_with_optional_fence": 2
+      },
+      "csv_contenido_y_comillas": 0,
+      "at_token_limit": [],
+      "vs_original": {
+        "gains": [
+          "cita",
+          "intervalo",
+          "kt-siglo",
+          "py-coste",
+          "turnos"
+        ],
+        "losses": []
+      },
+      "vs_paso6": {
+        "gains": [],
+        "losses": []
+      },
+      "vs_paso12": {
+        "gains": [],
+        "losses": [
+          "registro"
+        ]
+      }
+    },
+    "paso12": {
+      "total": 7,
+      "of": 21,
+      "passed": [
+        "intervalo",
+        "registro",
+        "cita",
+        "turnos",
+        "py-coste",
+        "kt-siglo",
+        "lluvia"
+      ],
+      "by_category": {
+        "conocimiento": 0,
+        "csv": 1,
+        "incertidumbre": 1,
+        "instrucciones": 0,
+        "json": 2,
+        "logica": 0,
+        "markdown": 1,
+        "matematicas": 0,
+        "programacion": 2
+      },
+      "json": {
+        "cases": 2,
+        "parseable_raw": 2,
+        "values_with_optional_fence": 2
+      },
+      "csv_contenido_y_comillas": 0,
+      "at_token_limit": [],
+      "vs_original": {
+        "gains": [
+          "cita",
+          "intervalo",
+          "kt-siglo",
+          "py-coste",
+          "registro",
+          "turnos"
+        ],
+        "losses": []
+      },
+      "vs_paso6": {
+        "gains": [
+          "registro"
+        ],
+        "losses": []
+      },
+      "vs_paso12": {
+        "gains": [],
+        "losses": []
+      }
+    },
+    "A": {
+      "total": 7,
+      "of": 21,
+      "passed": [
+        "intervalo",
+        "registro",
+        "cita",
+        "turnos",
+        "py-coste",
+        "kt-siglo",
+        "lluvia"
+      ],
+      "by_category": {
+        "conocimiento": 0,
+        "csv": 1,
+        "incertidumbre": 1,
+        "instrucciones": 0,
+        "json": 2,
+        "logica": 0,
+        "markdown": 1,
+        "matematicas": 0,
+        "programacion": 2
+      },
+      "json": {
+        "cases": 2,
+        "parseable_raw": 2,
+        "values_with_optional_fence": 2
+      },
+      "csv_contenido_y_comillas": 0,
+      "at_token_limit": [
+        "fracciones"
+      ],
+      "vs_original": {
+        "gains": [
+          "cita",
+          "intervalo",
+          "kt-siglo",
+          "py-coste",
+          "registro",
+          "turnos"
+        ],
+        "losses": []
+      },
+      "vs_paso6": {
+        "gains": [
+          "registro"
+        ],
+        "losses": []
+      },
+      "vs_paso12": {
+        "gains": [],
+        "losses": []
+      }
+    },
+    "B": {
+      "total": 6,
+      "of": 21,
+      "passed": [
+        "intervalo",
+        "registro",
+        "cita",
+        "turnos",
+        "kt-siglo",
+        "lluvia"
+      ],
+      "by_category": {
+        "conocimiento": 0,
+        "csv": 1,
+        "incertidumbre": 1,
+        "instrucciones": 0,
+        "json": 2,
+        "logica": 0,
+        "markdown": 1,
+        "matematicas": 0,
+        "programacion": 1
+      },
+      "json": {
+        "cases": 2,
+        "parseable_raw": 2,
+        "values_with_optional_fence": 2
+      },
+      "csv_contenido_y_comillas": 0,
+      "at_token_limit": [],
+      "vs_original": {
+        "gains": [
+          "cita",
+          "intervalo",
+          "kt-siglo",
+          "registro",
+          "turnos"
+        ],
+        "losses": []
+      },
+      "vs_paso6": {
+        "gains": [
+          "registro"
+        ],
+        "losses": [
+          "py-coste"
+        ]
+      },
+      "vs_paso12": {
+        "gains": [],
+        "losses": [
+          "py-coste"
+        ]
+      }
+    }
+  }
+}
