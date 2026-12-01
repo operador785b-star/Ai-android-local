@@ -1,5 +1,6 @@
 """Evalúa checkpoints existentes con la validación o la reserva de recuperación."""
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -19,6 +20,30 @@ from evaluar import MODEL, REV, SHA, SYSTEM, base_path, infer, load_base, save, 
 
 PROTECTED = {"matematicas", "programacion", "json", "instrucciones", "conocimiento", "espanol", "csv", "tablas"}
 FORMATS = {"programacion", "json", "instrucciones", "csv", "tablas"}
+
+
+def compare_literal(actual, expected, eos):
+    matches = actual == expected
+    result = dict(correcto=matches, formato=matches, eos=eos, evaluable=eos or matches)
+    if not matches:
+        index = next((i for i, (a, b) in enumerate(zip(actual, expected)) if a != b),
+                     min(len(actual), len(expected)))
+        def point(value):
+            return f"U+{ord(value[index]):04X}" if index < len(value) else "FIN"
+        result["diferencia_literal"] = dict(indice=index, esperado=ascii(expected), recibido=ascii(actual),
+                                            punto_esperado=point(expected), punto_recibido=point(actual))
+    return result
+
+
+def previous_control(variants):
+    path = HERE / "control-parcial-linux.json"
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != "3b80769da5d5b218fcee15f1d55322b4b4be78d9d4152814653a6a6f812c9810":
+        raise ValueError("Cambió el control Linux congelado.")
+    record = json.loads(raw)
+    if record["adaptadores"] != {"original": None, **{k: v[1] for k, v in variants.items()}}:
+        raise ValueError("Los adaptadores difieren del control Linux.")
+    return record
 
 
 def selection(path):
@@ -59,6 +84,9 @@ def generate(args, cases):
         label, expected_adapter = selection(args.seleccion)
         if set(variants) != {label} or variants[label][1] != expected_adapter:
             raise ValueError("La reserva solo admite el adaptador elegido por validación.")
+    if args.reusar_control:
+        archive = previous_control(variants)
+        cases = [c for c in cases if c["id"] not in archive["respuestas"]["original"]]
     args.resultados.mkdir(parents=True, exist_ok=True)
     dtype = cuda_dtype("fp16")
     configure_cuda_math(dtype)
@@ -127,6 +155,8 @@ def grade(args, cases):
         paths = sorted(args.resultados.glob("respuestas-*.json"))
         if adapters and {p.stem for p in paths} != {f"respuestas-{name}" for name in ("original", *adapters)}:
             raise ValueError("Faltan respuestas de alguno de los modelos esperados.")
+    archive = previous_control(adapters) if args.reusar_control else None
+    fresh = [c for c in cases if not archive or c["id"] not in archive["respuestas"]["original"]]
     check_compilers()
     notes = json.loads(args.revision.read_text()) if args.revision else {}
     checked, missing = {}, {}
@@ -151,11 +181,22 @@ def grade(args, cases):
             raise ValueError("Se requieren idénticos parámetros de generación.")
         common = signature
         result = {}
-        for case, answer in zip(cases, answers, strict=True):
+        if archive:
+            for key in ("system", "sampling", "dtype", "enable_thinking", "use_cache", "eos", "pad", "transformers"):
+                if data[key] != archive["entorno"][key]:
+                    raise ValueError(f"Configuración distinta al control archivado: {key}")
+            for case in cases:
+                key = case["id"]
+                if key in archive["respuestas"][name]:
+                    old = archive["respuestas"][name][key]
+                    result[key] = (compare_literal(old["answer"], case["expect"], old["eos"])
+                                   if case["check"] == "literal" else archive["puntuaciones"][name][key])
+        for case, answer in zip(fresh, answers, strict=True):
             if (answer["id"] != case["id"] or answer["limit"] != case["max_tokens"]
                     or not 0 < answer["tokens"] <= answer["limit"]):
                 raise ValueError(f"Pregunta o presupuesto inesperado: {answer['id']}")
-            result[case["id"]] = score(case, answer, notes, missing)
+            result[case["id"]] = (compare_literal(answer["answer"], case["expect"], answer["eos"])
+                                  if case["check"] == "literal" else score(case, answer, notes, missing))
         checked[name] = dict(adaptador=adapter, puntuaciones=result)
     if "original" not in checked or len(checked) < 2:
         raise ValueError("La comparación requiere original y al menos un checkpoint.")
@@ -166,7 +207,9 @@ def grade(args, cases):
     baseline = checked.pop("original")["puntuaciones"]
     for variant in checked.values():
         variant["comparacion"] = classify(baseline, variant["puntuaciones"], cases)
-    eligible = [name for name, row in checked.items() if row["comparacion"]["elegible_validacion"]]
+    eligible = [name for name, row in checked.items() if row["comparacion"]["elegible_validacion"]
+                and (not archive or name in ("paso-008", "paso-024"))
+                and (not args.candidato or name in args.candidato)]
 
     def preference(alias):
         c = checked[alias]["comparacion"]["categorias"]
@@ -175,6 +218,7 @@ def grade(args, cases):
     chosen = min(eligible, key=preference, default=None) if args.banco == "validation" else None
     output = "seleccion.json" if args.banco == "validation" else "informe.json"
     save(args.resultados / output, dict(suite=HASHES[args.banco], perfil=common[0],
+                                        control_linux=(dict(perfil=archive["entorno"], ids=list(archive["respuestas"]["original"])) if archive else None),
                                         elegido=chosen, original=baseline, variantes=checked))
     print(args.resultados / output)
 
@@ -187,8 +231,18 @@ if __name__ == "__main__":
     parser.add_argument("--checkpoint", action="append", default=[])
     parser.add_argument("--revision", type=Path)
     parser.add_argument("--seleccion", type=Path)
+    parser.add_argument("--reusar-control", action="store_true")
+    parser.add_argument("--candidato", action="append", default=[])
+    parser.add_argument("--pendientes-primero", action="store_true")
     args = parser.parse_args()
+    if args.reusar_control and args.banco != "validation":
+        parser.error("El control Linux pertenece únicamente a validación.")
     if args.banco == "holdout" and not args.seleccion:
         parser.error("Indica con --seleccion el informe de validación.")
     cases = load()[args.banco]
+    if args.pendientes_primero:
+        if args.banco != "validation" or args.reusar_control:
+            parser.error("Orden exclusivo de la validación del segundo piloto.")
+        archived = json.loads((HERE / "control-parcial-linux.json").read_text())["respuestas"]["original"]
+        cases = sorted(cases, key=lambda case: case["id"] in archived)
     (generate if args.accion == "inferir" else grade)(args, cases)
